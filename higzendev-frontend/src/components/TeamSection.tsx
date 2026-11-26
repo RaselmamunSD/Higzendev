@@ -686,8 +686,8 @@ const TeamSection = () => {
 
         {/* Executive Team Section */}
         <div className="text-center mb-10 sm:mb-12 lg:mb-16 px-2 sm:px-4">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
-            Executive Team
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white">
+            Executive <span className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 bg-clip-text text-transparent">Team</span>
           </h2>
           <p className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto">
             Strategic leaders driving operational excellence and innovation
@@ -713,8 +713,8 @@ const TeamSection = () => {
         </div>
 
         <div className="text-center mb-10 sm:mb-12 lg:mb-16 px-2 sm:px-4">
-          <h2 id="our-team-members-heading" className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-            Our Team Members
+          <h2 id="our-team-members-heading" className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white">
+            Our Team <span className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 bg-clip-text text-transparent">Members</span>
           </h2>
           <p className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto">
             Talented individuals who bring our vision to life every day
