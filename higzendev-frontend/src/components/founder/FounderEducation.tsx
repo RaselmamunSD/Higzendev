@@ -28,34 +28,6 @@ interface EducationItem {
 
 const educationData: EducationItem[] = [
   {
-    year: '2008 – 2010',
-    period: 'Secondary Education',
-    degree: 'Science Group — SSC (GPA 5.00)',
-    institution: 'Govt. High School',
-    location: 'Bangladesh',
-    icon: BookOpen,
-    color: 'from-sky-500 to-blue-600',
-    borderColor: 'hover:border-sky-400/60',
-    description:
-      'Completed Secondary School Certificate in the Science stream with perfect GPA, building a rock-solid foundation in Mathematics, Physics, Chemistry, and Biology.',
-    highlights: ['GPA: 5.00 / 5.00', 'Science Stream', 'Distinction in Mathematics & Physics'],
-    badge: 'SSC',
-  },
-  {
-    year: '2010 – 2012',
-    period: 'Higher Secondary',
-    degree: 'Science Group — HSC (GPA 4.80)',
-    institution: 'Govt. College',
-    location: 'Bangladesh',
-    icon: FlaskConical,
-    color: 'from-teal-500 to-emerald-600',
-    borderColor: 'hover:border-teal-400/60',
-    description:
-      'Pursued Higher Secondary Certificate in Science, with deep focus on applied mathematics and computer science concepts. Developed early passion for programming and logical problem-solving.',
-    highlights: ['GPA: 4.80 / 5.00', 'Advanced Mathematics', 'Computer Science Elective'],
-    badge: 'HSC',
-  },
-  {
     year: '2013 – 2017',
     period: 'Undergraduate Study',
     degree: 'B.Sc. in Computer Science & Engineering',
@@ -72,6 +44,34 @@ const educationData: EducationItem[] = [
       'Thesis on Distributed Systems',
     ],
     badge: 'B.Sc.',
+  },
+  {
+    year: '2010 – 2012',
+    period: 'Higher Secondary',
+    degree: 'Science Group — HSC (GPA 4.80)',
+    institution: 'Govt. College',
+    location: 'Bangladesh',
+    icon: FlaskConical,
+    color: 'from-teal-500 to-emerald-600',
+    borderColor: 'hover:border-teal-400/60',
+    description:
+      'Pursued Higher Secondary Certificate in Science, with deep focus on applied mathematics and computer science concepts. Developed early passion for programming and logical problem-solving.',
+    highlights: ['GPA: 4.80 / 5.00', 'Advanced Mathematics', 'Computer Science Elective'],
+    badge: 'HSC',
+  },
+  {
+    year: '2008 – 2010',
+    period: 'Secondary Education',
+    degree: 'Science Group — SSC (GPA 5.00)',
+    institution: 'Govt. High School',
+    location: 'Bangladesh',
+    icon: BookOpen,
+    color: 'from-sky-500 to-blue-600',
+    borderColor: 'hover:border-sky-400/60',
+    description:
+      'Completed Secondary School Certificate in the Science stream with perfect GPA, building a rock-solid foundation in Mathematics, Physics, Chemistry, and Biology.',
+    highlights: ['GPA: 5.00 / 5.00', 'Science Stream', 'Distinction in Mathematics & Physics'],
+    badge: 'SSC',
   },
   {
     year: '2017 – 2019',
