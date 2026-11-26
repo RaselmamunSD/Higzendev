@@ -23,41 +23,51 @@ const IndustriesSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-gradient-to-br from-background via-muted/20 to-background relative overflow-hidden">
-      <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
+    <section className="py-24 bg-muted/20 dark:bg-background/80 relative overflow-hidden border-b border-border/40 transition-colors duration-200">
+      <div className="absolute inset-0 bg-grid-pattern opacity-5 pointer-events-none"></div>
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
-      <div className="container mx-auto px-4 relative">
+      <div className="container mx-auto px-4 relative z-10">
+        
+        {/* Section Heading: Industries We Serve */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">Domains We Master</span>
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-            Industries We Serve
+          <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-3 block">Domains We Master</span>
+          <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white">
+            Industries We <span className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 bg-clip-text text-transparent">Serve</span>
           </h2>
-          <p className="text-xl text-muted-foreground leading-relaxed">
+          <p className="text-lg md:text-xl text-slate-600 dark:text-muted-foreground leading-relaxed">
             We transform the digital ecosystem across diverse industries with tailored, cutting-edge technology solutions.
           </p>
         </div>
 
+        {/* 12 Industry Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-16">
           {industries.map((ind, i) => {
             const Icon = ind.icon;
             return (
-              <Card key={i} className={`group bg-card/50 backdrop-blur-sm border-border/50 transition-all duration-300 hover:shadow-glow hover:-translate-y-1 ${ind.border}`}>
+              <Card key={i} className={`group bg-card border border-border/80 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all duration-300 hover:-translate-y-1.5 rounded-2xl ${ind.border}`}>
                 <CardContent className="p-6 text-center">
-                  <div className={`w-16 h-16 mx-auto rounded-2xl ${ind.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                  <div className={`w-16 h-16 mx-auto rounded-2xl ${ind.bg} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-sm`}>
                     <Icon className={ind.color} size={32} />
                   </div>
-                  <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">{ind.name}</h3>
-                  <p className="text-sm text-muted-foreground">{ind.desc}</p>
+                  <h3 className="text-lg sm:text-xl font-bold mb-2 text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                    {ind.name}
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-muted-foreground leading-relaxed">
+                    {ind.desc}
+                  </p>
                 </CardContent>
               </Card>
             );
           })}
         </div>
 
-        <div className="bg-gradient-to-r from-primary/10 via-card to-primary/5 rounded-2xl p-8 md:p-12 border border-primary/10 shadow-lg relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        {/* Why Partner With Us Container */}
+        <div className="bg-card dark:bg-gradient-to-r dark:from-primary/10 dark:via-card dark:to-primary/5 rounded-3xl p-8 md:p-12 border border-border/80 dark:border-primary/20 shadow-xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
           <div className="relative z-10 max-w-4xl mx-auto">
-            <h3 className="text-2xl md:text-3xl font-bold mb-8 text-center text-foreground">Why Partner With Us?</h3>
+            <h3 className="text-2xl md:text-3xl font-extrabold mb-8 text-center text-slate-900 dark:text-white">
+              Why Partner With Us?
+            </h3>
             <div className="grid sm:grid-cols-2 gap-6">
               {[
                 "Trusted global provider with 13+ years of experience",
@@ -65,16 +75,19 @@ const IndustriesSection = () => {
                 "Experienced team of IT professionals",
                 "Customized solutions to meet your specific needs"
               ].map((reason, idx) => (
-                <div key={idx} className="flex items-center gap-4 bg-background/50 p-4 rounded-xl border border-border/50 hover:border-primary/30 transition-colors">
-                  <div className="bg-primary/20 p-2 rounded-full">
+                <div key={idx} className="flex items-center gap-4 bg-muted/30 dark:bg-background/60 p-5 rounded-2xl border border-border/80 dark:border-border/50 hover:border-primary/40 shadow-sm transition-all">
+                  <div className="bg-primary/10 text-primary p-2.5 rounded-xl flex items-center justify-center shrink-0">
                     <CheckCircle className="text-primary flex-shrink-0" size={20} />
                   </div>
-                  <span className="text-foreground font-medium">{reason}</span>
+                  <span className="text-slate-800 dark:text-foreground font-semibold text-sm sm:text-base">
+                    {reason}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
         </div>
+
       </div>
     </section>
   );

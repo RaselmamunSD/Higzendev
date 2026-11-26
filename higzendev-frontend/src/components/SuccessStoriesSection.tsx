@@ -43,7 +43,7 @@ const highlights = [
 
 const SuccessStoriesSection: React.FC = () => {
   return (
-    <section className="py-20 sm:py-24 bg-card/40 dark:bg-[#050814] relative overflow-hidden border-y border-border/40 transition-colors duration-200">
+    <section className="py-20 sm:py-24 bg-background dark:bg-[#050814] relative overflow-hidden border-y border-border/50 transition-colors duration-200">
       {/* Ambient background glows */}
       <div className="absolute top-1/3 left-10 w-[550px] h-[400px] bg-primary/10 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-[500px] h-[350px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
@@ -67,7 +67,7 @@ const SuccessStoriesSection: React.FC = () => {
               <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-cyan-500/30 via-primary/20 to-purple-500/30 opacity-70 blur-xl group-hover:opacity-100 transition-all duration-700 pointer-events-none" />
               
               {/* Image Frame Card */}
-              <div className="relative rounded-2xl overflow-hidden border border-border/60 dark:border-white/15 bg-card/80 shadow-2xl backdrop-blur-md p-2">
+              <div className="relative rounded-2xl overflow-hidden border border-border/80 dark:border-white/15 bg-card shadow-2xl backdrop-blur-md p-2">
                 <img 
                   src="/images/higzendev-success-stories.webp" 
                   alt="HigzenDev Success Stories That Inspire" 
@@ -90,13 +90,13 @@ const SuccessStoriesSection: React.FC = () => {
             </h2>
 
             {/* Paragraphs */}
-            <p className="text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
               At HigzenDev, we believe in the power of innovation and determination. Our journey is
               paved with inspiring success stories that showcase the incredible potential when passion
               meets engineering excellence.
             </p>
 
-            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+            <p className="text-slate-500 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
               Explore the inspiring tales of high-growth startups and established enterprises alike, as they soar to new
               heights by unlocking the potential of HigzenDev custom digital solutions.
             </p>
@@ -108,15 +108,15 @@ const SuccessStoriesSection: React.FC = () => {
                 return (
                   <div 
                     key={idx}
-                    className="p-4 rounded-xl bg-card dark:bg-slate-900/60 border border-border/70 dark:border-slate-800/80 shadow-sm backdrop-blur-sm space-y-1.5 hover:border-primary/50 transition-colors"
+                    className="p-4 rounded-2xl bg-card border border-border/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/50 transition-all space-y-1.5"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className={`p-1.5 rounded-lg ${item.bgColor}`}>
+                      <div className={`p-2 rounded-xl ${item.bgColor}`}>
                         <IconComp className={`w-4 h-4 ${item.color}`} />
                       </div>
                       <h3 className="font-bold text-sm text-slate-900 dark:text-white">{item.title}</h3>
                     </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed pl-8">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed pl-9">
                       {item.description}
                     </p>
                   </div>
@@ -128,7 +128,7 @@ const SuccessStoriesSection: React.FC = () => {
             <div className="pt-2">
               <Button 
                 asChild
-                className="h-12 px-7 rounded-xl bg-gradient-to-r from-primary via-cyan-500 to-blue-600 hover:from-primary/90 hover:to-blue-700 text-white font-semibold shadow-lg shadow-primary/25 group transition-all duration-300 hover:scale-105"
+                className="h-12 px-7 rounded-xl bg-gradient-to-r from-primary via-cyan-500 to-blue-600 hover:from-primary/90 hover:to-blue-700 text-white font-semibold shadow-lg shadow-primary/20 group transition-all duration-300 hover:scale-105"
               >
                 <Link to="/case-studies" className="flex items-center gap-2">
                   <span>View Case Studies</span>

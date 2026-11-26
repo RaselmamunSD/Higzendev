@@ -62,7 +62,7 @@ const stats: StatItem[] = [
 
 const SalesStatisticsSection: React.FC = () => {
   return (
-    <section className="py-20 sm:py-24 bg-background dark:bg-[#050814] relative overflow-hidden border-y border-border/40 transition-colors duration-200">
+    <section className="py-20 sm:py-24 bg-muted/20 dark:bg-[#050814] relative overflow-hidden border-y border-border/50 transition-colors duration-200">
       {/* Background Ambient Glow Orbs */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-primary/10 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[450px] h-[350px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none" />
@@ -92,7 +92,7 @@ const SalesStatisticsSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-slate-700 dark:text-slate-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-10"
+          className="text-slate-600 dark:text-slate-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-10"
         >
           Achieve your digital transformation and revenue milestones with us. From high-converting digital architectures to automated growth pipelines, we deliver measurable results.
         </motion.p>
@@ -125,7 +125,7 @@ const SalesStatisticsSection: React.FC = () => {
             asChild
             variant="outline"
             size="lg"
-            className="w-full sm:w-auto h-14 px-8 rounded-2xl border-border/80 dark:border-white/15 bg-card dark:bg-slate-900/60 hover:bg-muted dark:hover:bg-slate-800 text-foreground font-semibold shadow-md transition-all duration-300 hover:scale-105"
+            className="w-full sm:w-auto h-14 px-8 rounded-2xl border-border/80 dark:border-white/15 bg-card dark:bg-slate-900/60 hover:bg-muted dark:hover:bg-slate-800 text-slate-900 dark:text-white font-semibold shadow-md transition-all duration-300 hover:scale-105"
           >
             <Link to="/schedule-meeting" className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-cyan-500" />
@@ -145,15 +145,15 @@ const SalesStatisticsSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`group relative rounded-3xl p-6 sm:p-7 bg-card dark:bg-gradient-to-b dark:from-slate-900/90 dark:via-[#070e22]/90 dark:to-slate-950/90 border border-border/70 dark:border-slate-800/80 ${stat.borderColor} shadow-lg dark:shadow-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-cyan-500/10 overflow-hidden cursor-default`}
+                className={`group relative rounded-3xl p-6 sm:p-7 bg-card dark:bg-gradient-to-b dark:from-slate-900/90 dark:via-[#070e22]/90 dark:to-slate-950/90 border border-border/80 dark:border-slate-800/80 ${stat.borderColor} shadow-md dark:shadow-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-xl overflow-hidden cursor-default`}
               >
                 {/* Background Ambient Corner Glow on Hover */}
                 <div className={`absolute top-0 right-0 w-32 h-32 ${stat.glowColor} rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
 
                 {/* Top Icon Badge */}
                 <div className="flex items-center justify-between mb-6">
-                  <div className="p-3 rounded-2xl bg-muted/60 dark:bg-slate-800/80 border border-border/60 dark:border-slate-700/60 text-foreground shadow-sm group-hover:scale-110 transition-transform duration-300">
-                    <IconComp className="w-6 h-6 text-cyan-500" />
+                  <div className="p-3 rounded-2xl bg-primary/10 dark:bg-slate-800/80 border border-primary/20 dark:border-slate-700/60 text-primary shadow-sm group-hover:scale-110 transition-transform duration-300">
+                    <IconComp className="w-6 h-6 text-primary" />
                   </div>
                   
                   {stat.value === '4.7' && (
@@ -174,12 +174,12 @@ const SalesStatisticsSection: React.FC = () => {
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
                   {stat.label}
                 </h3>
-                <p className="text-xs text-muted-foreground mt-1 font-medium">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">
                   {stat.sublabel}
                 </p>
 
                 {/* Bottom Active Glow Line */}
-                <div className="absolute bottom-0 inset-x-6 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute bottom-0 inset-x-6 h-[2px] bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </motion.div>
             );
           })}
