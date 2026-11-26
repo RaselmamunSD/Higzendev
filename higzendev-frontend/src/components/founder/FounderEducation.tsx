@@ -17,6 +17,8 @@ interface EducationItem {
   period: string;
   degree: string;
   institution: string;
+  institutionShort?: string;
+  institutionLogo?: string;
   location: string;
   icon: React.ElementType;
   color: string;
@@ -28,20 +30,22 @@ interface EducationItem {
 
 const educationData: EducationItem[] = [
   {
-    year: '2013 – 2017',
+    year: '2022 – 2026',
     period: 'Undergraduate Study',
     degree: 'B.Sc. in Computer Science & Engineering',
-    institution: 'Leading Public University',
-    location: 'Bangladesh',
+    institution: 'Bangladesh University of Business and Technology',
+    institutionShort: 'BUBT',
+    institutionLogo: '/images/bubt-logo.png',
+    location: 'Dhaka, Bangladesh',
     icon: Code2,
     color: 'from-purple-500 to-indigo-600',
     borderColor: 'hover:border-purple-400/60',
     description:
-      'Graduated with a B.Sc. in CSE, diving deep into software engineering, data structures, algorithms, operating systems, networking, and database management. Participated in multiple national programming contests.',
+      'Pursuing B.Sc. in CSE at BUBT, diving deep into software engineering, data structures, algorithms, operating systems, networking, and database management. Actively building enterprise-level projects alongside academic excellence.',
     highlights: [
-      'CGPA: 3.75 / 4.00',
-      'National Programming Contest Finalist',
-      'Thesis on Distributed Systems',
+      'CSE — Software Engineering',
+      'Enterprise Project Development',
+      'Full-Stack & Cloud Technologies',
     ],
     badge: 'B.Sc.',
   },
@@ -214,10 +218,23 @@ const FounderEducation: React.FC = () => {
                       </h3>
 
                       {/* Institution & Location */}
-                      <div className={`flex items-center gap-2 mt-1.5 ${isEven ? 'md:justify-end' : 'justify-start'}`}>
-                        <Trophy className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <div className={`flex items-center gap-2 mt-1.5 flex-wrap ${isEven ? 'md:justify-end' : 'justify-start'}`}>
+                        {item.institutionLogo ? (
+                          <img
+                            src={item.institutionLogo}
+                            alt={item.institutionShort ?? item.institution}
+                            className="w-6 h-6 object-contain rounded shrink-0"
+                          />
+                        ) : (
+                          <Trophy className="w-3.5 h-3.5 text-primary shrink-0" />
+                        )}
                         <p className="text-sm font-semibold text-primary/90">
                           {item.institution}
+                          {item.institutionShort && (
+                            <span className="ml-1.5 px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-black tracking-wider">
+                              {item.institutionShort}
+                            </span>
+                          )}
                         </p>
                         <span className="text-xs text-muted-foreground">· {item.location}</span>
                       </div>
