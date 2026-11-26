@@ -8,6 +8,7 @@ import FounderPhilosophy from '../components/founder/FounderPhilosophy';
 import FounderTechStack from '../components/founder/FounderTechStack';
 import FounderLetter from '../components/founder/FounderLetter';
 import FounderCTA from '../components/founder/FounderCTA';
+import FounderEducation from '../components/founder/FounderEducation';
 import ContactSection from '../components/ContactSection';
 
 const Founder: React.FC = () => {
@@ -27,6 +28,9 @@ const Founder: React.FC = () => {
 
         {/* Career & Milestone Timeline */}
         <FounderTimeline />
+
+        {/* Education & Academic Journey */}
+        <FounderEducation />
 
         {/* Core Leadership & Engineering Principles */}
         <FounderPhilosophy />
