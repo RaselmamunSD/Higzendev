@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { 
   Building2, ShoppingCart, Smartphone, Building, MonitorSmartphone, Heart, Car,
@@ -14,11 +13,11 @@ interface IndustryCardProps {
 
 const IndustryCard = ({ icon, name, bgColor }: IndustryCardProps) => {
   return (
-    <div className={`${bgColor} rounded-xl p-4 flex flex-col items-center text-center hover:scale-105 transition-transform duration-300 border border-white/10`}>
-      <div className="mb-2 text-gray-800">
+    <div className={`${bgColor} rounded-2xl p-4 flex flex-col items-center text-center hover:scale-105 transition-all duration-300 border border-black/5 dark:border-white/10 shadow-sm hover:shadow-md cursor-pointer group`}>
+      <div className="mb-2 text-slate-800 transition-transform duration-300 group-hover:scale-110">
         {icon}
       </div>
-      <span className="text-sm font-medium text-gray-800">{name}</span>
+      <span className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">{name}</span>
     </div>
   );
 };
@@ -48,12 +47,12 @@ const IndustryExpertiseSection = () => {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
+    <section className="py-20 bg-gradient-to-b from-muted/30 via-background to-muted/20 border-b border-border/40 transition-colors duration-200">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-6">
-          Our Industry Expertises
+        <h2 className="text-3xl md:text-5xl font-extrabold text-center mb-6 text-slate-900 dark:text-white">
+          Our Industry Expertise
         </h2>
-        <p className="text-center max-w-4xl mx-auto mb-12">
+        <p className="text-center max-w-4xl mx-auto mb-12 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
           Our deep understanding of diverse industries empowers us to design customized software solutions. 
           Let our expertise be the catalyst for your next triumph.
         </p>

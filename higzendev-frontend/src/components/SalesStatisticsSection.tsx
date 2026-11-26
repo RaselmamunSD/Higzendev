@@ -6,11 +6,8 @@ import {
   Rocket, 
   Users, 
   Star, 
-  Award, 
-  MessageCircle, 
   Calendar, 
   ArrowRight,
-  TrendingUp,
   ShieldCheck
 } from 'lucide-react';
 
@@ -30,7 +27,7 @@ const stats: StatItem[] = [
     label: 'Projects Delivered',
     sublabel: '100% On-Time Completion',
     icon: Rocket,
-    gradient: 'from-cyan-400 via-blue-500 to-indigo-500',
+    gradient: 'from-cyan-500 via-blue-500 to-indigo-600',
     glowColor: 'bg-cyan-500/20',
     borderColor: 'group-hover:border-cyan-500/50',
   },
@@ -39,7 +36,7 @@ const stats: StatItem[] = [
     label: 'Happy Global Clients',
     sublabel: 'Startups to Enterprises',
     icon: Users,
-    gradient: 'from-blue-400 via-indigo-400 to-purple-500',
+    gradient: 'from-blue-500 via-indigo-500 to-purple-600',
     glowColor: 'bg-blue-500/20',
     borderColor: 'group-hover:border-blue-500/50',
   },
@@ -48,7 +45,7 @@ const stats: StatItem[] = [
     label: 'Client Satisfaction',
     sublabel: 'Out of 5.0 Star Rating',
     icon: Star,
-    gradient: 'from-amber-400 via-orange-400 to-yellow-500',
+    gradient: 'from-amber-500 via-orange-500 to-yellow-600',
     glowColor: 'bg-amber-500/20',
     borderColor: 'group-hover:border-amber-500/50',
   },
@@ -57,7 +54,7 @@ const stats: StatItem[] = [
     label: 'Years of Excellence',
     sublabel: 'Continuous Innovation',
     icon: ShieldCheck,
-    gradient: 'from-emerald-400 via-teal-400 to-cyan-500',
+    gradient: 'from-emerald-500 via-teal-500 to-cyan-600',
     glowColor: 'bg-emerald-500/20',
     borderColor: 'group-hover:border-emerald-500/50',
   },
@@ -65,7 +62,7 @@ const stats: StatItem[] = [
 
 const SalesStatisticsSection: React.FC = () => {
   return (
-    <section className="py-20 sm:py-24 bg-[#050814] relative overflow-hidden border-y border-border/40">
+    <section className="py-20 sm:py-24 bg-background dark:bg-[#050814] relative overflow-hidden border-y border-border/40 transition-colors duration-200">
       {/* Background Ambient Glow Orbs */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-primary/10 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[450px] h-[350px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none" />
@@ -80,10 +77,10 @@ const SalesStatisticsSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight max-w-4xl mx-auto leading-[1.15] mb-6"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight max-w-4xl mx-auto leading-[1.15] mb-6"
         >
           We Generate High-Impact{' '}
-          <span className="bg-gradient-to-r from-primary via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-primary via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
             Sales, Leads & Growth
           </span>{' '}
           for Our Clients.
@@ -95,7 +92,7 @@ const SalesStatisticsSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-slate-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-10"
+          className="text-slate-700 dark:text-slate-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-10"
         >
           Achieve your digital transformation and revenue milestones with us. From high-converting digital architectures to automated growth pipelines, we deliver measurable results.
         </motion.p>
@@ -128,16 +125,16 @@ const SalesStatisticsSection: React.FC = () => {
             asChild
             variant="outline"
             size="lg"
-            className="w-full sm:w-auto h-14 px-8 rounded-2xl border-white/15 bg-slate-900/60 hover:bg-slate-800 text-slate-200 font-semibold shadow-lg transition-all duration-300 hover:scale-105"
+            className="w-full sm:w-auto h-14 px-8 rounded-2xl border-border/80 dark:border-white/15 bg-card dark:bg-slate-900/60 hover:bg-muted dark:hover:bg-slate-800 text-foreground font-semibold shadow-md transition-all duration-300 hover:scale-105"
           >
             <Link to="/schedule-meeting" className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-cyan-400" />
+              <Calendar className="w-4 h-4 text-cyan-500" />
               <span>Book Strategy Meeting</span>
             </Link>
           </Button>
         </motion.div>
 
-        {/* 4 Interactive Luxury Holographic Stats Cards */}
+        {/* 4 Interactive Luxury Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
           {stats.map((stat, index) => {
             const IconComp = stat.icon;
@@ -148,21 +145,21 @@ const SalesStatisticsSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`group relative rounded-3xl p-6 sm:p-7 bg-gradient-to-b from-slate-900/90 via-[#070e22]/90 to-slate-950/90 border border-slate-800/80 ${stat.borderColor} shadow-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-cyan-500/10 overflow-hidden cursor-default`}
+                className={`group relative rounded-3xl p-6 sm:p-7 bg-card dark:bg-gradient-to-b dark:from-slate-900/90 dark:via-[#070e22]/90 dark:to-slate-950/90 border border-border/70 dark:border-slate-800/80 ${stat.borderColor} shadow-lg dark:shadow-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-cyan-500/10 overflow-hidden cursor-default`}
               >
                 {/* Background Ambient Corner Glow on Hover */}
                 <div className={`absolute top-0 right-0 w-32 h-32 ${stat.glowColor} rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
 
                 {/* Top Icon Badge */}
                 <div className="flex items-center justify-between mb-6">
-                  <div className="p-3 rounded-2xl bg-slate-800/80 border border-slate-700/60 text-white shadow-inner group-hover:scale-110 transition-transform duration-300">
-                    <IconComp className="w-6 h-6 text-cyan-400" />
+                  <div className="p-3 rounded-2xl bg-muted/60 dark:bg-slate-800/80 border border-border/60 dark:border-slate-700/60 text-foreground shadow-sm group-hover:scale-110 transition-transform duration-300">
+                    <IconComp className="w-6 h-6 text-cyan-500" />
                   </div>
                   
                   {stat.value === '4.7' && (
-                    <div className="flex items-center gap-0.5 text-amber-400 text-xs">
+                    <div className="flex items-center gap-0.5 text-amber-500 text-xs">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-amber-400" />
+                        <Star key={i} className="w-3.5 h-3.5 fill-amber-500" />
                       ))}
                     </div>
                   )}
@@ -174,10 +171,10 @@ const SalesStatisticsSection: React.FC = () => {
                 </div>
 
                 {/* Label & Sublabel */}
-                <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
                   {stat.label}
                 </h3>
-                <p className="text-xs text-slate-400 mt-1 font-medium">
+                <p className="text-xs text-muted-foreground mt-1 font-medium">
                   {stat.sublabel}
                 </p>
 
