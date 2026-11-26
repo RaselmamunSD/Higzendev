@@ -247,7 +247,7 @@ const HomeTeamShowcase = ({ members }: HomeTeamShowcaseProps) => {
                 <article
                   tabIndex={isDuplicate ? -1 : 0}
                   aria-label={`${m.name}, ${m.position}`}
-                  className="group relative w-[170px] sm:w-[200px] md:w-[220px] lg:w-[230px] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-[#0c1530] to-[#05081a] transition-all duration-500 hover:border-primary/60 hover:-translate-y-1 hover:shadow-[0_20px_50px_-15px_hsl(var(--primary)/0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background block"
+                  className="group relative w-[170px] sm:w-[200px] md:w-[220px] lg:w-[230px] flex-shrink-0 rounded-2xl overflow-hidden border border-border/80 dark:border-white/10 bg-card dark:bg-gradient-to-b dark:from-[#0c1530] dark:to-[#05081a] shadow-md hover:shadow-xl transition-all duration-500 hover:border-primary/60 hover:-translate-y-1 dark:hover:shadow-[0_20px_50px_-15px_hsl(var(--primary)/0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background block"
                 >
                 <div className="relative aspect-[4/5] overflow-hidden">
                   {m.imagePath ? (
@@ -257,30 +257,30 @@ const HomeTeamShowcase = ({ members }: HomeTeamShowcaseProps) => {
                       className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
                     />
                   ) : (
-                    <div aria-hidden="true" className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0a1230] via-[#0c1530] to-[#050816]">
-                      <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white/20 tracking-widest">{initials}</span>
+                    <div aria-hidden="true" className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/15 via-secondary/10 to-accent/15 dark:from-[#0a1230] dark:via-[#0c1530] dark:to-[#050816]">
+                      <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900/20 dark:text-white/20 tracking-widest">{initials}</span>
                     </div>
                   )}
-                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent dark:from-[#05081a] dark:via-black/40 dark:to-transparent"></div>
 
                   {/* Category chip */}
-                  <div aria-hidden="true" className="absolute top-2 sm:top-3 right-2 sm:right-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-primary/20 backdrop-blur-md border border-primary/40 text-[9px] sm:text-[10px] font-bold tracking-wider text-primary uppercase">
+                  <div aria-hidden="true" className="absolute top-2 sm:top-3 right-2 sm:right-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-white/90 dark:bg-primary/20 backdrop-blur-md border border-primary/30 dark:border-primary/40 text-[9px] sm:text-[10px] font-bold tracking-wider text-primary uppercase shadow-sm">
                     {chip}
                   </div>
                 </div>
 
                 <div className="relative p-3 sm:p-4">
-                  <div className="flex items-center gap-2 text-[9px] sm:text-[10px] font-mono tracking-widest text-primary/80 uppercase mb-1.5 sm:mb-2">
+                  <div className="flex items-center gap-2 text-[9px] sm:text-[10px] font-mono tracking-widest text-primary font-semibold uppercase mb-1.5 sm:mb-2">
                     <span aria-hidden="true">›_</span>
                     <span className="truncate">{m.position}</span>
                   </div>
-                  <h3 className="text-sm sm:text-base md:text-lg font-extrabold text-white uppercase tracking-wide leading-tight truncate">
+                  <h3 className="text-sm sm:text-base md:text-lg font-extrabold text-slate-900 dark:text-white uppercase tracking-wide leading-tight truncate">
                     {m.name}
                   </h3>
-                  <div aria-hidden="true" className="mt-2 sm:mt-3 flex items-center gap-1.5 sm:gap-2 text-white/30">
-                    <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-md border border-white/10 flex items-center justify-center text-[10px] sm:text-xs">{`</>`}</span>
-                    <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-md border border-white/10 flex items-center justify-center text-[10px] sm:text-xs">DB</span>
-                    <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-md border border-white/10 flex items-center justify-center text-[10px] sm:text-xs">⚙</span>
+                  <div aria-hidden="true" className="mt-2 sm:mt-3 flex items-center gap-1.5 sm:gap-2 text-slate-500 dark:text-white/40">
+                    <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-md border border-border/80 dark:border-white/10 bg-muted/40 dark:bg-transparent flex items-center justify-center text-[10px] sm:text-xs">{`</>`}</span>
+                    <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-md border border-border/80 dark:border-white/10 bg-muted/40 dark:bg-transparent flex items-center justify-center text-[10px] sm:text-xs">DB</span>
+                    <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-md border border-border/80 dark:border-white/10 bg-muted/40 dark:bg-transparent flex items-center justify-center text-[10px] sm:text-xs">⚙</span>
                   </div>
                 </div>
                 </article>
@@ -290,7 +290,7 @@ const HomeTeamShowcase = ({ members }: HomeTeamShowcaseProps) => {
         </ul>
       </div>
 
-      <div aria-hidden="true" className="text-center mt-4 sm:mt-6 text-[9px] sm:text-[10px] font-mono tracking-[0.3em] sm:tracking-[0.4em] text-white/30 uppercase">
+      <div aria-hidden="true" className="text-center mt-4 sm:mt-6 text-[9px] sm:text-[10px] font-mono tracking-[0.3em] sm:tracking-[0.4em] text-slate-500 dark:text-white/40 uppercase">
         ↔ Interactive Talent Stream
       </div>
     </section>
