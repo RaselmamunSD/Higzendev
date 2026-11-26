@@ -8,10 +8,8 @@ import {
   MapPin, 
   CheckCircle2, 
   ArrowRight, 
-  Clock, 
   ShieldCheck, 
   Send,
-  Building2,
   Code2
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -52,7 +50,7 @@ const ContactSection: React.FC = () => {
   };
 
   return (
-    <section className="py-20 sm:py-24 bg-[#050814] relative overflow-hidden">
+    <section className="py-20 sm:py-24 bg-muted/20 dark:bg-[#050814] relative overflow-hidden border-t border-border/50 transition-colors duration-200">
       {/* Background ambient glows */}
       <div className="absolute top-1/4 left-10 w-[600px] h-[400px] bg-primary/10 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[550px] h-[450px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none" />
@@ -66,27 +64,27 @@ const ContactSection: React.FC = () => {
           
           {/* Left Column: Interactive Consultation Form (7 Cols) */}
           <div className="lg:col-span-7">
-            <div className="relative group rounded-3xl p-1 bg-gradient-to-b from-primary/30 via-cyan-500/20 to-purple-500/20 shadow-2xl backdrop-blur-2xl">
-              <div className="relative rounded-[22px] bg-gradient-to-b from-[#0a1124]/95 via-[#060b18]/95 to-[#040711]/95 border border-white/10 p-7 sm:p-9">
+            <div className="relative group rounded-3xl p-[1px] bg-gradient-to-b from-primary/30 via-cyan-500/20 to-purple-500/20 shadow-xl dark:shadow-2xl backdrop-blur-2xl">
+              <div className="relative rounded-[23px] bg-card dark:bg-gradient-to-b dark:from-[#0a1124]/95 dark:via-[#060b18]/95 dark:to-[#040711]/95 border border-border/60 dark:border-white/10 p-7 sm:p-9">
                 
-                <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
+                <div className="flex items-center justify-between mb-8 pb-4 border-b border-border/60 dark:border-white/10">
                   <div>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                       Start a Project
                     </h3>
-                    <p className="text-sm text-slate-400 mt-1">
+                    <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
                       Tell us about your project or technical vision.
                     </p>
                   </div>
-                  <div className="p-3 rounded-2xl bg-primary/10 border border-primary/30 text-primary shrink-0 hidden sm:block">
-                    <Code2 className="w-6 h-6 text-cyan-400" />
+                  <div className="p-3 rounded-2xl bg-primary/10 border border-primary/20 dark:border-primary/30 text-primary shrink-0 hidden sm:block">
+                    <Code2 className="w-6 h-6 text-primary dark:text-cyan-400" />
                   </div>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                         Full Name *
                       </label>
                       <Input 
@@ -94,11 +92,11 @@ const ContactSection: React.FC = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({...formData, name: e.target.value})}
                         placeholder="John Doe" 
-                        className="h-12 bg-slate-900/80 border-slate-700/80 text-white placeholder:text-slate-500 focus:border-cyan-400 focus:ring-cyan-400/20 rounded-xl"
+                        className="h-12 bg-background dark:bg-slate-900/80 border-border dark:border-slate-700/80 text-foreground dark:text-white placeholder:text-muted-foreground dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-cyan-400 focus:ring-primary/20 dark:focus:ring-cyan-400/20 rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                         Work Email *
                       </label>
                       <Input 
@@ -107,75 +105,75 @@ const ContactSection: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({...formData, email: e.target.value})}
                         placeholder="john@company.com" 
-                        className="h-12 bg-slate-900/80 border-slate-700/80 text-white placeholder:text-slate-500 focus:border-cyan-400 focus:ring-cyan-400/20 rounded-xl"
+                        className="h-12 bg-background dark:bg-slate-900/80 border-border dark:border-slate-700/80 text-foreground dark:text-white placeholder:text-muted-foreground dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-cyan-400 focus:ring-primary/20 dark:focus:ring-cyan-400/20 rounded-xl"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                         Phone / WhatsApp
                       </label>
                       <Input 
                         value={formData.phone}
                         onChange={(e) => setFormData({...formData, phone: e.target.value})}
                         placeholder="+880 1870-966718" 
-                        className="h-12 bg-slate-900/80 border-slate-700/80 text-white placeholder:text-slate-500 focus:border-cyan-400 focus:ring-cyan-400/20 rounded-xl"
+                        className="h-12 bg-background dark:bg-slate-900/80 border-border dark:border-slate-700/80 text-foreground dark:text-white placeholder:text-muted-foreground dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-cyan-400 focus:ring-primary/20 dark:focus:ring-cyan-400/20 rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                         Company / Organization
                       </label>
                       <Input 
                         value={formData.company}
                         onChange={(e) => setFormData({...formData, company: e.target.value})}
                         placeholder="Acme Corp" 
-                        className="h-12 bg-slate-900/80 border-slate-700/80 text-white placeholder:text-slate-500 focus:border-cyan-400 focus:ring-cyan-400/20 rounded-xl"
+                        className="h-12 bg-background dark:bg-slate-900/80 border-border dark:border-slate-700/80 text-foreground dark:text-white placeholder:text-muted-foreground dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-cyan-400 focus:ring-primary/20 dark:focus:ring-cyan-400/20 rounded-xl"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                         Required Service
                       </label>
                       <select
                         value={formData.service}
                         onChange={(e) => setFormData({...formData, service: e.target.value})}
-                        className="w-full h-12 bg-slate-900/80 border border-slate-700/80 text-white px-3 rounded-xl focus:border-cyan-400 focus:outline-none text-sm"
+                        className="w-full h-12 bg-background dark:bg-slate-900/80 border border-border dark:border-slate-700/80 text-foreground dark:text-white px-3 rounded-xl focus:border-primary dark:focus:border-cyan-400 focus:outline-none text-sm"
                       >
-                        <option value="Custom Software Development" className="bg-slate-900 text-white">Custom Software Development</option>
-                        <option value="Enterprise Web Applications" className="bg-slate-900 text-white">Enterprise Web Applications</option>
-                        <option value="Mobile App Development" className="bg-slate-900 text-white">Mobile App Development (iOS/Android)</option>
-                        <option value="AI & Machine Learning Systems" className="bg-slate-900 text-white">AI & Machine Learning Systems</option>
-                        <option value="Dedicated Engineering Team" className="bg-slate-900 text-white">Dedicated Engineering Squad</option>
-                        <option value="Cloud Architecture & DevOps" className="bg-slate-900 text-white">Cloud Architecture & DevOps</option>
+                        <option value="Custom Software Development" className="bg-background dark:bg-slate-900 text-foreground dark:text-white">Custom Software Development</option>
+                        <option value="Enterprise Web Applications" className="bg-background dark:bg-slate-900 text-foreground dark:text-white">Enterprise Web Applications</option>
+                        <option value="Mobile App Development" className="bg-background dark:bg-slate-900 text-foreground dark:text-white">Mobile App Development (iOS/Android)</option>
+                        <option value="AI & Machine Learning Systems" className="bg-background dark:bg-slate-900 text-foreground dark:text-white">AI & Machine Learning Systems</option>
+                        <option value="Dedicated Engineering Team" className="bg-background dark:bg-slate-900 text-foreground dark:text-white">Dedicated Engineering Squad</option>
+                        <option value="Cloud Architecture & DevOps" className="bg-background dark:bg-slate-900 text-foreground dark:text-white">Cloud Architecture & DevOps</option>
                       </select>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                         Estimated Budget
                       </label>
                       <select
                         value={formData.budget}
                         onChange={(e) => setFormData({...formData, budget: e.target.value})}
-                        className="w-full h-12 bg-slate-900/80 border border-slate-700/80 text-white px-3 rounded-xl focus:border-cyan-400 focus:outline-none text-sm"
+                        className="w-full h-12 bg-background dark:bg-slate-900/80 border border-border dark:border-slate-700/80 text-foreground dark:text-white px-3 rounded-xl focus:border-primary dark:focus:border-cyan-400 focus:outline-none text-sm"
                       >
-                        <option value="< $5k" className="bg-slate-900 text-white">&lt; $5,000</option>
-                        <option value="$5k - $10k" className="bg-slate-900 text-white">$5,000 - $10,000</option>
-                        <option value="$10k - $25k" className="bg-slate-900 text-white">$10,000 - $25,000</option>
-                        <option value="$25k - $50k" className="bg-slate-900 text-white">$25,000 - $50,000</option>
-                        <option value="$50k+" className="bg-slate-900 text-white">$50,000+ (Enterprise)</option>
+                        <option value="< $5k" className="bg-background dark:bg-slate-900 text-foreground dark:text-white">&lt; $5,000</option>
+                        <option value="$5k - $10k" className="bg-background dark:bg-slate-900 text-foreground dark:text-white">$5,000 - $10,000</option>
+                        <option value="$10k - $25k" className="bg-background dark:bg-slate-900 text-foreground dark:text-white">$10,000 - $25,000</option>
+                        <option value="$25k - $50k" className="bg-background dark:bg-slate-900 text-foreground dark:text-white">$25,000 - $50,000</option>
+                        <option value="$50k+" className="bg-background dark:bg-slate-900 text-foreground dark:text-white">$50,000+ (Enterprise)</option>
                       </select>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                       Project Details & Goals *
                     </label>
                     <Textarea 
@@ -183,7 +181,7 @@ const ContactSection: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({...formData, message: e.target.value})}
                       placeholder="Describe your project, timeline, deliverables, or technical requirements..." 
-                      className="min-h-[130px] bg-slate-900/80 border-slate-700/80 text-white placeholder:text-slate-500 focus:border-cyan-400 focus:ring-cyan-400/20 rounded-xl"
+                      className="min-h-[130px] bg-background dark:bg-slate-900/80 border-border dark:border-slate-700/80 text-foreground dark:text-white placeholder:text-muted-foreground dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-cyan-400 focus:ring-primary/20 dark:focus:ring-cyan-400/20 rounded-xl"
                     />
                   </div>
 
@@ -198,7 +196,7 @@ const ContactSection: React.FC = () => {
                           <span>Submitting Request...</span>
                         ) : (
                           <>
-                            <Send className="w-4 h-4 text-cyan-200" />
+                            <Send className="w-4 h-4 text-cyan-100" />
                             <span>Submit Consultation Request</span>
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform ml-1" />
                           </>
@@ -216,8 +214,8 @@ const ContactSection: React.FC = () => {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Direct Connect Hub Card */}
-            <div className="p-7 sm:p-8 rounded-3xl bg-slate-900/80 border border-white/10 backdrop-blur-xl space-y-6 shadow-2xl">
-              <h3 className="text-xl font-bold text-white tracking-tight border-b border-white/10 pb-4 flex items-center gap-2.5">
+            <div className="p-7 sm:p-8 rounded-3xl bg-card dark:bg-slate-900/80 border border-border/80 dark:border-white/10 backdrop-blur-xl space-y-6 shadow-xl dark:shadow-2xl">
+              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight border-b border-border/60 dark:border-white/10 pb-4 flex items-center gap-2.5">
                 <span>Direct Contact Channels</span>
               </h3>
 
@@ -227,14 +225,14 @@ const ContactSection: React.FC = () => {
                   href="https://wa.me/8801870966718"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 hover:bg-emerald-900/50 hover:border-emerald-500/60 transition-all duration-200 group"
+                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-emerald-500/10 dark:bg-emerald-950/40 border border-emerald-500/30 hover:bg-emerald-500/15 dark:hover:bg-emerald-900/50 hover:border-emerald-500/60 transition-all duration-200 group"
                 >
                   <div className="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center p-2.5 shrink-0 border border-emerald-500/40 group-hover:scale-110 transition-transform">
                     <img src="/images/whatsapp-icon.webp" alt="WhatsApp" className="w-full h-full object-contain" />
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Instant Messaging</div>
-                    <div className="text-sm sm:text-base font-bold text-white group-hover:text-emerald-300">
+                    <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Instant Messaging</div>
+                    <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300">
                       +880 1870-966718
                     </div>
                   </div>
@@ -243,14 +241,14 @@ const ContactSection: React.FC = () => {
                 {/* Direct Phone */}
                 <a
                   href="tel:+8801870966718"
-                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/60 hover:bg-slate-800 hover:border-cyan-500/40 transition-all duration-200 group"
+                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-muted/40 dark:bg-slate-800/60 border border-border/80 dark:border-slate-700/60 hover:bg-muted dark:hover:bg-slate-800 hover:border-cyan-500/40 transition-all duration-200 group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 border border-primary/30 group-hover:scale-110 transition-transform">
-                    <PhoneCall className="w-5 h-5 text-cyan-400" />
+                  <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0 border border-cyan-500/30 group-hover:scale-110 transition-transform">
+                    <PhoneCall className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Direct Phone Line</div>
-                    <div className="text-sm sm:text-base font-bold text-white group-hover:text-cyan-300">
+                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Direct Phone Line</div>
+                    <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-300">
                       +880 1870-966718
                     </div>
                   </div>
@@ -259,27 +257,27 @@ const ContactSection: React.FC = () => {
                 {/* Email */}
                 <a
                   href="mailto:contact@higzendev.com"
-                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/60 hover:bg-slate-800 hover:border-blue-500/40 transition-all duration-200 group"
+                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-muted/40 dark:bg-slate-800/60 border border-border/80 dark:border-slate-700/60 hover:bg-muted dark:hover:bg-slate-800 hover:border-blue-500/40 transition-all duration-200 group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 shrink-0 border border-blue-500/30 group-hover:scale-110 transition-transform">
-                    <Mail className="w-5 h-5 text-blue-400" />
+                  <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0 border border-blue-500/30 group-hover:scale-110 transition-transform">
+                    <Mail className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Email Inquiry</div>
-                    <div className="text-sm sm:text-base font-bold text-white group-hover:text-blue-300">
+                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Email Inquiry</div>
+                    <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-300">
                       contact@higzendev.com
                     </div>
                   </div>
                 </a>
 
                 {/* Office Location */}
-                <div className="flex items-start gap-4 p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/60">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 shrink-0 border border-purple-500/30 mt-0.5">
-                    <MapPin className="w-5 h-5 text-purple-400" />
+                <div className="flex items-start gap-4 p-3.5 rounded-2xl bg-muted/40 dark:bg-slate-800/60 border border-border/80 dark:border-slate-700/60">
+                  <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-600 dark:text-purple-400 shrink-0 border border-purple-500/30 mt-0.5">
+                    <MapPin className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                   </div>
                   <div>
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Our Headquarters</div>
-                    <div className="text-xs sm:text-sm font-semibold text-white leading-relaxed mt-0.5">
+                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Our Headquarters</div>
+                    <div className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-white leading-relaxed mt-0.5">
                       Rupnagor Abashik, Road -13, House -27, Floor -07,<br />
                       Mirpur-2, Dhaka, Bangladesh
                     </div>
@@ -289,14 +287,14 @@ const ContactSection: React.FC = () => {
               </div>
 
               {/* Social Channels */}
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Follow Us:</span>
+              <div className="pt-4 border-t border-border/60 dark:border-white/10 flex items-center justify-between">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Follow Us:</span>
                 <div className="flex items-center gap-2">
                   <a
                     href="https://www.linkedin.com/company/higzendev/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 hover:border-[#0A66C2]/60 hover:bg-[#0A66C2]/20 flex items-center justify-center text-slate-300 hover:text-[#0A66C2] transition-all hover:scale-110"
+                    className="w-9 h-9 rounded-xl bg-muted/60 dark:bg-slate-800 border border-border dark:border-slate-700 hover:border-[#0A66C2]/60 hover:bg-[#0A66C2]/15 dark:hover:bg-[#0A66C2]/20 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-[#0A66C2] transition-all hover:scale-110"
                     aria-label="LinkedIn"
                   >
                     <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -308,7 +306,7 @@ const ContactSection: React.FC = () => {
                     href="https://www.facebook.com/share/19MBiAE2x8/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 hover:border-[#1877F2]/60 hover:bg-[#1877F2]/20 flex items-center justify-center text-slate-300 hover:text-[#1877F2] transition-all hover:scale-110"
+                    className="w-9 h-9 rounded-xl bg-muted/60 dark:bg-slate-800 border border-border dark:border-slate-700 hover:border-[#1877F2]/60 hover:bg-[#1877F2]/15 dark:hover:bg-[#1877F2]/20 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-[#1877F2] transition-all hover:scale-110"
                     aria-label="Facebook"
                   >
                     <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -321,22 +319,22 @@ const ContactSection: React.FC = () => {
             </div>
 
             {/* HigzenDev Quality Guarantee Card */}
-            <div className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-primary/10 via-cyan-500/5 to-purple-500/10 border border-white/10 backdrop-blur-xl space-y-4">
-              <h4 className="text-base font-bold text-white flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-emerald-400" />
+            <div className="p-6 sm:p-7 rounded-3xl bg-card dark:bg-gradient-to-br dark:from-primary/10 dark:via-cyan-500/5 dark:to-purple-500/10 border border-border/80 dark:border-white/10 shadow-lg backdrop-blur-xl space-y-4">
+              <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
                 <span>HigzenDev Delivery Assurance:</span>
               </h4>
-              <div className="space-y-2.5 text-xs sm:text-sm text-slate-300">
+              <div className="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-cyan-500 dark:text-cyan-400 shrink-0" />
                   <span>Strict Non-Disclosure Agreement (NDA) Protected</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0" />
                   <span>Transparent Weekly Sprints & Live Demos</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-blue-500 dark:text-blue-400 shrink-0" />
                   <span>100% Intellectual Property (IP) Ownership</span>
                 </div>
               </div>
