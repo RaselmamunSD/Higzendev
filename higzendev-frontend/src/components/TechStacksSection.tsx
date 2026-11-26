@@ -28,7 +28,7 @@ const techListRow1: TechItem[] = [
   { name: 'Go', category: 'backend', categoryLabel: 'Distributed Systems', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg', color: 'from-cyan-500/20 to-teal-500/10', borderHover: 'hover:border-cyan-400/60' },
   { name: 'Rust', category: 'backend', categoryLabel: 'High Performance', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg', color: 'from-orange-500/20 to-amber-500/10', borderHover: 'hover:border-orange-400/60' },
   { name: 'Vue.js', category: 'frontend', categoryLabel: 'Progressive UI', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg', color: 'from-emerald-500/20 to-green-500/10', borderHover: 'hover:border-emerald-400/60' },
-  { name: 'AWS', category: 'cloud', categoryLabel: 'Cloud Platform', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg', color: 'from-amber-500/20 to-orange-500/10', borderHover: 'hover:border-amber-400/60' },
+  { name: 'AWS', category: 'cloud', categoryLabel: 'Cloud Platform', logo: 'https://cdn.worldvectorlogo.com/logos/aws-2.svg', color: 'from-amber-500/20 to-orange-500/10', borderHover: 'hover:border-amber-400/60' },
   { name: 'Kubernetes', category: 'cloud', categoryLabel: 'Orchestration', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg', color: 'from-blue-500/20 to-indigo-500/10', borderHover: 'hover:border-blue-400/60' },
 ];
 
