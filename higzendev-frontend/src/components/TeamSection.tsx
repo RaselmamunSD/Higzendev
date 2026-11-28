@@ -766,18 +766,48 @@ const TeamSection = () => {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10 mb-12 sm:mb-16 lg:mb-20">
         <div className="text-center px-2 sm:px-4">
-          <div className="bg-card dark:bg-gradient-to-r dark:from-gray-800/50 dark:to-gray-900/50 backdrop-blur-sm border border-border/80 dark:border-gray-700/50 rounded-3xl p-6 sm:p-10 lg:p-12 max-w-4xl mx-auto shadow-xl">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              Want to Join the Team?
-            </h2>
-            <p className="text-base sm:text-lg lg:text-xl text-muted-foreground mb-6 sm:mb-8 max-w-2xl mx-auto">
-              We're always looking for passionate individuals who want to make a difference
-            </p>
-            <Link to="/careers">
-              <Button className="bg-gradient-to-r from-primary to-secondary hover:from-primary/80 hover:to-secondary/80 text-white px-8 sm:px-12 py-4 sm:py-6 text-base sm:text-lg rounded-full transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/25">
-                See Open Roles
-              </Button>
-            </Link>
+          <div className="relative bg-gradient-to-br from-primary/90 via-cyan-500/80 to-purple-600/90 dark:from-primary dark:via-cyan-500 dark:to-purple-600 rounded-3xl p-[2px] max-w-4xl mx-auto shadow-2xl shadow-primary/20">
+            <div className="bg-white dark:bg-gray-900 rounded-[22px] p-6 sm:p-10 lg:p-12">
+              {/* Glow orbs inside card */}
+              <div className="absolute top-0 left-1/4 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute bottom-0 right-1/4 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-bold uppercase tracking-widest mb-5">
+                <span>🚀 We're Hiring</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4 sm:mb-5 text-slate-900 dark:text-white leading-tight">
+                Want to{' '}
+                <span className="bg-gradient-to-r from-primary via-cyan-500 to-purple-500 bg-clip-text text-transparent">
+                  Join the Team?
+                </span>
+              </h2>
+
+              <p className="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                We're always looking for passionate, talented individuals who want to build world-class products and make a real difference.
+              </p>
+
+              {/* Stats row */}
+              <div className="flex flex-wrap items-center justify-center gap-6 mb-8 text-sm">
+                {[
+                  { label: 'Open Roles', value: '12+' },
+                  { label: 'Team Members', value: '50+' },
+                  { label: 'Countries', value: '15+' },
+                ].map((stat) => (
+                  <div key={stat.label} className="text-center">
+                    <div className="text-2xl font-extrabold text-primary">{stat.value}</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <Link to="/careers">
+                <Button className="bg-gradient-to-r from-primary via-cyan-500 to-purple-600 hover:opacity-90 text-white px-10 sm:px-14 py-4 sm:py-6 text-base sm:text-lg rounded-full transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/30 font-bold">
+                  See Open Roles →
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
