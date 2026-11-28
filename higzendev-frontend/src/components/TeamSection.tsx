@@ -13,18 +13,19 @@ interface FeatureCardProps {
   title: string;
   description: string;
   bgColor: string;
+  borderHover?: string;
 }
 
-const FeatureCard = ({ icon, title, description, bgColor }: FeatureCardProps) => {
+const FeatureCard = ({ icon, title, description, bgColor, borderHover = 'hover:border-primary/50' }: FeatureCardProps) => {
   return (
-    <div className="group relative">
-      <div className="bg-card dark:bg-slate-900/60 backdrop-blur-sm border border-slate-200/80 dark:border-white/10 rounded-2xl p-6 h-full transition-all duration-300 hover:border-primary/50 shadow-sm hover:shadow-xl dark:shadow-2xl hover:scale-105">
-        <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${bgColor} mb-4 group-hover:scale-110 transition-transform duration-300 shadow-md`}>
+    <div className="group relative h-full">
+      <div className={`relative bg-white dark:bg-slate-900/70 backdrop-blur-sm border border-slate-200/90 dark:border-white/10 rounded-2xl p-6 sm:p-7 h-full transition-all duration-300 ${borderHover} shadow-sm hover:shadow-xl dark:shadow-2xl hover:-translate-y-1.5 overflow-hidden`}>
+        <div className={`inline-flex items-center justify-center w-13 h-13 p-3 rounded-xl ${bgColor} mb-5 group-hover:scale-110 transition-transform duration-300 shadow-sm`}>
           {icon}
         </div>
-        <h3 className="font-bold text-xl mb-3 text-slate-900 dark:text-white group-hover:text-primary transition-colors duration-300">{title}</h3>
-        <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none"></div>
+        <h3 className="font-bold text-xl mb-2.5 text-slate-900 dark:text-white group-hover:text-primary transition-colors duration-300">{title}</h3>
+        <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">{description}</p>
+        <div className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
       </div>
     </div>
   );
@@ -133,12 +134,12 @@ const TeamMember = ({
 
         <div className="relative p-6">
           {/* Position chip */}
-          <div className="inline-flex items-center px-3 py-1 mb-3 rounded-full bg-gradient-to-r from-primary/15 to-secondary/15 border border-primary/30 backdrop-blur-sm">
-            <span className="text-xs font-semibold uppercase tracking-wider bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+          <div className="inline-flex items-center px-3 py-1 mb-3 rounded-full bg-primary/10 dark:bg-gradient-to-r dark:from-primary/15 dark:to-cyan-500/15 border border-primary/30 backdrop-blur-sm">
+            <span className="text-xs font-semibold uppercase tracking-wider bg-gradient-to-r from-primary to-cyan-600 dark:to-cyan-400 bg-clip-text text-transparent">
               {position}
             </span>
           </div>
-          <h3 className="font-bold text-2xl text-slate-900 dark:text-white mb-2 group-hover:bg-gradient-to-r group-hover:from-primary group-hover:to-secondary group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300">
+          <h3 className="font-bold text-2xl text-slate-900 dark:text-white mb-2 group-hover:bg-gradient-to-r group-hover:from-primary group-hover:to-cyan-600 dark:group-hover:to-cyan-400 group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300">
             {name}
           </h3>
           {bio && <p className="text-sm text-muted-foreground leading-relaxed">{bio}</p>}
@@ -303,40 +304,46 @@ const TeamSection = () => {
   const membersAnimationPaused = prefersReducedMotion || membersPaused;
   const features = [
     {
-      icon: <Users size={28} className="text-primary" />,
+      icon: <Users size={26} className="text-sky-600 dark:text-sky-400" />,
       title: 'Professional Developers',
       description: 'We have professional software developers with expertise in 100+ technologies',
-      bgColor: 'bg-gradient-to-br from-primary/20 to-primary/30'
+      bgColor: 'bg-sky-100 dark:bg-sky-500/20 border border-sky-200 dark:border-sky-500/30',
+      borderHover: 'hover:border-sky-400/70'
     },
     {
-      icon: <Shapes size={28} className="text-secondary" />,
+      icon: <Shapes size={26} className="text-purple-600 dark:text-purple-400" />,
       title: 'Flexible Strategy',
       description: 'Innovative & flexible strategy suitable for any changing requirements',
-      bgColor: 'bg-gradient-to-br from-secondary/20 to-secondary/30'
+      bgColor: 'bg-purple-100 dark:bg-purple-500/20 border border-purple-200 dark:border-purple-500/30',
+      borderHover: 'hover:border-purple-400/70'
     },
     {
-      icon: <Clock size={28} className="text-accent" />,
+      icon: <Clock size={26} className="text-emerald-600 dark:text-emerald-400" />,
       title: 'On-time Delivery',
       description: 'Delivering ahead of schedule, every time',
-      bgColor: 'bg-gradient-to-br from-accent/20 to-accent/30'
+      bgColor: 'bg-emerald-100 dark:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-500/30',
+      borderHover: 'hover:border-emerald-400/70'
     },
     {
-      icon: <Code size={28} className="text-primary" />,
+      icon: <Code size={26} className="text-blue-600 dark:text-blue-400" />,
       title: 'Quality Assurance',
       description: 'Strict quality standards ensure bug-free deliveries',
-      bgColor: 'bg-gradient-to-br from-primary/20 to-primary/30'
+      bgColor: 'bg-blue-100 dark:bg-blue-500/20 border border-blue-200 dark:border-blue-500/30',
+      borderHover: 'hover:border-blue-400/70'
     },
     {
-      icon: <Globe size={28} className="text-secondary" />,
+      icon: <Globe size={26} className="text-amber-600 dark:text-amber-400" />,
       title: 'Global Expertise',
       description: 'Team members from across the globe bringing diverse perspectives',
-      bgColor: 'bg-gradient-to-br from-secondary/20 to-secondary/30'
+      bgColor: 'bg-amber-100 dark:bg-amber-500/20 border border-amber-200 dark:border-amber-500/30',
+      borderHover: 'hover:border-amber-400/70'
     },
     {
-      icon: <Shield size={28} className="text-accent" />,
+      icon: <Shield size={26} className="text-rose-600 dark:text-rose-400" />,
       title: 'Dedicated Support',
       description: '24/7 support and maintenance from our expert team',
-      bgColor: 'bg-gradient-to-br from-accent/20 to-accent/30'
+      bgColor: 'bg-rose-100 dark:bg-rose-500/20 border border-rose-200 dark:border-rose-500/30',
+      borderHover: 'hover:border-rose-400/70'
     },
   ];
 
@@ -661,8 +668,16 @@ const TeamSection = () => {
         {/* Our Values Section */}
         <div className="mb-12 sm:mb-16 lg:mb-20">
           <div className="text-center mb-10 sm:mb-12 lg:mb-16 px-2 sm:px-4">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white">Journey With Us</h2>
-            <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto">
+            <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest mb-4">
+              Why HigzenDev
+            </div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white">
+              Journey{' '}
+              <span className="bg-gradient-to-r from-primary via-cyan-500 to-purple-500 bg-clip-text text-transparent">
+                With Us
+              </span>
+            </h2>
+            <p className="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
               Collaborating With Us Is Your Pathway to Success
             </p>
           </div>
@@ -676,6 +691,7 @@ const TeamSection = () => {
                 title={feature.title}
                 description={feature.description}
                 bgColor={feature.bgColor}
+                borderHover={feature.borderHover}
               />
             ))}
           </div>
