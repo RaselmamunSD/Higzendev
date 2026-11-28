@@ -127,7 +127,7 @@ const ServiceDetailsSection = ({ isMarquee = true }: ServiceDetailsProps) => {
   ];
 
   return (
-    <section className="py-24 bg-background">
+    <section className="py-20 bg-muted/30 dark:bg-muted/10 border-y border-border/40 relative overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="text-center mb-20">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">

@@ -19,7 +19,7 @@ const trustHighlights = [
 
 const CTA: React.FC = () => {
   return (
-    <section className="relative py-20 sm:py-24 bg-background dark:bg-[#050814] overflow-hidden border-y border-border/50 transition-colors duration-200">
+    <section className="relative py-20 sm:py-20 bg-muted/30 dark:bg-[#050814] overflow-hidden border-y border-border/50 transition-colors duration-200">
       {/* Background Ambient Glow Orbs */}
       <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-primary/15 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[300px] bg-purple-600/15 rounded-full blur-[140px] pointer-events-none" />

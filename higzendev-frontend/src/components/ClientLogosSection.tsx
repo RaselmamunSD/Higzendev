@@ -23,7 +23,7 @@ const logos = [
 
 const ClientLogosSection: React.FC = () => {
   return (
-    <section className="py-14 sm:py-18 relative bg-gradient-to-b from-background via-card/40 to-background border-y border-border/40 overflow-hidden">
+    <section className="py-14 sm:py-16 relative bg-background border-y border-border/40 overflow-hidden">
       {/* Background glow ambient */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[200px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
 

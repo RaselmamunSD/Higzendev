@@ -3,7 +3,7 @@ import { CheckCircle } from 'lucide-react';
 
 const AboutSection = () => {
   return (
-    <section className="py-24 bg-gradient-to-br from-background via-muted/20 to-background">
+    <section className="py-20 bg-muted/30 dark:bg-muted/10 border-y border-border/40 relative overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="flex flex-col lg:flex-row gap-12 items-center">
           <div className="lg:w-1/2">

@@ -23,7 +23,7 @@ const IndustriesSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-muted/20 dark:bg-background/80 relative overflow-hidden border-b border-border/40 transition-colors duration-200">
+    <section className="py-20 bg-muted/30 dark:bg-muted/10 relative overflow-hidden border-y border-border/40 transition-colors duration-200">
       <div className="absolute inset-0 bg-grid-pattern opacity-5 pointer-events-none"></div>
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
       <div className="container mx-auto px-4 relative z-10">

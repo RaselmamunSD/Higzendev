@@ -33,7 +33,7 @@ const LocationSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-muted/20 dark:bg-gradient-to-br dark:from-[#0b0f17] dark:via-[#0f1420] dark:to-[#0b0f17] relative overflow-hidden border-t border-border/50 transition-colors duration-200">
+    <section className="py-20 bg-background dark:bg-gradient-to-br dark:from-[#0b0f17] dark:via-[#0f1420] dark:to-[#0b0f17] relative overflow-hidden border-t border-border/50 transition-colors duration-200">
       {/* Decorative orbs */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
