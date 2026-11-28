@@ -2,7 +2,7 @@ import React from 'react';
 
 const VisionSection = () => {
   return (
-    <section className="py-20 bg-muted/20 dark:bg-[#0a0b33] text-foreground dark:text-white border-y border-border/40 transition-colors duration-200">
+    <section className="py-20 bg-muted/30 dark:bg-muted/10 text-foreground border-y border-border/40 transition-colors duration-200 relative overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="flex flex-col lg:flex-row gap-12 items-center">
           <div className="lg:w-1/2">

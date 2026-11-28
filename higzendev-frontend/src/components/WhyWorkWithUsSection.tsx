@@ -45,7 +45,7 @@ const WhyWorkWithUsSection: React.FC = () => {
   ];
 
   return (
-    <section className="relative py-20 sm:py-24 overflow-hidden bg-gradient-to-b from-background via-slate-50/50 to-background dark:via-slate-950/40 border-t border-border/40">
+    <section className="relative py-20 overflow-hidden bg-muted/30 dark:bg-muted/10 border-y border-border/40 transition-colors duration-200">
       {/* Subtle Background Glows */}
       <div className="absolute top-1/3 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 -right-40 w-96 h-96 bg-purple-500/10 rounded-full blur-[140px] pointer-events-none" />

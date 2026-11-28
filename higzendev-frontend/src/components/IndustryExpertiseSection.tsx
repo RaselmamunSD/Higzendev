@@ -47,7 +47,7 @@ const IndustryExpertiseSection = () => {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-muted/30 via-background to-muted/20 border-b border-border/40 transition-colors duration-200">
+    <section className="py-20 bg-muted/30 dark:bg-muted/10 border-y border-border/40 transition-colors duration-200 relative overflow-hidden">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl md:text-5xl font-extrabold text-center mb-6 text-slate-900 dark:text-white">
           Our Industry Expertise

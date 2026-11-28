@@ -43,7 +43,7 @@ const highlights = [
 
 const SuccessStoriesSection: React.FC = () => {
   return (
-    <section className="py-20 sm:py-24 bg-background dark:bg-[#050814] relative overflow-hidden border-y border-border/50 transition-colors duration-200">
+    <section className="py-20 bg-background dark:bg-background relative overflow-hidden border-y border-border/50 transition-colors duration-200">
       {/* Ambient background glows */}
       <div className="absolute top-1/3 left-10 w-[550px] h-[400px] bg-primary/10 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-[500px] h-[350px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
