@@ -628,7 +628,7 @@ const TeamSection = () => {
   }
 
   return (
-    <section aria-label="Meet our team" className="py-20 sm:py-20 lg:py-20 xl:py-20 bg-muted/30 dark:bg-muted/10 relative overflow-hidden border-y border-border/40 transition-colors duration-200">
+    <section aria-label="Meet our team" className="py-16 bg-background dark:bg-background relative overflow-hidden border-b border-border/50 transition-colors duration-200">
       {/* Background Pattern */}
       <div aria-hidden="true" className="absolute inset-0 opacity-10">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-secondary/20"></div>
@@ -780,7 +780,7 @@ const TeamSection = () => {
         </div>
       </div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10 mb-12 sm:mb-16 lg:mb-20">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
         <div className="text-center px-2 sm:px-4">
           <div className="relative bg-gradient-to-br from-primary/90 via-cyan-500/80 to-purple-600/90 dark:from-primary dark:via-cyan-500 dark:to-purple-600 rounded-3xl p-[2px] max-w-4xl mx-auto shadow-2xl shadow-primary/20">
             <div className="bg-white dark:bg-gray-900 rounded-[22px] p-6 sm:p-10 lg:p-12">
