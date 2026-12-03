@@ -334,24 +334,19 @@ const Products = () => {
       <Header />
       <main className="flex-grow bg-background">
         {/* Hero Section */}
-        <section className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-background via-muted/40 to-background dark:via-slate-950/60 border-b border-border/50 overflow-hidden">
-          {/* Ambient Glows */}
-          <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/15 rounded-full blur-[140px] pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-cyan-500/15 rounded-full blur-[140px] pointer-events-none" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-purple-500/10 rounded-full blur-[160px] pointer-events-none" />
-
-          {/* Subtle Cyber Grid */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] pointer-events-none" />
+        <section className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-background via-muted/25 to-background dark:via-slate-950/50 border-b border-border/50 overflow-hidden">
+          {/* Subtle Ambient Glow */}
+          <div className="absolute -top-32 left-1/3 w-[500px] h-[300px] bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
 
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Left Column */}
               <div className="lg:col-span-7 text-center lg:text-left space-y-6">
                 <motion.div
-                  initial={{ opacity: 0, y: -16 }}
+                  initial={{ opacity: 0, y: -12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest shadow-sm backdrop-blur-md"
+                  transition={{ duration: 0.45 }}
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold uppercase tracking-wider shadow-sm"
                 >
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -361,9 +356,9 @@ const Products = () => {
                 </motion.div>
 
                 <motion.h1
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
+                  transition={{ duration: 0.55, delay: 0.08 }}
                   className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12]"
                 >
                   Our Software{' '}
@@ -373,9 +368,9 @@ const Products = () => {
                 </motion.h1>
 
                 <motion.p
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
+                  transition={{ duration: 0.55, delay: 0.16 }}
                   className="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
                 >
                   Discover our comprehensive suite of production-ready software products designed to streamline operations, scale customer experiences, and accelerate measurable growth.
@@ -383,16 +378,16 @@ const Products = () => {
 
                 {/* CTA Buttons */}
                 <motion.div
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
+                  transition={{ duration: 0.55, delay: 0.24 }}
                   className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1"
                 >
                   <Button
                     type="button"
                     size="lg"
                     onClick={() => scrollToCatalog('All')}
-                    className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 hover:opacity-95 text-white px-7 py-6 text-base font-semibold rounded-xl shadow-lg shadow-primary/25 transition-all duration-300 hover:scale-[1.02] group"
+                    className="bg-gradient-to-r from-primary to-blue-600 hover:opacity-95 text-white px-7 py-6 text-base font-semibold rounded-xl shadow-md shadow-primary/20 transition-all duration-300 hover:scale-[1.02] group"
                   >
                     <span>Explore All Products</span>
                     <ArrowDown className="ml-2 h-4 w-4 group-hover:translate-y-0.5 transition-transform" />
@@ -400,9 +395,8 @@ const Products = () => {
 
                   <Button
                     asChild
-                    variant="outline"
                     size="lg"
-                    className="px-7 py-6 text-base font-semibold rounded-xl border-border/80 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
+                    className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-cyan-400 hover:border-primary/50 px-7 py-6 text-base font-semibold rounded-xl shadow-sm transition-all duration-300"
                   >
                     <Link to="/request-quote">
                       <span>Request Custom Build</span>
@@ -413,36 +407,35 @@ const Products = () => {
 
                 {/* Trust Metrics */}
                 <motion.div
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.4 }}
-                  className="pt-4 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 border-t border-border/60"
+                  transition={{ duration: 0.55, delay: 0.32 }}
+                  className="pt-5 grid grid-cols-3 gap-6 max-w-lg mx-auto lg:mx-0 border-t border-slate-200 dark:border-white/10"
                 >
                   <div>
                     <div className="text-2xl sm:text-3xl font-extrabold text-primary">{products.length}+</div>
-                    <div className="text-xs text-muted-foreground font-medium">Ready Solutions</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Ready Solutions</div>
                   </div>
                   <div>
                     <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">99.9%</div>
-                    <div className="text-xs text-muted-foreground font-medium">Cloud Uptime SLA</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Cloud Uptime SLA</div>
                   </div>
                   <div>
                     <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">24/7</div>
-                    <div className="text-xs text-muted-foreground font-medium">Dedicated Support</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Dedicated Support</div>
                   </div>
                 </motion.div>
               </div>
 
-              {/* Right Column: Interactive Product Suite Showcase */}
+              {/* Right Column: Clean Interactive Product Suite Showcase */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.96, y: 16 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.2 }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.15 }}
                 className="lg:col-span-5"
               >
-                <div className="relative rounded-3xl p-[1.5px] bg-gradient-to-br from-primary/50 via-cyan-500/40 to-purple-500/50 shadow-2xl shadow-primary/10">
-                  <div className="rounded-[22px] bg-card/95 dark:bg-slate-900/90 backdrop-blur-xl p-6 sm:p-7 space-y-5">
-                    <div className="flex items-center justify-between pb-3 border-b border-border/60">
+                <div className="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-white/10 shadow-xl p-6 sm:p-7 space-y-5">
+                  <div className="flex items-center justify-between pb-3.5 border-b border-slate-200/80 dark:border-white/10">
                       <div className="flex items-center gap-2.5">
                         <div className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center">
                           <Layers className="w-4 h-4 text-primary" />
@@ -524,7 +517,6 @@ const Products = () => {
                         <span className="text-muted-foreground font-normal">(2.5k+)</span>
                       </div>
                     </div>
-                  </div>
                 </div>
               </motion.div>
             </div>
