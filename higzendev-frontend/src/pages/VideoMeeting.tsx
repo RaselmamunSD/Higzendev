@@ -10,8 +10,11 @@ const VideoMeeting = () => {
         <section className="py-20 bg-gradient-to-b from-background via-muted/30 to-background dark:via-slate-900/40 border-b border-border/40">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center mb-8">
-              <h1 className="text-4xl md:text-6xl font-extrabold mb-6 bg-gradient-to-r from-primary via-blue-500 to-accent bg-clip-text text-transparent">
-                Schedule Video Meeting
+              <h1 className="text-4xl md:text-6xl font-extrabold mb-6 text-slate-900 dark:text-white tracking-tight">
+                Schedule{' '}
+                <span className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 bg-clip-text text-transparent">
+                  Video Meeting
+                </span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8">
                 Book a convenient time for your video consultation

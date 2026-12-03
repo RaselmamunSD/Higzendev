@@ -39,8 +39,11 @@ const ScheduleMeeting = () => {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.08),transparent_60%)] pointer-events-none" />
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-6xl font-extrabold mb-6 bg-gradient-to-r from-primary via-blue-500 to-accent bg-clip-text text-transparent">
-                Schedule a Meeting
+              <h1 className="text-4xl md:text-6xl font-extrabold mb-6 text-slate-900 dark:text-white tracking-tight">
+                Schedule{' '}
+                <span className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 bg-clip-text text-transparent">
+                  a Meeting
+                </span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
                 Let's discuss your project and explore how we can help bring your vision to life.
@@ -210,7 +213,7 @@ const ScheduleMeeting = () => {
                     />
                   </div>
 
-                  <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent hover:opacity-90 text-primary-foreground font-semibold py-6 text-base rounded-xl shadow-lg shadow-primary/20 transition-all duration-300" size="lg">
+                  <Button type="submit" className="w-full bg-gradient-to-r from-primary via-cyan-500 to-blue-600 hover:opacity-95 text-white font-semibold py-6 text-base rounded-xl shadow-lg shadow-primary/20 transition-all duration-300" size="lg">
                     Schedule Meeting
                   </Button>
                 </form>

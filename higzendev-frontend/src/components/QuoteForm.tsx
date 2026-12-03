@@ -215,7 +215,7 @@ const QuoteForm = () => {
             <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-muted -translate-y-1/2 z-0" />
             {/* Active connecting line */}
             <div
-              className="absolute top-1/2 left-0 h-0.5 bg-gradient-to-r from-primary to-secondary -translate-y-1/2 z-0 transition-all duration-500 ease-out"
+              className="absolute top-1/2 left-0 h-0.5 bg-gradient-to-r from-primary via-cyan-500 to-blue-600 -translate-y-1/2 z-0 transition-all duration-500 ease-out"
               style={{ width: `${((step - 1) / (totalSteps - 1)) * 100}%` }}
             />
 
@@ -234,9 +234,9 @@ const QuoteForm = () => {
                     className={cn(
                       "w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center transition-all duration-300 border-2",
                       isActive
-                        ? "bg-gradient-to-br from-primary to-secondary border-primary text-white shadow-glow scale-110"
+                        ? "bg-gradient-to-br from-primary via-cyan-500 to-blue-600 border-primary text-white shadow-lg shadow-primary/25 scale-110"
                         : isCompleted
-                          ? "bg-primary/20 border-primary text-primary hover:bg-primary/30"
+                          ? "bg-primary/15 border-primary text-primary hover:bg-primary/25"
                           : "bg-card border-border text-muted-foreground"
                     )}
                   >
@@ -271,7 +271,7 @@ const QuoteForm = () => {
           <div className={cn("space-y-6", slideClass)}>
             <div className="bg-muted/30 rounded-xl p-4 md:p-6 border border-border/40">
               <div className="flex items-center gap-3 mb-6">
-                <div className="p-2.5 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-xl">
+                <div className="p-2.5 bg-primary/10 border border-primary/20 rounded-xl">
                   <User className="h-5 w-5 text-primary" />
                 </div>
                 <div>
@@ -393,7 +393,7 @@ const QuoteForm = () => {
               <Button
                 type="button"
                 onClick={handleNext}
-                className="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-primary-foreground px-8 h-12 text-base font-semibold rounded-xl transition-all duration-300 hover:scale-[1.02] hover:shadow-glow group"
+                className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 hover:opacity-95 text-white px-8 h-12 text-base font-semibold rounded-xl shadow-lg shadow-primary/20 transition-all duration-300 hover:scale-[1.02] group"
               >
                 Next: Project Details
                 <ChevronRight className="ml-1 h-5 w-5 group-hover:translate-x-0.5 transition-transform" />
@@ -407,7 +407,7 @@ const QuoteForm = () => {
           <div className={cn("space-y-6", slideClass)}>
             <div className="bg-muted/30 rounded-xl p-4 md:p-6 border border-border/40 space-y-5">
               <div className="flex items-center gap-3 mb-2">
-                <div className="p-2.5 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-xl">
+                <div className="p-2.5 bg-primary/10 border border-primary/20 rounded-xl">
                   <FileText className="h-5 w-5 text-primary" />
                 </div>
                 <div>
@@ -640,7 +640,7 @@ const QuoteForm = () => {
               <Button
                 type="button"
                 onClick={handleNext}
-                className="flex-1 max-w-xs bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-primary-foreground h-12 text-base font-semibold rounded-xl transition-all duration-300 hover:scale-[1.02] hover:shadow-glow group"
+                className="flex-1 max-w-xs bg-gradient-to-r from-primary via-cyan-500 to-blue-600 hover:opacity-95 text-white h-12 text-base font-semibold rounded-xl shadow-lg shadow-primary/20 transition-all duration-300 hover:scale-[1.02] group"
               >
                 Review Your Quote
                 <ChevronRight className="ml-1 h-5 w-5 group-hover:translate-x-0.5 transition-transform" />
@@ -654,7 +654,7 @@ const QuoteForm = () => {
           <div className={cn("space-y-6", slideClass)}>
             <div className="bg-muted/30 rounded-xl p-4 md:p-6 border border-border/40">
               <div className="flex items-center gap-3 mb-6">
-                <div className="p-2.5 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-xl">
+                <div className="p-2.5 bg-primary/10 border border-primary/20 rounded-xl">
                   <CheckCircle2 className="h-5 w-5 text-primary" />
                 </div>
                 <div>
@@ -719,7 +719,7 @@ const QuoteForm = () => {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex-1 max-w-sm bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-primary-foreground h-12 text-base font-semibold rounded-xl transition-all duration-300 hover:scale-[1.02] hover:shadow-glow disabled:opacity-70 disabled:cursor-not-allowed"
+                className="flex-1 max-w-sm bg-gradient-to-r from-primary via-cyan-500 to-blue-600 hover:opacity-95 text-white h-12 text-base font-semibold rounded-xl shadow-lg shadow-primary/20 transition-all duration-300 hover:scale-[1.02] disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>
