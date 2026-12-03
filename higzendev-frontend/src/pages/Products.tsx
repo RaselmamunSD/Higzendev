@@ -12,7 +12,26 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/components/ui/dialog';
-import { Star, ExternalLink, Github, MessageCircle, Phone, Info, Check, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  Star,
+  ExternalLink,
+  Github,
+  MessageCircle,
+  Phone,
+  Info,
+  Check,
+  ArrowRight,
+  ArrowDown,
+  Sparkles,
+  Layers,
+  ShieldCheck,
+  Zap,
+  Smartphone,
+  ShoppingBag,
+  BarChart3,
+  Building2,
+} from 'lucide-react';
 
 const Products = () => {
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
@@ -295,8 +314,18 @@ const Products = () => {
     ? products 
     : products.filter(product => product.category === selectedCategory);
 
+  const scrollToCatalog = (category?: string) => {
+    if (category) {
+      setSelectedCategory(category);
+    }
+    const el = document.getElementById('products-catalog');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-200">
       <SEO 
         title="Software Products & Ready-to-Deploy Solutions | HigzenDev"
         description="Explore ready-to-deploy software solutions, ERP systems, mobile applications, CRM, and SaaS products built with cutting-edge technologies by HigzenDev."
@@ -305,22 +334,205 @@ const Products = () => {
       <Header />
       <main className="flex-grow bg-background">
         {/* Hero Section */}
-        <section className="py-20 bg-muted/30 relative overflow-hidden">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fade-in text-foreground">Our Products</h1>
-              <p className="text-xl text-muted-foreground mb-8 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-                Discover our comprehensive suite of software products designed to transform your business operations and drive growth.
-              </p>
-              <Button className="bg-primary hover:bg-primary/80 text-primary-foreground animate-fade-in" size="lg" style={{ animationDelay: '0.2s' }}>
-                Explore All Products
-              </Button>
+        <section className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-background via-muted/40 to-background dark:via-slate-950/60 border-b border-border/50 overflow-hidden">
+          {/* Ambient Glows */}
+          <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/15 rounded-full blur-[140px] pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-cyan-500/15 rounded-full blur-[140px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-purple-500/10 rounded-full blur-[160px] pointer-events-none" />
+
+          {/* Subtle Cyber Grid */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] pointer-events-none" />
+
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column */}
+              <div className="lg:col-span-7 text-center lg:text-left space-y-6">
+                <motion.div
+                  initial={{ opacity: 0, y: -16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest shadow-sm backdrop-blur-md"
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  </span>
+                  <span>Ready-to-Deploy Enterprise Suite</span>
+                </motion.div>
+
+                <motion.h1
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.1 }}
+                  className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12]"
+                >
+                  Our Software{' '}
+                  <span className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 bg-clip-text text-transparent">
+                    Products &amp; Platforms
+                  </span>
+                </motion.h1>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  className="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+                >
+                  Discover our comprehensive suite of production-ready software products designed to streamline operations, scale customer experiences, and accelerate measurable growth.
+                </motion.p>
+
+                {/* CTA Buttons */}
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.3 }}
+                  className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1"
+                >
+                  <Button
+                    type="button"
+                    size="lg"
+                    onClick={() => scrollToCatalog('All')}
+                    className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 hover:opacity-95 text-white px-7 py-6 text-base font-semibold rounded-xl shadow-lg shadow-primary/25 transition-all duration-300 hover:scale-[1.02] group"
+                  >
+                    <span>Explore All Products</span>
+                    <ArrowDown className="ml-2 h-4 w-4 group-hover:translate-y-0.5 transition-transform" />
+                  </Button>
+
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="lg"
+                    className="px-7 py-6 text-base font-semibold rounded-xl border-border/80 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
+                  >
+                    <Link to="/request-quote">
+                      <span>Request Custom Build</span>
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </motion.div>
+
+                {/* Trust Metrics */}
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.4 }}
+                  className="pt-4 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 border-t border-border/60"
+                >
+                  <div>
+                    <div className="text-2xl sm:text-3xl font-extrabold text-primary">{products.length}+</div>
+                    <div className="text-xs text-muted-foreground font-medium">Ready Solutions</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">99.9%</div>
+                    <div className="text-xs text-muted-foreground font-medium">Cloud Uptime SLA</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">24/7</div>
+                    <div className="text-xs text-muted-foreground font-medium">Dedicated Support</div>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Right Column: Interactive Product Suite Showcase */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.2 }}
+                className="lg:col-span-5"
+              >
+                <div className="relative rounded-3xl p-[1.5px] bg-gradient-to-br from-primary/50 via-cyan-500/40 to-purple-500/50 shadow-2xl shadow-primary/10">
+                  <div className="rounded-[22px] bg-card/95 dark:bg-slate-900/90 backdrop-blur-xl p-6 sm:p-7 space-y-5">
+                    <div className="flex items-center justify-between pb-3 border-b border-border/60">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center">
+                          <Layers className="w-4 h-4 text-primary" />
+                        </div>
+                        <div>
+                          <div className="text-sm font-bold text-slate-900 dark:text-white">Product Ecosystem</div>
+                          <div className="text-[11px] text-muted-foreground">Click a category to jump right in</div>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold">
+                        <Sparkles className="w-3 h-3" />
+                        Production Ready
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      {[
+                        {
+                          title: 'Mobile & Web Apps',
+                          subtitle: '6 Flagship Apps',
+                          category: 'Apps',
+                          icon: Smartphone,
+                          color: 'text-sky-600 dark:text-sky-400',
+                          bg: 'bg-sky-500/10 border-sky-500/25',
+                        },
+                        {
+                          title: 'Enterprise ERP',
+                          subtitle: '6 Core Suites',
+                          category: 'ERP',
+                          icon: Building2,
+                          color: 'text-purple-600 dark:text-purple-400',
+                          bg: 'bg-purple-500/10 border-purple-500/25',
+                        },
+                        {
+                          title: 'E-Commerce & CRM',
+                          subtitle: 'Omnichannel Tools',
+                          category: 'E-commerce',
+                          icon: ShoppingBag,
+                          color: 'text-emerald-600 dark:text-emerald-400',
+                          bg: 'bg-emerald-500/10 border-emerald-500/25',
+                        },
+                        {
+                          title: 'BI & Analytics',
+                          subtitle: 'Real-Time Insights',
+                          category: 'Analytics',
+                          icon: BarChart3,
+                          color: 'text-amber-600 dark:text-amber-400',
+                          bg: 'bg-amber-500/10 border-amber-500/25',
+                        },
+                      ].map((item) => {
+                        const ItemIcon = item.icon;
+                        return (
+                          <button
+                            key={item.category}
+                            type="button"
+                            onClick={() => scrollToCatalog(item.category)}
+                            className="text-left p-3.5 rounded-2xl bg-muted/40 dark:bg-slate-800/60 border border-border/70 hover:border-primary/50 hover:bg-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md group"
+                          >
+                            <div className={`w-9 h-9 rounded-xl ${item.bg} border flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform`}>
+                              <ItemIcon className={`w-4 h-4 ${item.color}`} />
+                            </div>
+                            <div className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                              {item.title}
+                            </div>
+                            <div className="text-[11px] text-muted-foreground mt-0.5">{item.subtitle}</div>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex items-center justify-between pt-3 border-t border-border/60 text-xs">
+                      <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-medium">
+                        <ShieldCheck className="w-4 h-4 text-primary" />
+                        <span>White-Label &amp; Custom Source</span>
+                      </div>
+                      <div className="flex items-center gap-1 font-bold text-amber-500">
+                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                        <span>4.8</span>
+                        <span className="text-muted-foreground font-normal">(2.5k+)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </div>
         </section>
 
         {/* Category Filter */}
-        <section className="py-8 bg-card border-b border-border">
+        <section id="products-catalog" className="py-8 bg-card border-b border-border scroll-mt-20">
           <div className="container mx-auto px-4">
             <div className="flex flex-wrap justify-center gap-3">
               {categories.map((category) => (
