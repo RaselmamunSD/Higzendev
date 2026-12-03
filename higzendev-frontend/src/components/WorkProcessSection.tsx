@@ -96,7 +96,7 @@ const WorkProcessSection: React.FC = () => {
   };
 
   return (
-    <section className="py-20 md:py-20 bg-background dark:bg-background relative overflow-hidden border-y border-border/40">
+    <section className="pt-10 pb-16 md:pt-12 md:pb-20 bg-background dark:bg-background relative overflow-hidden border-y border-border/40">
       {/* Background cyber grid */}
       <div className="absolute inset-0 bg-grid-pattern opacity-5 pointer-events-none" />
 

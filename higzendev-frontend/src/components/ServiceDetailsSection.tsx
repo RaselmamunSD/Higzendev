@@ -127,7 +127,7 @@ const ServiceDetailsSection = ({ isMarquee = true }: ServiceDetailsProps) => {
   ];
 
   return (
-    <section className="py-20 bg-muted/30 dark:bg-muted/10 border-y border-border/40 relative overflow-hidden">
+    <section className="pt-16 pb-12 bg-muted/30 dark:bg-muted/10 border-y border-border/40 relative overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="text-center mb-20">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
@@ -169,7 +169,7 @@ const ServiceDetailsSection = ({ isMarquee = true }: ServiceDetailsProps) => {
         )}
 
         {/* Stats Section */}
-        <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-2xl p-12 text-center">
+        <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-2xl p-8 sm:p-10 text-center">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div>
               <div className="text-3xl font-bold text-primary mb-2">500+</div>
