@@ -23,7 +23,7 @@ const Industries: React.FC = () => {
       <main className="flex-grow">
         
         {/* Futuristic Industries Hero Section with Team Collaboration Background */}
-        <section className="relative min-h-[550px] lg:min-h-[620px] flex items-center justify-center overflow-hidden bg-background border-b border-border/40 py-20 lg:py-28 transition-colors duration-200">
+        <section className="relative min-h-[550px] lg:min-h-[620px] flex items-center justify-center overflow-hidden bg-[#040711] border-b border-border/40 py-20 lg:py-28">
           
           {/* Background Image: HigzenDev Team Collaboration Banner */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -36,7 +36,7 @@ const Industries: React.FC = () => {
               <img
                 src="/images/industries-hero-team.webp"
                 alt="HigzenDev Engineering Team Delivering Industry Solutions"
-                className="w-full h-full object-cover object-center filter brightness-[0.95] dark:brightness-[0.90] contrast-[1.05]"
+                className="w-full h-full object-cover object-center filter brightness-[0.95] contrast-[1.06] saturate-[1.05]"
                 loading="eager"
               />
             </motion.div>
@@ -45,9 +45,9 @@ const Industries: React.FC = () => {
             <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-primary/15 rounded-full blur-[160px] pointer-events-none" />
             <div className="absolute bottom-10 right-10 w-[450px] h-[300px] bg-cyan-500/15 rounded-full blur-[140px] pointer-events-none" />
 
-            {/* Gradient Overlays for High-Contrast Text Legibility in both Light & Dark modes */}
-            <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/85 to-background/60 dark:from-[#040711]/92 dark:via-[#040711]/70 dark:to-[#040711]/35" />
-            <div className="absolute inset-0 bg-gradient-to-t from-background dark:from-[#040711] via-transparent to-background/50 dark:to-[#040711]/40" />
+            {/* Light translucent scrim so the background team photo stays clear while text remains crisp */}
+            <div className="absolute inset-0 bg-[#040711]/40" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#040711]/55 via-[#040711]/25 to-[#040711]/65" />
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:3.5rem_3.5rem]" />
           </div>
 
@@ -57,10 +57,10 @@ const Industries: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12] mb-6"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.12] mb-6 drop-shadow-md"
             >
               Industries We{' '}
-              <span className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-400 bg-clip-text text-transparent">
                 Transform & Scale
               </span>
             </motion.h1>
@@ -70,7 +70,7 @@ const Industries: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-base sm:text-lg md:text-xl text-slate-700 dark:text-slate-200 max-w-3xl mx-auto leading-relaxed mb-8 font-medium"
+              className="text-base sm:text-lg md:text-xl text-slate-100 max-w-3xl mx-auto leading-relaxed mb-8 font-medium drop-shadow"
             >
               Empowering global leaders with mission-critical software, sovereign AI workflows, and high-concurrency cloud architectures tailored to specific industry demands.
             </motion.p>
@@ -80,18 +80,18 @@ const Industries: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
+              className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm text-white"
             >
-              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card/85 dark:bg-slate-900/80 border border-border/80 dark:border-white/10 shadow-sm backdrop-blur-md">
-                <ShieldCheck className="w-4 h-4 text-cyan-500" />
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/65 border border-white/20 shadow-md backdrop-blur-md">
+                <ShieldCheck className="w-4 h-4 text-cyan-400" />
                 <span>FinTech & HIPAA Compliant</span>
               </div>
-              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card/85 dark:bg-slate-900/80 border border-border/80 dark:border-white/10 shadow-sm backdrop-blur-md">
-                <Zap className="w-4 h-4 text-emerald-500" />
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/65 border border-white/20 shadow-md backdrop-blur-md">
+                <Zap className="w-4 h-4 text-emerald-400" />
                 <span>High-Throughput Architectures</span>
               </div>
-              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card/85 dark:bg-slate-900/80 border border-border/80 dark:border-white/10 shadow-sm backdrop-blur-md">
-                <TrendingUp className="w-4 h-4 text-purple-500" />
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/65 border border-white/20 shadow-md backdrop-blur-md">
+                <TrendingUp className="w-4 h-4 text-purple-400" />
                 <span>Measurable Business ROI</span>
               </div>
             </motion.div>
