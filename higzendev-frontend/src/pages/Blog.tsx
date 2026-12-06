@@ -334,7 +334,7 @@ const Blog = () => {
       <Header />
 
       {/* Modern Editorial Hero Section */}
-      <section className="relative py-14 sm:py-16 lg:py-20 overflow-hidden bg-gradient-to-b from-background via-muted/25 to-background dark:via-slate-950/50 border-b border-border/50">
+      <section className="relative pt-10 sm:pt-12 pb-10 sm:pb-12 overflow-hidden bg-gradient-to-b from-background via-muted/25 to-background dark:via-slate-950/50 border-b border-border/50">
         <div className="absolute -top-24 left-1/3 w-[500px] h-[260px] bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[360px] h-[220px] bg-cyan-500/10 rounded-full blur-[130px] pointer-events-none" />
 
@@ -401,9 +401,9 @@ const Blog = () => {
       </section>
 
       <main className="flex-grow bg-muted/20 dark:bg-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 max-w-7xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14 sm:pt-8 sm:pb-16 max-w-7xl">
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-8">
             {categories.map((category) => {
               const isActive = category === selectedCategory;
               return (
@@ -437,7 +437,7 @@ const Blog = () => {
 
           {/* Featured Spotlight Article */}
           {featuredPost && (
-            <article className="mb-12 rounded-3xl overflow-hidden bg-card dark:bg-slate-900/80 border border-border/80 dark:border-white/10 shadow-lg hover:shadow-xl hover:border-primary/40 transition-all duration-300 group">
+            <article className="mb-8 sm:mb-10 rounded-3xl overflow-hidden bg-card dark:bg-slate-900/80 border border-border/80 dark:border-white/10 shadow-lg hover:shadow-xl hover:border-primary/40 transition-all duration-300 group">
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 <div className="lg:col-span-6 relative min-h-[260px] lg:min-h-[340px] overflow-hidden bg-muted">
                   <img
