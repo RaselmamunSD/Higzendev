@@ -18,7 +18,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'May 5, 2025',
     category: 'AI & ML',
     readTime: '5 min read',
-    image: '/lovable-uploads/a364049e-ac00-4930-bd2f-53ac02e911d9.webp',
+    image: '/images/blog/ai-enterprise.jpg',
     author: 'MD Rasel Mamun',
   },
   {
@@ -28,7 +28,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'May 3, 2025',
     category: 'AI & ML',
     readTime: '6 min read',
-    image: '/lovable-uploads/a0e619bc-b97f-4cfd-bef8-5fa4212e2be8.webp',
+    image: '/images/blog/ai-automation.jpg',
     author: 'HigzenDev AI Lab',
   },
   {
@@ -38,7 +38,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'May 1, 2025',
     category: 'AI & ML',
     readTime: '8 min read',
-    image: '/lovable-uploads/53486b42-3a97-4b33-9947-cc3dc4e85b5c.webp',
+    image: '/images/blog/ai-ethics-dl.jpg',
     author: 'MD Rasel Mamun',
   },
   {
@@ -48,7 +48,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 28, 2025',
     category: 'AI & ML',
     readTime: '7 min read',
-    image: '/lovable-uploads/04bb71ef-9de4-4174-949b-c195f9072db7.webp',
+    image: '/images/blog/architecture-event-driven.jpg',
     author: 'HigzenDev AI Lab',
   },
   {
@@ -58,7 +58,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 25, 2025',
     category: 'AI & ML',
     readTime: '9 min read',
-    image: '/lovable-uploads/1b4c9fe7-adc0-4f33-89aa-6204e7dc1622.webp',
+    image: '/images/blog/cloud-database-mesh.jpg',
     author: 'HigzenDev AI Lab',
   },
   {
@@ -68,7 +68,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 23, 2025',
     category: 'AI & ML',
     readTime: '6 min read',
-    image: '/lovable-uploads/345bcc74-1822-47c9-a1ff-a8ae70f92542.webp',
+    image: '/images/blog/security-zero-trust.jpg',
     author: 'MD Rasel Mamun',
   },
 
@@ -80,7 +80,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 22, 2025',
     category: 'Security',
     readTime: '7 min read',
-    image: '/lovable-uploads/b44b4376-6a18-4433-9b0e-6719c11aa425.webp',
+    image: '/images/blog/security-zero-trust.jpg',
     author: 'HigzenDev Security',
   },
   {
@@ -90,7 +90,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 20, 2025',
     category: 'Security',
     readTime: '8 min read',
-    image: '/lovable-uploads/4acf0bb3-60b8-4cf6-b59d-d2af4a64cb00.webp',
+    image: '/images/blog/security-api.jpg',
     author: 'HigzenDev Security',
   },
   {
@@ -100,7 +100,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 18, 2025',
     category: 'Security',
     readTime: '6 min read',
-    image: '/lovable-uploads/54285353-c710-4552-b5a9-36c4ce0ed9b8.webp',
+    image: '/images/blog/architecture-event-driven.jpg',
     author: 'MD Rasel Mamun',
   },
   {
@@ -110,7 +110,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 15, 2025',
     category: 'Security',
     readTime: '10 min read',
-    image: '/lovable-uploads/5c92dc4a-0075-470b-8d8c-73a6fde02be3.webp',
+    image: '/images/blog/cloud-serverless.jpg',
     author: 'HigzenDev Security',
   },
   {
@@ -120,7 +120,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 12, 2025',
     category: 'Security',
     readTime: '7 min read',
-    image: '/lovable-uploads/62f17d6a-05cb-40df-8227-75e88f970645.webp',
+    image: '/images/blog/cloud-database-mesh.jpg',
     author: 'HigzenDev Security',
   },
   {
@@ -130,7 +130,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 10, 2025',
     category: 'Security',
     readTime: '9 min read',
-    image: '/lovable-uploads/7dee89d9-7ad3-4f44-8567-2fab5c93a862.webp',
+    image: '/images/blog/devops-observability.jpg',
     author: 'HigzenDev Security',
   },
 
@@ -142,7 +142,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 28, 2025',
     category: 'Cloud',
     readTime: '8 min read',
-    image: '/lovable-uploads/64e0086b-d1a8-4fbe-9242-556584c00448.webp',
+    image: '/images/blog/cloud-kubernetes.jpg',
     author: 'HigzenDev Cloud',
   },
   {
@@ -152,7 +152,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 25, 2025',
     category: 'Cloud',
     readTime: '7 min read',
-    image: '/lovable-uploads/ee4edf23-a52a-49aa-bee5-8e9610ca4992.webp',
+    image: '/images/blog/cloud-serverless.jpg',
     author: 'MD Rasel Mamun',
   },
   {
@@ -162,7 +162,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 22, 2025',
     category: 'Cloud',
     readTime: '9 min read',
-    image: '/lovable-uploads/f1d2b0e1-1812-4659-9841-f6fd4f6a06a8.webp',
+    image: '/images/blog/cloud-database-mesh.jpg',
     author: 'HigzenDev Cloud',
   },
   {
@@ -172,7 +172,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 20, 2025',
     category: 'Cloud',
     readTime: '6 min read',
-    image: '/lovable-uploads/a364049e-ac00-4930-bd2f-53ac02e911d9.webp',
+    image: '/images/blog/devops-observability.jpg',
     author: 'HigzenDev Cloud',
   },
   {
@@ -182,7 +182,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 18, 2025',
     category: 'Cloud',
     readTime: '10 min read',
-    image: '/lovable-uploads/b44b4376-6a18-4433-9b0e-6719c11aa425.webp',
+    image: '/images/blog/devops-cicd.jpg',
     author: 'MD Rasel Mamun',
   },
   {
@@ -192,7 +192,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 15, 2025',
     category: 'Cloud',
     readTime: '8 min read',
-    image: '/lovable-uploads/e86d3e88-9e98-45c2-bae4-e324c827606f.webp',
+    image: '/images/blog/architecture-microservices.jpg',
     author: 'HigzenDev Cloud',
   },
 
@@ -204,7 +204,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 15, 2025',
     category: 'DevOps',
     readTime: '6 min read',
-    image: '/lovable-uploads/72ace780-45bd-4fc9-a7d4-43f9d6b33361.webp',
+    image: '/images/blog/devops-cicd.jpg',
     author: 'HigzenDev DevOps',
   },
   {
@@ -214,7 +214,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 12, 2025',
     category: 'DevOps',
     readTime: '9 min read',
-    image: '/lovable-uploads/954ddfc6-3ae2-41b6-9dd6-0f792497c6d0.webp',
+    image: '/images/blog/devops-observability.jpg',
     author: 'HigzenDev DevOps',
   },
   {
@@ -224,7 +224,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 10, 2025',
     category: 'DevOps',
     readTime: '7 min read',
-    image: '/lovable-uploads/a0e619bc-b97f-4cfd-bef8-5fa4212e2be8.webp',
+    image: '/images/blog/cloud-kubernetes.jpg',
     author: 'MD Rasel Mamun',
   },
   {
@@ -234,7 +234,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 8, 2025',
     category: 'DevOps',
     readTime: '8 min read',
-    image: '/lovable-uploads/53486b42-3a97-4b33-9947-cc3dc4e85b5c.webp',
+    image: '/images/blog/ai-automation.jpg',
     author: 'HigzenDev DevOps',
   },
   {
@@ -244,7 +244,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 5, 2025',
     category: 'DevOps',
     readTime: '6 min read',
-    image: '/lovable-uploads/04bb71ef-9de4-4174-949b-c195f9072db7.webp',
+    image: '/images/blog/architecture-microservices.jpg',
     author: 'HigzenDev DevOps',
   },
   {
@@ -254,7 +254,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 3, 2025',
     category: 'DevOps',
     readTime: '7 min read',
-    image: '/lovable-uploads/1b4c9fe7-adc0-4f33-89aa-6204e7dc1622.webp',
+    image: '/images/blog/cloud-serverless.jpg',
     author: 'MD Rasel Mamun',
   },
 
@@ -266,7 +266,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 10, 2025',
     category: 'Architecture',
     readTime: '6 min read',
-    image: '/lovable-uploads/e86d3e88-9e98-45c2-bae4-e324c827606f.webp',
+    image: '/images/blog/architecture-microservices.jpg',
     author: 'MD Rasel Mamun',
   },
   {
@@ -276,7 +276,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 8, 2025',
     category: 'Architecture',
     readTime: '8 min read',
-    image: '/lovable-uploads/345bcc74-1822-47c9-a1ff-a8ae70f92542.webp',
+    image: '/images/blog/architecture-event-driven.jpg',
     author: 'HigzenDev Architecture',
   },
   {
@@ -286,7 +286,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 5, 2025',
     category: 'Architecture',
     readTime: '7 min read',
-    image: '/lovable-uploads/4acf0bb3-60b8-4cf6-b59d-d2af4a64cb00.webp',
+    image: '/images/blog/security-api.jpg',
     author: 'MD Rasel Mamun',
   },
   {
@@ -296,7 +296,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 3, 2025',
     category: 'Architecture',
     readTime: '10 min read',
-    image: '/lovable-uploads/54285353-c710-4552-b5a9-36c4ce0ed9b8.webp',
+    image: '/images/blog/ai-enterprise.jpg',
     author: 'HigzenDev Architecture',
   },
   {
@@ -306,7 +306,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'April 1, 2025',
     category: 'Architecture',
     readTime: '9 min read',
-    image: '/lovable-uploads/5c92dc4a-0075-470b-8d8c-73a6fde02be3.webp',
+    image: '/images/blog/cloud-database-mesh.jpg',
     author: 'MD Rasel Mamun',
   },
   {
@@ -316,7 +316,7 @@ export const allBlogPosts: BlogPostSummary[] = [
     date: 'March 30, 2025',
     category: 'Architecture',
     readTime: '8 min read',
-    image: '/lovable-uploads/62f17d6a-05cb-40df-8227-75e88f970645.webp',
+    image: '/images/blog/devops-observability.jpg',
     author: 'HigzenDev Architecture',
   },
 ];

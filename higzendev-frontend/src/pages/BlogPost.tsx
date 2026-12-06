@@ -80,6 +80,7 @@ const BlogPost = () => {
         title={`${post.title} | HigzenDev Blog`}
         description={post.excerpt || `${post.title} — engineering insights and technical analysis from HigzenDev.`}
         canonical={`https://higzendev.com/blog/${blogId || ''}`}
+        ogImage={post.image}
         ogType="article"
         articleData={{ datePublished: post.date, section: post.category }}
       />
@@ -158,6 +159,16 @@ const BlogPost = () => {
         <section className="py-12 md:py-16">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
+              {/* Article Cover Thumbnail */}
+              <div className="mb-8 rounded-3xl overflow-hidden border border-border/80 dark:border-white/10 shadow-xl bg-muted aspect-video">
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  className="w-full h-full object-cover"
+                  loading="eager"
+                />
+              </div>
+
               {/* Content Card */}
               <div className="bg-card dark:bg-slate-900/70 backdrop-blur-sm rounded-3xl border border-border/80 dark:border-white/10 p-6 sm:p-8 md:p-12 shadow-lg">
                 <div 
