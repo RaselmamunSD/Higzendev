@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { ShoppingCart, CreditCard, Truck, Shield, BarChart3, Users, Smartphone, Globe, CheckCircle, ArrowRight, Star, Zap } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
@@ -8,6 +9,12 @@ import { Link } from 'react-router-dom';
 const Ecommerce = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Custom E-Commerce Platforms & Omnichannel Commerce | HigzenDev"
+        description="High-converting headless storefronts, custom multi-vendor marketplaces, secure payment gateways, and scalable retail architecture by HigzenDev."
+        canonical="https://higzendev.com/services/ecommerce"
+        serviceType="E-Commerce Platform Development"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

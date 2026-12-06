@@ -17,6 +17,7 @@ import TechStacksSection from '../components/TechStacksSection';
 import TeamSection from '../components/TeamSection';
 import ClientTestimonialsSection from '../components/ClientTestimonialsSection';
 import LocationSection from '../components/LocationSection';
+import FAQSection, { homeFaqs } from '../components/FAQSection';
 
 const Index = () => {
   return (
@@ -25,6 +26,7 @@ const Index = () => {
         title="HigzenDev | Enterprise Software Solutions, AI Systems & Dedicated Squads"
         description="HigzenDev is a premier software engineering & AI development agency founded by MD Rasel Mamun. We build high-throughput distributed backends, autonomous AI pipelines, custom web apps, and enterprise cloud solutions."
         canonical="https://higzendev.com"
+        faqs={homeFaqs}
       />
       <Header />
       <main className="flex-grow">
@@ -39,6 +41,7 @@ const Index = () => {
         <TeamSection />
         <ClientTestimonialsSection />
         <IndustriesSection />
+        <FAQSection faqs={homeFaqs} bgClass="bg-background dark:bg-background" />
         <CTA />
         <ContactSection />
         <LocationSection />

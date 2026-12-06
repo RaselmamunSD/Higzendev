@@ -1,11 +1,18 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Code, Globe, Smartphone, Zap, Shield, Users } from 'lucide-react';
 
 const WebDevelopment = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="Custom Web Application Development (React, Next.js, FastAPI) | HigzenDev"
+        description="High-performance enterprise web applications, SaaS platforms, and scalable API backends engineered with React, Next.js, TypeScript, and Node.js/Python by HigzenDev."
+        canonical="https://higzendev.com/services/web-development"
+        serviceType="Custom Web Application Development"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

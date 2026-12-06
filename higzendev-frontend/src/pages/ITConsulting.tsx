@@ -1,11 +1,18 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Users, Target, Lightbulb, TrendingUp, Shield, Cog } from 'lucide-react';
 
 const ITConsulting = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Enterprise IT Consulting & Technology Strategy | HigzenDev"
+        description="Principal-level IT strategy, architecture reviews, digital transformation consulting, and technology roadmaps by HigzenDev."
+        canonical="https://higzendev.com/services/it-consulting"
+        serviceType="Enterprise IT Consulting"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

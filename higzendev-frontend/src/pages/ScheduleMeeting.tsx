@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -32,6 +33,11 @@ const ScheduleMeeting = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-200">
+      <SEO
+        title="Schedule a Consultation Meeting | HigzenDev"
+        description="Book a video call, in-person meeting in Dhaka, or WhatsApp consultation with HigzenDev engineering leadership."
+        canonical="https://higzendev.com/schedule-meeting"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

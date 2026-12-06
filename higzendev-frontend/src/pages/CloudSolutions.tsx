@@ -1,11 +1,18 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Cloud, Shield, Zap, Database, Server, Lock } from 'lucide-react';
 
 const CloudSolutions = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Cloud Solutions & Infrastructure (AWS, GCP, Azure) | HigzenDev"
+        description="Scalable cloud migration, serverless architecture, Kubernetes orchestration, and multi-cloud infrastructure engineering by HigzenDev."
+        canonical="https://higzendev.com/services/cloud-solutions"
+        serviceType="Cloud Solutions & Infrastructure"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

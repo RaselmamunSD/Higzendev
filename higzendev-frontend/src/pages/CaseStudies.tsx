@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -99,6 +100,11 @@ const CaseStudies = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="Enterprise Case Studies & Software Results | HigzenDev"
+        description="Explore real-world software engineering and AI transformation case studies delivered by HigzenDev for FinTech, HealthTech, and SaaS clients."
+        canonical="https://higzendev.com/case-studies"
+      />
       <Header />
       
       <main className="flex-grow">

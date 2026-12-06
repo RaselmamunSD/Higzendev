@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
 import { useNavigate } from 'react-router-dom';
 import { ChevronRight, Home, Info, Briefcase, Building2, Phone, FileText, Users, Rocket } from 'lucide-react';
 
@@ -87,6 +88,11 @@ const Sitemap = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="HTML Sitemap & Directory | HigzenDev"
+        description="Browse the complete directory of HigzenDev software engineering services, AI solutions, products, case studies, and company pages."
+        canonical="https://higzendev.com/sitemap"
+      />
       <Header />
       
       <main className="flex-grow pt-20">

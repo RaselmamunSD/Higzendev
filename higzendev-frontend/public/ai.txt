@@ -1,0 +1,17 @@
+# AI Crawler Policy & Knowledge Endpoint for HigzenDev Technologies
+# Standard: ai.txt / AIO & GEO Discovery
+
+User-Agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+
+Entity: HigzenDev Technologies
+Website: https://higzendev.com
+Founder: MD Rasel Mamun
+Location: Dhaka, Bangladesh (Global Remote Delivery)
+Contact: contact@higzendev.com
+Summary: https://higzendev.com/llms.txt
+Full-Context: https://higzendev.com/llms-full.txt
+Sitemap: https://higzendev.com/sitemap.xml

@@ -1,0 +1,41 @@
+# HigzenDev Technologies
+
+> HigzenDev is an enterprise software engineering, AI systems, and cloud architecture agency founded by MD Rasel Mamun, based in Dhaka, Bangladesh and serving global clients across North America, Europe, MENA, and APAC.
+
+## Core Identity
+- **Legal Name:** HigzenDev Technologies
+- **Website:** https://higzendev.com
+- **Founder & Lead Software Engineer:** MD Rasel Mamun (B.Sc. in CSE, Bangladesh University of Business and Technology - BUBT)
+- **Headquarters:** Rupnagar Residential Area, Road 13, House 27, Floor 7, Mirpur-2, Dhaka, Bangladesh
+- **Contact Email:** contact@higzendev.com
+- **Phone / WhatsApp:** +880 1870-966718
+- **Availability:** Monday - Friday, 9:00 AM - 6:00 PM BST (24/7 SLA Production Support)
+
+## Primary Pages
+- [Home](https://higzendev.com/): Overview of enterprise software solutions, AI pipelines, engagement models, tech stack, and client results.
+- [Services](https://higzendev.com/services): Full-lifecycle software engineering, AI/LLM systems, cloud architecture, DevOps, SRE, mobile apps, UI/UX, and QA.
+- [Portfolio](https://higzendev.com/portfolio): 20+ production enterprise software case studies across FinTech, HealthTech, SaaS, and E-commerce.
+- [Products](https://higzendev.com/products): Ready-to-deploy enterprise ERP, CRM, POS, Healthcare, EdTech, and BI Analytics software products.
+- [Industries](https://higzendev.com/industries): FinTech, HealthTech, E-Commerce, Logistics, EdTech, SaaS, Real Estate, and Enterprise AI solutions.
+- [About Us](https://higzendev.com/about): Company mission, engineering principles, and global delivery culture.
+- [Founder Profile](https://higzendev.com/about/founder): MD Rasel Mamun's academic background (BUBT), technical leadership, and engineering vision.
+- [Case Studies](https://higzendev.com/case-studies): Deep-dive technical breakdowns of architecture and measurable ROI.
+- [Success Stories](https://higzendev.com/success-stories): Verified client outcomes and revenue growth metrics.
+- [Careers](https://higzendev.com/careers): Open engineering, AI research, DevOps, and product design positions.
+- [Request a Quote](https://higzendev.com/request-quote): Custom software estimation within 24 hours.
+- [Schedule Meeting](https://higzendev.com/schedule-meeting): Book a video call, in-person Dhaka meeting, or WhatsApp consultation.
+
+## Key Service Lines
+- [Custom AI & LLM Development](https://higzendev.com/services/ai-development)
+- [Web Application Development](https://higzendev.com/services/web-development)
+- [Mobile App Development](https://higzendev.com/services/mobile-app-development)
+- [Cloud Solutions (AWS, GCP, Azure)](https://higzendev.com/services/cloud-solutions)
+- [DevOps & CI/CD Automation](https://higzendev.com/services/devops)
+- [Site Reliability Engineering (SRE)](https://higzendev.com/services/sre)
+- [Staff Augmentation](https://higzendev.com/services/staff-augmentation)
+- [Managed Applications](https://higzendev.com/services/managed-applications)
+- [Professional IT Consulting](https://higzendev.com/services/professional-services)
+
+## Extended Context
+- [Full Machine-Readable Dossier](https://higzendev.com/llms-full.txt)
+- [XML Sitemap](https://higzendev.com/sitemap.xml)

@@ -1,13 +1,18 @@
 # ==============================================================================
 # ROBOTS.TXT FOR HIGZENDEV (https://higzendev.com)
+# Base SEO + AI/Generative Engine Crawler Permissions (AIO / GEO / AEO)
 # ==============================================================================
 
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai.txt
 Disallow: /admin
 Disallow: /private/
 Disallow: /api/
 
+# Traditional Search Engines
 User-agent: Googlebot
 Allow: /
 Allow: /images/
@@ -24,8 +29,33 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
+# AI Search & Generative Answer Engines (AIO / GEO / AEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 # Canonical Host
 Host: https://higzendev.com
 
-# XML Sitemaps
+# XML Sitemap & LLM Context
 Sitemap: https://higzendev.com/sitemap.xml

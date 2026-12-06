@@ -2,11 +2,17 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import QuoteForm from '../components/QuoteForm';
 
 const RequestQuote = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="Request a Free Software Project Quote | HigzenDev"
+        description="Tell us about your web, mobile, cloud, or AI software project and receive a detailed, customized estimation from HigzenDev within 24 hours."
+        canonical="https://higzendev.com/request-quote"
+      />
       <Header />
       <main className="flex-grow bg-muted/30 dark:bg-background py-16 relative overflow-hidden transition-colors duration-200">
         {/* Background decorative elements */}

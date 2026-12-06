@@ -1,10 +1,16 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 
 const VideoMeeting = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-200">
+      <SEO
+        title="Schedule a Video Consultation | HigzenDev"
+        description="Book a live Calendly video meeting with HigzenDev engineering leadership to discuss your software roadmap, AI architecture, or dedicated team."
+        canonical="https://higzendev.com/video-meeting"
+      />
       <Header />
       <main className="flex-grow">
         <section className="py-20 bg-gradient-to-b from-background via-muted/30 to-background dark:via-slate-900/40 border-b border-border/40">

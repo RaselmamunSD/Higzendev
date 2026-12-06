@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Calendar, User, Clock, Share2, Tag, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -97,6 +98,13 @@ const BlogPost = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title={`${post.title} | HigzenDev Blog`}
+        description={post.excerpt || `${post.title} — engineering insights and technical analysis from HigzenDev.`}
+        canonical={`https://higzendev.com/blog/${blogId || ''}`}
+        ogType="article"
+        articleData={{ datePublished: post.date, section: post.category }}
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Header */}

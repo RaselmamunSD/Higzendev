@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -101,6 +102,7 @@ const ServiceDetails = () => {
   if (!service) {
     return (
       <div className="min-h-screen flex flex-col">
+        <SEO title="Service Not Found | HigzenDev" noIndex />
         <Header />
         <main className="flex-grow bg-white py-20">
           <div className="container mx-auto px-4 text-center">
@@ -120,6 +122,12 @@ const ServiceDetails = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title={`${service.title} Services | HigzenDev`}
+        description={service.description}
+        canonical={`https://higzendev.com/services/${serviceId || ''}`}
+        serviceType={service.title}
+      />
       <Header />
       <main className="flex-grow bg-white">
         {/* Hero Section */}

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -116,6 +117,11 @@ const SuccessStories = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-200">
+      <SEO
+        title="Client Success Stories & Measurable Impact | HigzenDev"
+        description="Read verified client success stories showcasing revenue growth, digital transformation, and enterprise software reliability delivered by HigzenDev."
+        canonical="https://higzendev.com/success-stories"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

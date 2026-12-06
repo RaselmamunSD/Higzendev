@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -88,6 +89,12 @@ const BrandPromotion = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Digital Brand Promotion & Growth Marketing | HigzenDev"
+        description="Grow brand authority, organic search visibility, and high-intent customer acquisition with HigzenDev's data-driven digital marketing services."
+        canonical="https://higzendev.com/brand-promotion"
+        serviceType="Brand Promotion & Digital Growth"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

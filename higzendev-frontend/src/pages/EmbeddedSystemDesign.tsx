@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Cpu, Zap, Shield, Cog, Smartphone, Car, Home, Activity, CheckCircle, ArrowRight, Monitor, Wifi, Battery } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
@@ -8,6 +9,12 @@ import { Link } from 'react-router-dom';
 const EmbeddedSystemDesign = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Embedded Systems, IoT & Firmware Engineering | HigzenDev"
+        description="Custom firmware, edge computing, real-time OS (RTOS), and industrial IoT hardware-software integration engineered by HigzenDev."
+        canonical="https://higzendev.com/services/embedded-system-design"
+        serviceType="Embedded System & IoT Design"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

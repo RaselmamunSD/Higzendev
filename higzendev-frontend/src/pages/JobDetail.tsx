@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
@@ -176,6 +177,7 @@ const JobDetail = () => {
   if (!job) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
+        <SEO title="Job Not Found | HigzenDev Careers" noIndex />
         <Header />
         <main className="flex-grow py-20">
           <div className="container mx-auto px-4 text-center">
@@ -192,6 +194,11 @@ const JobDetail = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title={`${job.title} — Careers at HigzenDev`}
+        description={`Apply for ${job.title} (${job.department}) at HigzenDev Technologies. Join our global software and AI engineering team.`}
+        canonical={`https://higzendev.com/careers/${jobId || ''}`}
+      />
       <Header />
       <main className="flex-grow py-20">
         <div className="container mx-auto px-4 max-w-5xl">

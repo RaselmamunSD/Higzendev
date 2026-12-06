@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { FileText, Edit3, Users, Shield, Zap, Globe, Smartphone, BarChart3, CheckCircle, ArrowRight, Settings, Lock } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
@@ -8,6 +9,12 @@ import { Link } from 'react-router-dom';
 const CustomCMS = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Custom Headless & Enterprise CMS Development | HigzenDev"
+        description="Tailor-made headless CMS platforms, multi-channel publishing workflows, and secure editorial architectures engineered by HigzenDev."
+        canonical="https://higzendev.com/services/custom-cms"
+        serviceType="Custom CMS Development"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

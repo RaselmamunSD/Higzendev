@@ -65,6 +65,7 @@ const ServiceGoalDetailLayout: React.FC<{ config: ServiceGoalDetailConfig }> = (
         title={config.seoTitle}
         description={config.seoDescription}
         canonical={config.canonical}
+        serviceType={config.titlePrefix ? `${config.titlePrefix} ${config.titleHighlight}` : config.titleHighlight}
       />
       <Header />
 

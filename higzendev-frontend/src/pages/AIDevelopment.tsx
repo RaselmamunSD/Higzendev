@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Brain, Zap, Target, Bot, BarChart3, Eye, Mic, MessageSquare, CheckCircle, ArrowRight, Cpu, Database, Globe } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
@@ -8,6 +9,12 @@ import { Link } from 'react-router-dom';
 const AIDevelopment = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Enterprise AI, LLM & Machine Learning Development | HigzenDev"
+        description="Build custom AI agents, RAG pipelines, NLP, computer vision, and enterprise machine learning systems with HigzenDev."
+        canonical="https://higzendev.com/services/ai-development"
+        serviceType="AI & Machine Learning Development"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Database, Shield, Zap, BarChart3, Users, Lock, RefreshCw, Cloud, CheckCircle, ArrowRight } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
@@ -8,6 +9,12 @@ import { Link } from 'react-router-dom';
 const DatabaseManagement = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Enterprise Database Management & Optimization | HigzenDev"
+        description="High-availability database design, PostgreSQL, MongoDB, Redis tuning, zero-downtime migrations, and replication security by HigzenDev."
+        canonical="https://higzendev.com/services/database-management"
+        serviceType="Database Management & Engineering"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Button } from '../components/ui/button';
 
 const allBlogPosts = [
@@ -304,6 +305,11 @@ const Blog = () => {
   const filteredPosts = getFilteredPosts();
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-200">
+      <SEO
+        title="Software Engineering, AI & Cloud Architecture Blog | HigzenDev"
+        description="Read in-depth engineering articles, LLM implementation guides, cloud DevOps patterns, and industry insights from HigzenDev."
+        canonical="https://higzendev.com/blog"
+      />
       <Header />
       
       {/* Hero Section */}

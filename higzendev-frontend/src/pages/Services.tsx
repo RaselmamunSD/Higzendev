@@ -3,6 +3,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
 import ServiceDetailsSection from '../components/ServiceDetailsSection';
+import FAQSection, { homeFaqs } from '../components/FAQSection';
 import { motion } from 'framer-motion';
 import { Zap, ShieldCheck, Rocket, Code2, Clock, Award } from 'lucide-react';
 
@@ -13,6 +14,8 @@ const Services: React.FC = () => {
         title="Custom Software & AI Engineering Services | HigzenDev"
         description="Explore HigzenDev's enterprise software services: custom web apps, mobile applications, distributed cloud backends, AI LLM pipelines, and dedicated developer teams."
         canonical="https://higzendev.com/services"
+        serviceType="Enterprise Software & AI Engineering Services"
+        faqs={homeFaqs}
       />
       <Header />
       <main className="flex-grow">
@@ -163,6 +166,8 @@ const Services: React.FC = () => {
             </div>
           </div>
         </section>
+
+        <FAQSection faqs={homeFaqs} bgClass="bg-background dark:bg-background" />
 
       </main>
       <Footer />

@@ -2,6 +2,7 @@
 import React, { useEffect } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { 
   Target, 
   Shield, 
@@ -37,6 +38,11 @@ const Story = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-200">
+      <SEO
+        title="Our Story & Engineering Mission | HigzenDev"
+        description="Discover how HigzenDev Technologies was founded to deliver world-class software engineering, AI workflows, and enterprise cloud scale."
+        canonical="https://higzendev.com/about/story"
+      />
       <Header />
       <main className="flex-grow">
         {/* Our Story - Hero Section */}

@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -200,6 +201,7 @@ const CaseStudyDetail = () => {
   if (!caseStudy) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
+        <SEO title="Case Study Not Found | HigzenDev" noIndex />
         <Header />
         <main className="flex-grow flex items-center justify-center">
           <div className="text-center">
@@ -216,6 +218,11 @@ const CaseStudyDetail = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title={`${caseStudy.title} — Case Study | HigzenDev`}
+        description={caseStudy.overview || `${caseStudy.title} enterprise software case study delivered by HigzenDev.`}
+        canonical={`https://higzendev.com/case-studies/${id || ''}`}
+      />
       <Header />
       
       <main className="flex-grow">

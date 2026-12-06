@@ -1,11 +1,18 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Palette, Users, Eye, Lightbulb, Monitor, Smartphone } from 'lucide-react';
 
 const UIUXDesign = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="UI/UX Design, Design Systems & Product Prototyping | HigzenDev"
+        description="Human-centered product UI/UX design, interactive Figma prototypes, accessibility compliance, and scalable design systems by HigzenDev."
+        canonical="https://higzendev.com/services/ui-ux-design"
+        serviceType="UI/UX Product Design"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

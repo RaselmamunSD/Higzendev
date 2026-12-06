@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -57,6 +58,7 @@ const JobApplication = () => {
   if (!job) {
     return (
       <div className="min-h-screen flex flex-col">
+        <SEO title="Job Application | HigzenDev" noIndex />
         <Header />
         <main className="flex-grow bg-white py-20">
           <div className="container mx-auto px-4 text-center">
@@ -76,6 +78,11 @@ const JobApplication = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title={`Apply for ${job.title} | HigzenDev Careers`}
+        description={`Submit your application for ${job.title} (${job.department}) at HigzenDev Technologies.`}
+        canonical={`https://higzendev.com/careers/${jobId || ''}/apply`}
+      />
       <Header />
       <main className="flex-grow bg-white">
         {/* Header */}

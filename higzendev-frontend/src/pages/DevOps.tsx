@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { ArrowRight, GitBranch, Server, Cloud, Code, Monitor, Shield, Zap, Target, Users, CheckCircle, Wrench } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
@@ -8,6 +9,12 @@ import { Link } from 'react-router-dom';
 const DevOps = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="DevOps Automation, CI/CD & Kubernetes Services | HigzenDev"
+        description="Accelerate software delivery with Terraform IaC, Docker, Kubernetes orchestration, automated CI/CD pipelines, and observability by HigzenDev."
+        canonical="https://higzendev.com/services/devops"
+        serviceType="DevOps & Infrastructure Automation"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

@@ -1,11 +1,18 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Smartphone, Apple, Play, Users, Zap, Shield } from 'lucide-react';
 
 const MobileAppDevelopment = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="iOS, Android & Cross-Platform Mobile App Development | HigzenDev"
+        description="Build native and cross-platform iOS and Android apps with React Native, Flutter, Swift, and Kotlin engineered for scale by HigzenDev."
+        canonical="https://higzendev.com/services/mobile-app-development"
+        serviceType="Mobile App Development"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

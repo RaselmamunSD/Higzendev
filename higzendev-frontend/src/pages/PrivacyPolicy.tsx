@@ -1,10 +1,16 @@
 import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
 
 const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="Privacy Policy | HigzenDev Technologies"
+        description="Learn how HigzenDev Technologies collects, protects, and handles your personal and project information responsibly."
+        canonical="https://higzendev.com/privacy-policy"
+      />
       <Header />
       
       <main className="flex-grow pt-20">

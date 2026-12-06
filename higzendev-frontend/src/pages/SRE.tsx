@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Shield, Server, Monitor, AlertTriangle, TrendingUp, Clock, Target, Users, CheckCircle, Zap, BarChart, Activity } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
@@ -8,6 +9,12 @@ import { Link } from 'react-router-dom';
 const SRE = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Site Reliability Engineering (SRE) & 24/7 Cloud Operations | HigzenDev"
+        description="Ensure 99.99% production reliability with HigzenDev SRE: SLO monitoring, incident response automation, chaos testing, and high-availability engineering."
+        canonical="https://higzendev.com/services/sre"
+        serviceType="Site Reliability Engineering (SRE)"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

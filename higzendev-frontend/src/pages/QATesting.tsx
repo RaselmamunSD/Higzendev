@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { Shield, Bug, Zap, CheckCircle, Target, Users, Monitor, Smartphone, Globe, ArrowRight, BarChart3, Clock } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
@@ -8,6 +9,12 @@ import { Link } from 'react-router-dom';
 const QATesting = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Software QA, Automated Testing & Security Audits | HigzenDev"
+        description="Zero-defect software releases with automated end-to-end testing, load benchmarking, and security QA services by HigzenDev."
+        canonical="https://higzendev.com/services/qa-testing"
+        serviceType="Software Quality Assurance & Testing"
+      />
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}

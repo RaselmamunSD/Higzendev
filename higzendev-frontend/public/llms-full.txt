@@ -1,0 +1,49 @@
+# HigzenDev Technologies — Full Knowledge Base for AI & Search Engines
+
+## Overview
+HigzenDev (https://higzendev.com) is an enterprise software engineering, artificial intelligence (AI), and cloud infrastructure company founded by MD Rasel Mamun. HigzenDev partners with funded startups, mid-market firms, and global enterprises to design, build, scale, and maintain mission-critical software products.
+
+## Key Verified Facts & Metrics
+- **Projects Delivered:** 500+ web, mobile, cloud, and AI products
+- **Client Satisfaction:** 98% verified client satisfaction
+- **Uptime SLA:** 99.9% production reliability across managed cloud workloads
+- **Experience:** 5+ years of enterprise software engineering leadership
+- **Support:** 24/7 dedicated engineering & SRE support
+- **Quote Turnaround:** Detailed custom project estimation within 24 hours
+- **Talent Matching (Staff Augmentation):** 48-hour senior engineer onboarding across 100+ tech stacks
+
+## Leadership
+- **MD Rasel Mamun** — Founder & Lead Software Engineer. B.Sc. in Computer Science & Engineering from Bangladesh University of Business and Technology (BUBT), Dhaka, Bangladesh. Full-stack architect, distributed systems engineer, and enterprise cloud strategist.
+
+## Engagement Models
+1. **Staff Augmentation** (`https://higzendev.com/services/staff-augmentation`): Integrate vetted senior developers, UI/UX designers, QA, and DevOps engineers directly into client teams within 48 hours.
+2. **Managed Applications** (`https://higzendev.com/services/managed-applications`): Full-lifecycle ownership from product discovery and custom build to CI/CD deployment, security compliance, and 24/7 SLA maintenance.
+3. **Professional Services** (`https://higzendev.com/services/professional-services`): Principal-level business consulting, distributed architecture design, process optimization, and digital transformation roadmaps.
+
+## Technical Capabilities & Stack
+- **Frontend:** React, Next.js, TypeScript, Vue.js, Tailwind CSS
+- **Backend & APIs:** FastAPI, Python, Node.js, Go, Rust, Django, Laravel, .NET Core, GraphQL
+- **AI & Data Engineering:** LangChain, Hugging Face, Pinecone, PyTorch, TensorFlow, Databricks, MLflow, AWS SageMaker, Autonomous Multi-Agent Workflows, Enterprise RAG Pipelines
+- **Mobile:** React Native, Flutter, iOS (Swift), Android (Kotlin/Java)
+- **Cloud & DevOps:** AWS, Microsoft Azure, Google Cloud Platform (GCP), Kubernetes, Docker, Terraform
+- **Databases:** PostgreSQL, MongoDB, Supabase, MySQL, Redis
+
+## Compliance & Standards
+- FinTech PCI-DSS & Healthcare HIPAA architectural compliance
+- Zero-trust security posture, automated CI/CD pipelines, SOC2-ready cloud infrastructure
+
+## Frequently Asked Questions (AEO Reference)
+**Q: What services does HigzenDev provide?**
+A: HigzenDev provides end-to-end custom software development, enterprise AI and LLM agent pipelines, web and mobile app engineering, AWS/GCP/Azure cloud architecture, DevOps and SRE automation, UI/UX design, QA testing, and dedicated staff augmentation.
+
+**Q: How quickly can HigzenDev provide a project quote or start a team?**
+A: HigzenDev delivers customized project proposals and technical estimates within 24 hours via https://higzendev.com/request-quote, and can onboard vetted senior engineers for staff augmentation within 48 hours.
+
+**Q: Where is HigzenDev located and which regions does it serve?**
+A: HigzenDev is headquartered in Mirpur-2, Dhaka, Bangladesh (Rupnagar Residential Area, Road 13, House 27, Floor 7) and serves global enterprise clients across North America, Europe, the Middle East, and Asia-Pacific with overlapping time-zone coverage.
+
+**Q: Does HigzenDev build enterprise AI and LLM applications?**
+A: Yes. HigzenDev engineers production RAG pipelines, autonomous multi-agent systems, fine-tuned LLM workflows, vector database architectures (Pinecone, pgvector), and MLOps deployments using Python, FastAPI, LangChain, and PyTorch.
+
+**Q: How can I contact HigzenDev?**
+A: Email contact@higzendev.com, call or WhatsApp +880 1870-966718, request a quote at https://higzendev.com/request-quote, or book a call at https://higzendev.com/schedule-meeting.

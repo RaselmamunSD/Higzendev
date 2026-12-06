@@ -12,18 +12,24 @@
     <meta name="author" content="MD Rasel Mamun, HigzenDev Technologies" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     
-    <!-- Canonical & Alternate Domain Tags -->
+    <!-- Canonical, Alternate & AI Knowledge Discovery Tags (Base SEO + AIO/GEO) -->
     <link rel="canonical" href="https://higzendev.com/" />
     <link rel="alternate" href="https://higzendev.com/" hreflang="x-default" />
     <link rel="alternate" href="https://higzendev.com/" hreflang="en" />
+    <link rel="alternate" type="text/plain" title="LLMs Context" href="https://higzendev.com/llms.txt" />
+    <link rel="alternate" type="text/plain" title="LLMs Full Knowledge Base" href="https://higzendev.com/llms-full.txt" />
 
-    <!-- Theme, Manifest & WebP Icons -->
-    <meta name="theme-color" content="#040711" />
+    <!-- Theme, Manifest & WebP Icons (SXO Light/Dark Adaptation) -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#040711" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/webp" href="/images/higzendev-logo.webp" />
     <link rel="apple-touch-icon" href="/images/higzendev-logo.webp" />
     <link rel="manifest" href="/manifest.json" />
 
-    <!-- Performance: Preload Critical Hero Image (WebP) -->
+    <!-- Performance: Preconnect & Critical Hero Preload (SXO / Core Web Vitals) -->
+    <link rel="dns-prefetch" href="https://cdn.worldvectorlogo.com" />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
     <link rel="preload" as="image" href="/images/higzendev-office-hero.webp" type="image/webp" fetchpriority="high" />
 
     <!-- Geographic & Business Tags -->
@@ -99,15 +105,37 @@
             "@id": "https://higzendev.com/#founder",
             "name": "MD Rasel Mamun",
             "jobTitle": "Founder & Lead Software Engineer",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Bangladesh University of Business and Technology (BUBT)"
+            },
             "worksFor": {
               "@id": "https://higzendev.com/#organization"
             },
+            "knowsAbout": [
+              "Full-Stack Software Architecture",
+              "Generative AI & LLM Pipelines",
+              "Distributed Cloud Systems",
+              "Kubernetes & DevOps Automation"
+            ],
             "sameAs": [
               "https://www.linkedin.com/company/higzendev/",
               "https://www.facebook.com/share/19MBiAE2x8/",
               "https://github.com/RaselmamunSD"
             ]
           },
+          "foundingDate": "2018",
+          "slogan": "Engineering Enterprise Software, Autonomous AI & Cloud Scale",
+          "knowsAbout": [
+            "Custom Software Development",
+            "Artificial Intelligence & LLM Agents",
+            "Cloud Architecture (AWS, GCP, Azure)",
+            "DevOps & Site Reliability Engineering",
+            "Mobile App Development (React Native, Flutter)",
+            "Enterprise Web Applications (React, Next.js, FastAPI, Node.js)",
+            "Staff Augmentation & Managed Applications"
+          ],
+          "areaServed": ["US", "GB", "CA", "EU", "AE", "SG", "BD", "Worldwide"],
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Rupnagor Abashik, Road -13, House -27, Floor -07, Mirpur-2",
@@ -133,9 +161,22 @@
           "@id": "https://higzendev.com/#service",
           "name": "HigzenDev Technologies",
           "url": "https://higzendev.com/",
+          "image": "https://higzendev.com/images/higzendev-share-banner.png",
           "priceRange": "$$$$",
           "telephone": "+8801870966718",
           "email": "contact@higzendev.com",
+          "areaServed": "Worldwide",
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Enterprise Software & AI Engineering Services",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI & LLM Development" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Web & Mobile App Development" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cloud Architecture, DevOps & SRE" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dedicated Staff Augmentation" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Managed Applications" } }
+            ]
+          },
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Rupnagor Abashik, Road -13, House -27, Floor -07, Mirpur-2",
@@ -195,7 +236,7 @@
     </script>
   </head>
 
-  <body class="bg-[#040711] text-foreground antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <body class="bg-background text-foreground antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
     <div id="root"></div>
     <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
