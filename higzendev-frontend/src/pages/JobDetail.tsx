@@ -26,129 +26,129 @@ const JobDetail = () => {
 
   const jobs: Record<string, any> = {
     "senior-ai-engineer": {
-      title: "Senior AI Engineer",
+      title: "Senior AI & LLM Engineer",
       department: "Engineering",
       type: "Full-time",
-      location: "San Francisco, CA / Remote",
-      experience: "5+ years",
-      salary: "$150,000 - $200,000",
-      description: "We're looking for an experienced AI Engineer to help build and scale our mental health AI systems.",
+      location: "Dhaka / Remote",
+      experience: "4+ years",
+      salary: "$120,000 - $175,000",
+      description: "Design and deploy production RAG pipelines, autonomous multi-agent workflows, and LLM systems for enterprise clients.",
       responsibilities: [
-        "Design and implement machine learning models for emotion detection",
-        "Collaborate with clinical team to ensure AI accuracy and safety",
-        "Optimize AI performance and scalability",
-        "Stay current with latest AI research and technologies"
+        "Architect and optimize LLM agent pipelines, vector search, and fine-tuned models",
+        "Integrate AI workflows reliably into FastAPI and Node.js backend services",
+        "Implement evaluation benchmarks, latency optimization, and safety guardrails",
+        "Collaborate with cross-functional squads on cutting-edge AI deliverables"
       ],
       requirements: [
-        "PhD or Master's in Computer Science, AI, or related field",
-        "5+ years of experience in machine learning and AI",
-        "Strong programming skills in Python and TensorFlow/PyTorch",
-        "Experience with healthcare AI is a plus"
+        "Bachelor's or Master's in Computer Science, AI, or equivalent practical mastery",
+        "4+ years of production Python, LangChain, PyTorch, or TensorFlow experience",
+        "Hands-on expertise with vector databases (Pinecone, pgvector) and cloud GPUs",
+        "Strong system design and MLOps deployment fundamentals"
       ]
     },
     "senior-frontend-developer": {
-      title: "Senior Frontend Developer",
+      title: "Senior Frontend Architect (React / Next.js)",
       department: "Engineering",
       type: "Full-time",
-      location: "Remote",
+      location: "Remote Worldwide",
       experience: "4+ years",
-      salary: "$120,000 - $160,000",
-      description: "Build beautiful and intuitive user interfaces for our mental health platform.",
+      salary: "$110,000 - $155,000",
+      description: "Craft high-performance, accessible enterprise web applications and scalable design systems with React and Next.js.",
       responsibilities: [
-        "Develop responsive web applications using React and TypeScript",
-        "Create accessible and inclusive user interfaces",
-        "Optimize application performance and user experience",
-        "Collaborate with designers and backend engineers"
+        "Develop responsive enterprise interfaces using React, Next.js, and TypeScript",
+        "Architect reusable component libraries and accessible WCAG-compliant UI systems",
+        "Optimize Core Web Vitals, bundle sizes, and client-side state orchestration",
+        "Partner closely with UI/UX designers and distributed backend engineers"
       ],
       requirements: [
-        "4+ years of experience with React and modern JavaScript",
-        "Strong understanding of web accessibility standards",
-        "Experience with TypeScript and state management",
-        "Portfolio demonstrating excellent UI/UX work"
+        "4+ years of production experience with React, Next.js, and TypeScript",
+        "Deep mastery of Tailwind CSS, modern state management, and web performance",
+        "Strong grasp of accessibility (ARIA), testing, and responsive architecture",
+        "Portfolio or GitHub demonstrating high-craft production web interfaces"
       ]
     },
     "product-designer": {
-      title: "Product Designer",
+      title: "Senior Product & UI/UX Designer",
       department: "Design",
       type: "Full-time",
-      location: "New York / Remote",
+      location: "Remote Worldwide",
       experience: "3+ years",
-      salary: "$100,000 - $140,000",
-      description: "Design empathetic and accessible experiences for users seeking mental health support.",
+      salary: "$95,000 - $135,000",
+      description: "Lead end-to-end UX research, Figma design systems, and crisp product experiences for global SaaS and mobile platforms.",
       responsibilities: [
-        "Create user-centered designs for web and mobile applications",
-        "Conduct user research and usability testing",
-        "Develop design systems and maintain brand consistency",
-        "Collaborate with product and engineering teams"
+        "Create intuitive user flows, wireframes, and polished UI for web and mobile apps",
+        "Conduct user research, heuristic audits, and interactive prototype validation",
+        "Maintain scalable Figma design tokens and hand off crisp specs to engineering",
+        "Collaborate directly with founders and product managers on client roadmaps"
       ],
       requirements: [
-        "3+ years of experience in product design",
-        "Strong portfolio showcasing UX/UI design work",
-        "Proficiency in Figma and design tools",
-        "Understanding of accessibility and inclusive design principles"
+        "3+ years of product design experience across B2B SaaS or consumer apps",
+        "Strong portfolio showcasing user-centered UX thinking and visual craft",
+        "Expert proficiency in Figma, component tokens, and responsive design systems",
+        "Understanding of accessibility standards and frontend implementation constraints"
       ]
     },
     "backend-engineer": {
-      title: "Backend Engineer",
+      title: "Backend & Distributed Systems Engineer",
       department: "Engineering",
       type: "Full-time",
-      location: "Remote",
+      location: "Dhaka / Remote",
       experience: "3+ years",
-      salary: "$110,000 - $150,000",
-      description: "Build scalable and secure backend systems for our healthcare platform.",
+      salary: "$105,000 - $145,000",
+      description: "Architect resilient microservices, GraphQL/REST APIs, and high-throughput backends using Node.js, FastAPI, Go, and PostgreSQL.",
       responsibilities: [
-        "Design and implement RESTful APIs and microservices",
-        "Ensure system security and HIPAA compliance",
-        "Optimize database queries and system performance",
-        "Write clean, maintainable, and well-tested code"
+        "Design and implement fault-tolerant RESTful APIs and distributed services",
+        "Ensure enterprise security, authentication, and FinTech/HIPAA data compliance",
+        "Optimize complex PostgreSQL/MongoDB/Redis queries and caching layers",
+        "Write clean, well-tested, maintainable code with automated CI/CD coverage"
       ],
       requirements: [
-        "3+ years of backend development experience",
-        "Strong knowledge of Node.js, Python, or similar languages",
-        "Experience with databases (PostgreSQL, MongoDB)",
-        "Understanding of healthcare data security standards"
+        "3+ years of production backend engineering experience",
+        "Strong proficiency in Python (FastAPI/Django), Node.js, or Go",
+        "Deep familiarity with PostgreSQL, Redis, Docker, and cloud messaging",
+        "Experience designing secure, horizontally scalable architectures"
       ]
     },
     "data-scientist": {
-      title: "Data Scientist",
+      title: "Data & MLOps Engineer",
       department: "Data & Analytics",
       type: "Full-time",
-      location: "Boston / Remote",
+      location: "Remote Worldwide",
       experience: "4+ years",
-      salary: "$130,000 - $170,000",
-      description: "Analyze user data to improve mental health outcomes and AI model performance.",
+      salary: "$120,000 - $165,000",
+      description: "Build scalable feature stores, Databricks lakehouse pipelines, MLflow evaluation harnesses, and real-time analytics models.",
       responsibilities: [
-        "Build predictive models to improve user outcomes",
-        "Analyze large datasets to extract meaningful insights",
-        "Collaborate with AI and product teams on data strategies",
-        "Create data visualizations and reports for stakeholders"
+        "Build predictive ML models and streaming analytics pipelines for client platforms",
+        "Design reliable ETL/ELT workflows across Databricks, Spark, and cloud warehouses",
+        "Automate model training, experiment tracking with MLflow, and drift monitoring",
+        "Translate complex data trends into clear executive dashboards and insights"
       ],
       requirements: [
-        "Master's or PhD in Data Science, Statistics, or related field",
-        "4+ years of experience in data science and analytics",
-        "Proficiency in Python, R, and SQL",
-        "Experience with machine learning frameworks and statistical modeling"
+        "Bachelor's or Master's in Data Science, Computer Science, or Statistics",
+        "4+ years of production experience in data engineering and applied ML",
+        "Strong fluency in Python, SQL, PySpark, and cloud data platforms",
+        "Experience deploying and monitoring ML models in production environments"
       ]
     },
-    "clinical-psychologist": {
-      title: "Clinical Psychologist",
-      department: "Clinical",
+    "cloud-devops-engineer": {
+      title: "Cloud & DevOps Engineer (AWS / Kubernetes)",
+      department: "Cloud & DevOps",
       type: "Full-time",
-      location: "Remote",
-      experience: "Licensed",
-      salary: "$90,000 - $130,000",
-      description: "Provide clinical oversight and ensure our AI systems meet therapeutic standards.",
+      location: "Remote Worldwide",
+      experience: "3+ years",
+      salary: "$115,000 - $155,000",
+      description: "Automate multi-region cloud infrastructure using Terraform, Docker, Kubernetes, GitHub Actions CI/CD, and zero-trust observability.",
       responsibilities: [
-        "Review AI-generated content for clinical accuracy",
-        "Provide guidance on mental health best practices",
-        "Collaborate with product team on feature development",
-        "Ensure compliance with clinical and ethical standards"
+        "Manage production Kubernetes clusters and Infrastructure-as-Code with Terraform",
+        "Build zero-downtime CI/CD pipelines with automated security scanning",
+        "Implement Prometheus/Grafana observability, alerting, and 99.9%+ SLO reliability",
+        "Lead cloud cost optimization and disaster recovery automation across AWS/GCP"
       ],
       requirements: [
-        "Licensed Clinical Psychologist (PhD or PsyD)",
-        "3+ years of clinical experience",
-        "Understanding of digital mental health tools",
-        "Strong communication and collaboration skills"
+        "3+ years of DevOps, SRE, or cloud infrastructure engineering experience",
+        "Hands-on expertise with AWS/GCP/Azure, Terraform, Docker, and Kubernetes",
+        "Strong Linux networking, IAM security, and CI/CD scripting knowledge",
+        "Relevant cloud certifications (AWS Solutions Architect / CKA) are a plus"
       ]
     }
   };
@@ -211,10 +211,10 @@ const JobDetail = () => {
 
           <div className="bg-card p-8 md:p-12 rounded-lg border border-border mb-8">
             <div className="flex flex-wrap gap-3 mb-6">
-              <span className="px-4 py-2 bg-primary/10 text-primary text-sm font-medium rounded-full">
+              <span className="px-4 py-1.5 bg-primary/10 border border-primary/25 text-primary text-sm font-semibold rounded-full">
                 {job.department}
               </span>
-              <span className="px-4 py-2 bg-secondary/10 text-secondary text-sm font-medium rounded-full">
+              <span className="px-4 py-1.5 bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-sm font-semibold rounded-full">
                 {job.type}
               </span>
             </div>

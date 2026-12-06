@@ -13,28 +13,28 @@ const CareersHeroSection = () => {
   };
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-20 lg:py-28 bg-gradient-to-b from-background via-muted/30 to-background dark:via-slate-950/40">
+    <section className="relative py-14 sm:py-16 lg:py-20 flex items-center justify-center overflow-hidden bg-gradient-to-b from-background via-muted/25 to-background dark:via-slate-950/50 border-b border-border/50">
       {/* Dynamic Canvas Particles */}
       <ParticleBackground />
 
       {/* Ambient background glows */}
       <motion.div 
         animate={{ 
-          scale: [1, 1.2, 1],
-          opacity: [0.15, 0.25, 0.15],
-          x: [0, 30, 0]
+          scale: [1, 1.15, 1],
+          opacity: [0.12, 0.2, 0.12],
+          x: [0, 20, 0]
         }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/4 left-1/4 w-[450px] h-[450px] bg-primary/20 rounded-full blur-[140px] pointer-events-none" 
+        className="absolute top-1/4 left-1/4 w-[420px] h-[420px] bg-primary/15 rounded-full blur-[140px] pointer-events-none" 
       />
       <motion.div 
         animate={{ 
-          scale: [1.2, 1, 1.2],
-          opacity: [0.12, 0.22, 0.12],
-          x: [0, -30, 0]
+          scale: [1.15, 1, 1.15],
+          opacity: [0.1, 0.18, 0.1],
+          x: [0, -20, 0]
         }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/20 rounded-full blur-[130px] pointer-events-none" 
+        className="absolute bottom-1/4 right-1/4 w-[380px] h-[380px] bg-cyan-500/15 rounded-full blur-[130px] pointer-events-none" 
       />
 
       {/* Cyber grid subtle overlay */}
@@ -95,17 +95,16 @@ const CareersHeroSection = () => {
               <Button
                 size="lg"
                 onClick={() => scrollToSection('open-positions')}
-                className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 hover:from-primary/90 hover:to-blue-700 text-white font-bold px-8 py-6 rounded-xl shadow-xl shadow-primary/25 group transition-all duration-300 hover:scale-105"
+                className="bg-gradient-to-r from-primary to-blue-600 hover:opacity-95 text-white font-semibold px-7 py-6 rounded-xl shadow-md shadow-primary/20 group transition-all duration-300 hover:scale-[1.02]"
               >
                 <span>Explore Open Roles</span>
-                <ArrowDown className="w-4 h-4 ml-2 group-hover:translate-y-1 transition-transform animate-bounce" />
+                <ArrowDown className="w-4 h-4 ml-2 group-hover:translate-y-1 transition-transform" />
               </Button>
 
               <Button
-                variant="outline"
                 size="lg"
                 onClick={() => scrollToSection('why-join-us')}
-                className="border-border/80 hover:bg-muted font-semibold px-7 py-6 rounded-xl transition-all duration-300 hover:scale-105"
+                className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-cyan-400 hover:border-primary/50 font-semibold px-7 py-6 rounded-xl shadow-sm transition-all duration-300"
               >
                 <span>Why Work With Us</span>
               </Button>
