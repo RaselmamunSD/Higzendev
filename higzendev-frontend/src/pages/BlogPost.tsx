@@ -1,100 +1,78 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Calendar, User, Clock, Share2, Tag, BookOpen } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Calendar, User, Clock, Share2, Tag, BookOpen } from 'lucide-react';
+import { allBlogPosts } from '../data/blogPosts';
 
 const BlogPost = () => {
   const { blogId } = useParams();
 
-  const blogPosts = {
-    'ai-enterprise-software': {
-      title: 'The Future of AI in Enterprise Software',
-      date: 'May 5, 2025',
-      author: 'John Smith',
-      readTime: '8 min read',
-      category: 'Technology',
-      content: `
-        <p>Artificial Intelligence is revolutionizing the enterprise software landscape at an unprecedented pace. From automating routine tasks to providing intelligent insights, AI is becoming an integral part of modern business operations.</p>
-        
-        <h2>The Current State of AI in Enterprise</h2>
-        <p>Today's enterprises are leveraging AI across various domains including customer service, data analysis, process automation, and predictive analytics. The integration of AI technologies has shown remarkable improvements in efficiency and decision-making capabilities.</p>
-        
-        <h2>Key Benefits of AI Integration</h2>
-        <ul>
-          <li>Automated decision making processes</li>
-          <li>Enhanced customer experience through personalization</li>
-          <li>Predictive maintenance and analytics</li>
-          <li>Improved operational efficiency</li>
-          <li>Better risk management and fraud detection</li>
-        </ul>
-        
-        <h2>Challenges and Considerations</h2>
-        <p>While AI offers tremendous opportunities, enterprises must also navigate challenges such as data privacy, implementation costs, and the need for skilled professionals.</p>
-        
-        <h2>Looking Forward</h2>
-        <p>The future of AI in enterprise software looks promising with advancements in machine learning, natural language processing, and computer vision continuing to drive innovation.</p>
-      `
-    },
-    'secure-coding-practices': {
-      title: 'Secure Coding Practices Every Developer Should Know',
-      date: 'April 22, 2025',
-      author: 'Sarah Johnson',
-      readTime: '12 min read',
-      category: 'Security',
-      content: `
-        <p>Security should be at the forefront of every developer's mind. With cyber threats becoming increasingly sophisticated, implementing secure coding practices is no longer optional—it's essential.</p>
-        
-        <h2>Input Validation</h2>
-        <p>Always validate and sanitize user inputs to prevent injection attacks. Use parameterized queries and input validation libraries.</p>
-        
-        <h2>Authentication and Authorization</h2>
-        <p>Implement robust authentication mechanisms and ensure proper authorization checks at every level of your application.</p>
-        
-        <h2>Data Encryption</h2>
-        <p>Encrypt sensitive data both at rest and in transit. Use strong encryption algorithms and manage keys securely.</p>
-        
-        <h2>Error Handling</h2>
-        <p>Implement proper error handling that doesn't expose sensitive information to potential attackers.</p>
-        
-        <h2>Regular Security Updates</h2>
-        <p>Keep all dependencies and frameworks updated to their latest secure versions.</p>
-      `
-    }
+  const detailedContentMap: Record<string, string> = {
+    'ai-enterprise-software': `
+      <p>Artificial Intelligence is revolutionizing the enterprise software landscape at an unprecedented pace. From automating routine tasks to providing intelligent insights, AI is becoming an integral part of modern business operations.</p>
+      <h2>The Current State of AI in Enterprise</h2>
+      <p>Today's enterprises are leveraging AI across customer service, data analysis, process automation, and predictive analytics. Integration of LLM and RAG architectures delivers measurable efficiency and decision-making gains.</p>
+      <h2>Key Benefits of AI Integration</h2>
+      <ul>
+        <li>Automated decision making and autonomous multi-agent workflows</li>
+        <li>Personalized enterprise search and customer experience</li>
+        <li>Predictive maintenance, telemetry, and operational analytics</li>
+        <li>Improved risk management and automated fraud detection</li>
+      </ul>
+      <h2>Looking Forward</h2>
+      <p>With advancements in LLM reasoning, vector search, and cloud GPU orchestration, enterprise AI is rapidly moving from prototypes to mission-critical production infrastructure.</p>
+    `,
+    'secure-coding-practices': `
+      <p>Security should be built into every layer of modern engineering. With evolving threat vectors, secure coding and zero-trust architecture are essential from day one.</p>
+      <h2>Input Validation &amp; Parameterized Queries</h2>
+      <p>Always validate and sanitize untrusted payloads using strict schemas, and rely on parameterized queries to eliminate injection vectors.</p>
+      <h2>Authentication, Encryption &amp; Updates</h2>
+      <ul>
+        <li>Enforce short-lived tokens, MFA, and granular role-based access control</li>
+        <li>Encrypt sensitive data both at rest and in transit with managed KMS keys</li>
+        <li>Automate dependency audits and container vulnerability scanning in CI/CD</li>
+      </ul>
+    `,
   };
 
-  const defaultPosts = Array.from({ length: 20 }, (_, i) => ({
-    id: `post-${i + 1}`,
-    title: `Blog Post ${i + 1}: ${i % 3 === 0 ? 'Technology Trends' : i % 3 === 1 ? 'Development Best Practices' : 'Industry Insights'}`,
-    date: `May ${Math.floor(Math.random() * 30) + 1}, 2025`,
-    author: ['John Smith', 'Sarah Johnson', 'Mike Chen', 'Emily Davis'][Math.floor(Math.random() * 4)],
-    readTime: `${Math.floor(Math.random() * 10) + 5} min read`,
-    category: ['Technology', 'Development', 'Business', 'Security'][Math.floor(Math.random() * 4)],
-    content: `
-      <p>This is a sample blog post demonstrating the structure and layout of our blog articles. Each post contains valuable insights and information about various topics in technology and software development.</p>
-      
-      <h2>Main Content Section</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
-      
-      <h2>Key Points</h2>
-      <ul>
-        <li>Important insight number one</li>
-        <li>Critical information to consider</li>
-        <li>Best practices and recommendations</li>
-        <li>Future outlook and trends</li>
-      </ul>
-      
-      <h2>Conclusion</h2>
-      <p>In conclusion, staying updated with the latest trends and best practices is crucial for success in today's rapidly evolving technology landscape.</p>
-    `
-  }));
+  const matchedSummary = allBlogPosts.find((p) => p.id === blogId) || allBlogPosts[0];
 
-  const post = blogPosts[blogId as keyof typeof blogPosts] || 
-    defaultPosts.find(p => p.id === blogId) || 
-    defaultPosts[0];
+  const post = {
+    id: matchedSummary.id,
+    title: matchedSummary.title,
+    excerpt: matchedSummary.excerpt,
+    date: matchedSummary.date,
+    author: matchedSummary.author || 'MD Rasel Mamun',
+    readTime: matchedSummary.readTime,
+    category: matchedSummary.category,
+    image: matchedSummary.image,
+    content:
+      detailedContentMap[matchedSummary.id] ||
+      `
+        <p>${matchedSummary.excerpt}</p>
+        <h2>Core Architectural Takeaways</h2>
+        <p>At HigzenDev Technologies, our engineering teams apply these ${matchedSummary.category} practices across distributed cloud backends, high-concurrency enterprise web applications, and AI-powered platforms.</p>
+        <ul>
+          <li>Design modular, fault-tolerant systems built for horizontal scalability</li>
+          <li>Automate testing, observability, and zero-downtime CI/CD deployments</li>
+          <li>Maintain zero-trust security posture and strict SLA telemetry</li>
+          <li>Align technical execution directly with measurable business ROI</li>
+        </ul>
+        <h2>Conclusion</h2>
+        <p>Adopting proven ${matchedSummary.category} standards enables engineering organizations to ship faster, reduce operational overhead, and deliver resilient software experiences at global scale.</p>
+      `,
+  };
+
+  const sameCategoryRelated = allBlogPosts.filter(
+    (p) => p.category === post.category && p.id !== post.id
+  );
+  const otherRelated = allBlogPosts.filter(
+    (p) => p.category !== post.category && p.id !== post.id
+  );
+  const relatedPosts = [...sameCategoryRelated, ...otherRelated].slice(0, 3);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -216,47 +194,74 @@ const BlogPost = () => {
                 <p className="text-muted-foreground">Explore more engineering insights and architecture guides</p>
               </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-                {defaultPosts.slice(0, 4).map((relatedPost, index) => (
-                  <Link 
-                    key={index}
-                    to={`/blog/${relatedPost.id}`}
-                    className="group block bg-card dark:bg-slate-900/75 rounded-2xl overflow-hidden border border-border/80 dark:border-white/10 hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1"
-                  >
-                    <div className="h-44 bg-gradient-to-br from-primary/15 via-cyan-500/10 to-blue-500/15 relative overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-t from-card/90 to-transparent"></div>
-                      <div className="absolute bottom-4 left-4">
-                        <span className="px-3 py-1 bg-primary text-white text-xs font-semibold rounded-full shadow-sm">
-                          {relatedPost.category}
-                        </span>
-                      </div>
-                    </div>
-                    
-                    <div className="p-6">
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
-                        <Calendar className="h-3.5 w-3.5 text-primary" />
-                        <span>{relatedPost.date}</span>
-                      </div>
-                      
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3 group-hover:text-primary transition-colors line-clamp-2">
-                        {relatedPost.title}
-                      </h3>
-                      
-                      <div className="flex items-center justify-between text-sm text-muted-foreground">
-                        <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center text-white text-xs font-bold">
-                            {relatedPost.author.split(' ').map(n => n[0]).join('')}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                {relatedPosts.map((relatedPost) => {
+                  const authorName = relatedPost.author || 'MD Rasel Mamun';
+                  const authorInitials = authorName
+                    .split(' ')
+                    .map((n) => n[0])
+                    .join('')
+                    .slice(0, 2);
+                  return (
+                    <Link
+                      key={relatedPost.id}
+                      to={`/blog/${relatedPost.id}`}
+                      className="group bg-card dark:bg-slate-900/75 rounded-2xl overflow-hidden border border-border/80 dark:border-white/10 hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
+                    >
+                      <div>
+                        {/* Real Cover Image */}
+                        <div className="h-48 relative overflow-hidden bg-muted">
+                          <img
+                            src={relatedPost.image}
+                            alt={relatedPost.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
+                          <div className="absolute top-3.5 left-3.5">
+                            <span className="px-3 py-1 bg-primary text-white text-xs font-semibold rounded-full shadow-md">
+                              {relatedPost.category}
+                            </span>
                           </div>
-                          <span>{relatedPost.author}</span>
                         </div>
-                        <span className="flex items-center gap-1">
-                          <Clock className="h-3.5 w-3.5 text-primary" />
-                          {relatedPost.readTime}
+
+                        <div className="p-6 pb-4">
+                          <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3 font-medium">
+                            <span className="inline-flex items-center gap-1.5">
+                              <Calendar className="h-3.5 w-3.5 text-primary" />
+                              {relatedPost.date}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                              <Clock className="h-3.5 w-3.5 text-primary" />
+                              {relatedPost.readTime}
+                            </span>
+                          </div>
+
+                          <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2.5 group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                            {relatedPost.title}
+                          </h3>
+
+                          <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                            {relatedPost.excerpt}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="px-6 pb-5 pt-3 border-t border-border/50 flex items-center justify-between text-xs">
+                        <div className="flex items-center gap-2 text-muted-foreground font-medium">
+                          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center text-white text-[10px] font-bold">
+                            {authorInitials}
+                          </div>
+                          <span>{authorName}</span>
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-primary font-semibold">
+                          <span>Read</span>
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                         </span>
                       </div>
-                    </div>
-                  </Link>
-                ))}
+                    </Link>
+                  );
+                })}
               </div>
               
               <div className="text-center mt-12">
