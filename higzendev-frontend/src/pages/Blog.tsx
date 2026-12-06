@@ -6,7 +6,7 @@ import Footer from '../components/Footer';
 import SEO from '../components/SEO';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
-import { ArrowRight, Calendar, Clock, Search, BookOpen, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Calendar, Clock, Search, Sparkles, X } from 'lucide-react';
 import { allBlogPosts } from '../data/blogPosts';
 
 const Blog = () => {
@@ -53,18 +53,13 @@ const Blog = () => {
       <Header />
 
       {/* Modern Editorial Hero Section */}
-      <section className="relative pt-10 sm:pt-12 pb-10 sm:pb-12 overflow-hidden bg-gradient-to-b from-background via-muted/25 to-background dark:via-slate-950/50 border-b border-border/50">
+      <section className="relative pt-6 sm:pt-8 pb-8 sm:pb-10 overflow-hidden bg-gradient-to-b from-background via-muted/25 to-background dark:via-slate-950/50 border-b border-border/50">
         <div className="absolute -top-24 left-1/3 w-[500px] h-[260px] bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[360px] h-[220px] bg-cyan-500/10 rounded-full blur-[130px] pointer-events-none" />
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-5xl">
           <div className="text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest mb-5">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>HigzenDev Engineering Journal</span>
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white mb-5 tracking-tight leading-[1.12]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight leading-[1.12]">
               Blog &amp;{' '}
               <span className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 bg-clip-text text-transparent">
                 Technical Articles
