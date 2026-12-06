@@ -108,15 +108,15 @@ const BlogPost = () => {
       <Header />
       <main className="flex-grow">
         {/* Hero Header */}
-        <section className="relative py-16 md:py-24 bg-gradient-to-b from-card to-background overflow-hidden">
+        <section className="relative py-12 md:py-16 bg-gradient-to-b from-muted/30 to-background border-b border-border/40 overflow-hidden">
           {/* Background glow effects */}
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-accent/10 rounded-full blur-3xl"></div>
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
           
           <div className="container mx-auto px-4 relative z-10">
             <Link 
               to="/blog" 
-              className="inline-flex items-center text-primary hover:text-accent transition-colors mb-8 group"
+              className="inline-flex items-center px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-cyan-400 hover:border-primary/50 text-sm font-semibold shadow-sm transition-all mb-8 group"
             >
               <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" />
               Back to Blog
@@ -124,50 +124,51 @@ const BlogPost = () => {
             
             <div className="max-w-4xl mx-auto">
               {/* Category Badge */}
-              <div className="mb-6">
-                <span className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary/20 to-accent/20 text-primary text-sm font-medium rounded-full border border-primary/30">
-                  <Tag className="h-3 w-3" />
+              <div className="mb-5">
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 text-primary text-sm font-semibold rounded-full border border-primary/25">
+                  <Tag className="h-3.5 w-3.5" />
                   {post.category}
                 </span>
               </div>
               
               {/* Title */}
-              <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground mb-8 leading-tight">
+              <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white mb-6 leading-tight">
                 {post.title}
               </h1>
               
               {/* Meta Info */}
-              <div className="flex flex-wrap items-center gap-4 md:gap-6 text-muted-foreground mb-8">
-                <div className="flex items-center gap-2 bg-card/50 px-4 py-2 rounded-full border border-border">
+              <div className="flex flex-wrap items-center gap-3 md:gap-4 text-slate-600 dark:text-slate-300 mb-8 text-sm">
+                <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border border-border/80 shadow-sm">
                   <User className="h-4 w-4 text-primary" />
-                  <span>{post.author}</span>
+                  <span className="font-medium">{post.author}</span>
                 </div>
-                <div className="flex items-center gap-2 bg-card/50 px-4 py-2 rounded-full border border-border">
+                <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border border-border/80 shadow-sm">
                   <Calendar className="h-4 w-4 text-primary" />
                   <span>{post.date}</span>
                 </div>
-                <div className="flex items-center gap-2 bg-card/50 px-4 py-2 rounded-full border border-border">
+                <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full border border-border/80 shadow-sm">
                   <Clock className="h-4 w-4 text-primary" />
                   <span>{post.readTime}</span>
                 </div>
               </div>
               
               {/* Action Buttons */}
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3">
                 <Button 
-                  variant="outline" 
+                  type="button"
                   size="sm"
-                  className="border-primary/50 text-primary hover:bg-primary/10 hover:text-primary"
+                  onClick={() => navigator.clipboard?.writeText(window.location.href)}
+                  className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary hover:border-primary/50 rounded-xl shadow-sm"
                 >
-                  <Share2 className="h-4 w-4 mr-2" />
+                  <Share2 className="h-4 w-4 mr-2 text-primary" />
                   Share Article
                 </Button>
                 <Button 
-                  variant="outline" 
+                  type="button"
                   size="sm"
-                  className="border-accent/50 text-accent hover:bg-accent/10 hover:text-accent"
+                  className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary hover:border-primary/50 rounded-xl shadow-sm"
                 >
-                  <BookOpen className="h-4 w-4 mr-2" />
+                  <BookOpen className="h-4 w-4 mr-2 text-primary" />
                   Save for Later
                 </Button>
               </div>
@@ -176,11 +177,11 @@ const BlogPost = () => {
         </section>
 
         {/* Article Content */}
-        <section className="py-16 md:py-20">
+        <section className="py-12 md:py-16">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               {/* Content Card */}
-              <div className="bg-card/30 backdrop-blur-sm rounded-2xl border border-border p-8 md:p-12">
+              <div className="bg-card dark:bg-slate-900/70 backdrop-blur-sm rounded-3xl border border-border/80 dark:border-white/10 p-6 sm:p-8 md:p-12 shadow-lg">
                 <div 
                   className="blog-content"
                   dangerouslySetInnerHTML={{ __html: post.content }}
@@ -188,15 +189,15 @@ const BlogPost = () => {
               </div>
               
               {/* Author Card */}
-              <div className="mt-12 bg-gradient-to-r from-card to-card/50 rounded-2xl border border-border p-6 md:p-8">
+              <div className="mt-10 bg-card dark:bg-slate-900/70 rounded-2xl border border-border/80 dark:border-white/10 p-6 md:p-8 shadow-md">
                 <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-xl font-bold">
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center text-white text-xl font-bold shadow-md">
                     {post.author.split(' ').map(n => n[0]).join('')}
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground mb-1">Written by</p>
-                    <h3 className="text-xl font-bold text-foreground">{post.author}</h3>
-                    <p className="text-muted-foreground text-sm">Content Writer & Tech Enthusiast</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">Written by</p>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">{post.author}</h3>
+                    <p className="text-muted-foreground text-sm">Software Engineering &amp; AI Contributor</p>
                   </div>
                 </div>
               </div>
@@ -205,14 +206,14 @@ const BlogPost = () => {
         </section>
 
         {/* Related Posts */}
-        <section className="py-16 md:py-20 bg-card/50">
+        <section className="py-16 bg-muted/30 dark:bg-muted/10 border-t border-border/40">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                  Related <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Articles</span>
+                <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">
+                  Related <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-cyan-500 to-blue-600">Articles</span>
                 </h2>
-                <p className="text-muted-foreground">Explore more insights and knowledge</p>
+                <p className="text-muted-foreground">Explore more engineering insights and architecture guides</p>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
@@ -220,13 +221,12 @@ const BlogPost = () => {
                   <Link 
                     key={index}
                     to={`/blog/${relatedPost.id}`}
-                    className="group block bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10"
+                    className="group block bg-card dark:bg-slate-900/75 rounded-2xl overflow-hidden border border-border/80 dark:border-white/10 hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1"
                   >
-                    {/* Image Placeholder with Gradient */}
-                    <div className="h-48 bg-gradient-to-br from-primary/20 via-accent/10 to-card relative overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent"></div>
+                    <div className="h-44 bg-gradient-to-br from-primary/15 via-cyan-500/10 to-blue-500/15 relative overflow-hidden">
+                      <div className="absolute inset-0 bg-gradient-to-t from-card/90 to-transparent"></div>
                       <div className="absolute bottom-4 left-4">
-                        <span className="px-3 py-1 bg-primary/20 text-primary text-xs font-medium rounded-full border border-primary/30">
+                        <span className="px-3 py-1 bg-primary text-white text-xs font-semibold rounded-full shadow-sm">
                           {relatedPost.category}
                         </span>
                       </div>
@@ -234,23 +234,23 @@ const BlogPost = () => {
                     
                     <div className="p-6">
                       <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
-                        <Calendar className="h-3 w-3" />
+                        <Calendar className="h-3.5 w-3.5 text-primary" />
                         <span>{relatedPost.date}</span>
                       </div>
                       
-                      <h3 className="text-lg font-bold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3 group-hover:text-primary transition-colors line-clamp-2">
                         {relatedPost.title}
                       </h3>
                       
                       <div className="flex items-center justify-between text-sm text-muted-foreground">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-xs font-bold">
+                          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center text-white text-xs font-bold">
                             {relatedPost.author.split(' ').map(n => n[0]).join('')}
                           </div>
                           <span>{relatedPost.author}</span>
                         </div>
                         <span className="flex items-center gap-1">
-                          <Clock className="h-3 w-3" />
+                          <Clock className="h-3.5 w-3.5 text-primary" />
                           {relatedPost.readTime}
                         </span>
                       </div>
@@ -261,7 +261,7 @@ const BlogPost = () => {
               
               <div className="text-center mt-12">
                 <Link to="/blog">
-                  <Button className="bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white px-8 py-3 rounded-full">
+                  <Button className="bg-gradient-to-r from-primary to-blue-600 hover:opacity-95 text-white px-8 py-6 rounded-xl font-semibold shadow-md shadow-primary/20">
                     View All Articles
                     <ArrowLeft className="ml-2 h-4 w-4 rotate-180" />
                   </Button>
@@ -330,7 +330,7 @@ const BlogPost = () => {
         }
         
         .blog-content a:hover {
-          color: hsl(var(--accent));
+          color: hsl(var(--primary) / 0.8);
         }
         
         .blog-content blockquote {
