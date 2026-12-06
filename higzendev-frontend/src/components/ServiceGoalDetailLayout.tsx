@@ -59,8 +59,6 @@ export interface ServiceGoalDetailConfig {
 }
 
 const ServiceGoalDetailLayout: React.FC<{ config: ServiceGoalDetailConfig }> = ({ config }) => {
-  const HeroIcon = config.heroIcon;
-
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-200">
       <SEO
@@ -72,7 +70,7 @@ const ServiceGoalDetailLayout: React.FC<{ config: ServiceGoalDetailConfig }> = (
 
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-background via-muted/30 to-background dark:via-slate-950/60 border-b border-border/50 overflow-hidden">
+        <section className="relative pt-4 sm:pt-5 pb-12 sm:pb-16 bg-gradient-to-b from-background via-muted/30 to-background dark:via-slate-950/60 border-b border-border/50 overflow-hidden">
           <div className="absolute -top-24 left-1/3 w-[520px] h-[280px] bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
           <div className="absolute bottom-0 right-1/4 w-[380px] h-[240px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
 
@@ -82,7 +80,7 @@ const ServiceGoalDetailLayout: React.FC<{ config: ServiceGoalDetailConfig }> = (
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4 }}
-              className="mb-8"
+              className="mb-4 sm:mb-6"
             >
               <Link
                 to="/#business-goals"
@@ -94,21 +92,11 @@ const ServiceGoalDetailLayout: React.FC<{ config: ServiceGoalDetailConfig }> = (
             </motion.div>
 
             <div className="text-center max-w-4xl mx-auto">
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45 }}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest mb-6"
-              >
-                <HeroIcon className="w-3.5 h-3.5" />
-                <span>{config.badge}</span>
-              </motion.div>
-
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.08 }}
-                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12] mb-6"
+                transition={{ duration: 0.55, delay: 0.05 }}
+                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12] mb-5"
               >
                 {config.titlePrefix ? `${config.titlePrefix} ` : ''}
                 <span className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 bg-clip-text text-transparent">
