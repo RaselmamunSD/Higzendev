@@ -1,99 +1,99 @@
 import React from 'react';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
 import { Monitor, Users, Code, Settings } from 'lucide-react';
+import ServiceGoalDetailLayout, { ServiceGoalDetailConfig } from '../components/ServiceGoalDetailLayout';
 
-const StaffAugmentation = () => {
-  return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Header />
-      <main className="flex-grow">
-        {/* Hero Section */}
-        <section className="py-20 bg-gradient-to-br from-primary/10 via-background to-accent/10 relative overflow-hidden">
-          <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
-          <div className="container mx-auto px-4 text-center relative">
-            <Monitor className="mx-auto mb-6 text-primary" size={64} />
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Staff Augmentation
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Enhance your development team with our skilled professionals. We provide talented developers, designers, and tech experts to seamlessly integrate with your existing team.
-            </p>
-          </div>
-        </section>
+const staffAugmentationConfig: ServiceGoalDetailConfig = {
+  seoTitle: 'Staff Augmentation Services | Dedicated Senior Engineers | HigzenDev',
+  seoDescription:
+    'Scale your engineering capacity fast with HigzenDev Staff Augmentation. Integrate top 1% vetted developers, UI/UX designers, and cloud architects directly into your team.',
+  canonical: 'https://higzendev.com/services/staff-augmentation',
+  badge: 'Extended Engineering Workbench',
+  titlePrefix: 'Staff',
+  titleHighlight: 'Augmentation',
+  subtitle:
+    'Enhance your development velocity with top-tier vetted engineers, UI/UX designers, and cloud specialists who integrate seamlessly into your existing workflows.',
+  heroIcon: Monitor,
+  metrics: [
+    { value: '48h', label: 'Talent Matching' },
+    { value: '100+', label: 'Tech Stacks Covered' },
+    { value: '98%', label: 'Client Retention' },
+  ],
+  featuresHeading: 'Why Choose Our Staff Augmentation Services?',
+  featuresSubheading:
+    'Get immediate access to senior technical specialists without long recruitment cycles or permanent hiring overhead.',
+  features: [
+    {
+      icon: Users,
+      title: 'Expert Talent Pool',
+      description:
+        'Access a curated network of experienced full-stack engineers, UI/UX designers, QA specialists, and DevOps architects ready to join your squad.',
+      colorClass: 'text-sky-600 dark:text-sky-400',
+      bgClass: 'bg-sky-500/10 border-sky-500/25',
+      borderHoverClass: 'hover:border-sky-400/60',
+    },
+    {
+      icon: Code,
+      title: 'Technical Excellence',
+      description:
+        'Our professionals bring battle-tested expertise across modern frameworks, cloud-native architectures, and agile engineering best practices.',
+      colorClass: 'text-purple-600 dark:text-purple-400',
+      bgClass: 'bg-purple-500/10 border-purple-500/25',
+      borderHoverClass: 'hover:border-purple-400/60',
+    },
+    {
+      icon: Settings,
+      title: 'Flexible Scaling',
+      description:
+        'Scale your team up or down seamlessly based on roadmap milestones and sprint velocity without long-term hiring overhead.',
+      colorClass: 'text-emerald-600 dark:text-emerald-400',
+      bgClass: 'bg-emerald-500/10 border-emerald-500/25',
+      borderHoverClass: 'hover:border-emerald-400/60',
+    },
+    {
+      icon: Monitor,
+      title: 'Seamless Integration',
+      description:
+        'Our engineers adapt immediately to your Git workflows, Jira/Linear boards, Slack channels, and timezone overlaps for peak productivity.',
+      colorClass: 'text-blue-600 dark:text-blue-400',
+      bgClass: 'bg-blue-500/10 border-blue-500/25',
+      borderHoverClass: 'hover:border-blue-400/60',
+    },
+  ],
+  processHeading: 'Our Integration Process',
+  processSubheading: 'From initial skill alignment to full sprint contribution in days, not months.',
+  processSteps: [
+    {
+      number: '1',
+      title: 'Requirements Analysis',
+      description:
+        'We analyze your technical stack, roadmap priorities, team culture, and collaboration cadence.',
+    },
+    {
+      number: '2',
+      title: 'Talent Matching',
+      description:
+        'We handpick top-fit engineers from our vetted collective tailored to your exact domain requirements.',
+    },
+    {
+      number: '3',
+      title: 'Quick Integration',
+      description:
+        'Your augmented engineers onboard into your repositories, standups, and tooling from day one.',
+    },
+    {
+      number: '4',
+      title: 'Ongoing Support',
+      description:
+        'Continuous performance alignment, sprint velocity tracking, and dedicated account oversight.',
+    },
+  ],
+  ctaTitle: 'Ready to Scale Your Engineering Team?',
+  ctaDescription:
+    'Tell us the roles and skill sets you need, and we will match you with senior specialists within 48 hours.',
+};
 
-        {/* Content Section */}
-        <section className="py-16 bg-background">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Why Choose Our Staff Augmentation Services?</h2>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-                <div className="bg-card p-8 rounded-xl shadow-card-glow hover:shadow-glow transition-all duration-300 border border-border group hover:scale-105">
-                  <Users className="text-primary mb-4 group-hover:scale-110 transition-transform" size={48} />
-                  <h3 className="text-2xl font-semibold mb-4">Expert Talent Pool</h3>
-                  <p className="text-muted-foreground leading-relaxed">Access to a diverse pool of experienced developers, designers, and technical specialists ready to join your team.</p>
-                </div>
-                
-                <div className="bg-card p-8 rounded-xl shadow-card-glow hover:shadow-glow transition-all duration-300 border border-border group hover:scale-105">
-                  <Code className="text-primary mb-4 group-hover:scale-110 transition-transform" size={48} />
-                  <h3 className="text-2xl font-semibold mb-4">Technical Excellence</h3>
-                  <p className="text-muted-foreground leading-relaxed">Our professionals are skilled in the latest technologies and development methodologies to ensure high-quality deliverables.</p>
-                </div>
-                
-                <div className="bg-card p-8 rounded-xl shadow-card-glow hover:shadow-glow transition-all duration-300 border border-border group hover:scale-105">
-                  <Settings className="text-primary mb-4 group-hover:scale-110 transition-transform" size={48} />
-                  <h3 className="text-2xl font-semibold mb-4">Flexible Scaling</h3>
-                  <p className="text-muted-foreground leading-relaxed">Scale your team up or down based on project requirements without the overhead of permanent hiring.</p>
-                </div>
-                
-                <div className="bg-card p-8 rounded-xl shadow-card-glow hover:shadow-glow transition-all duration-300 border border-border group hover:scale-105">
-                  <Monitor className="text-primary mb-4 group-hover:scale-110 transition-transform" size={48} />
-                  <h3 className="text-2xl font-semibold mb-4">Seamless Integration</h3>
-                  <p className="text-muted-foreground leading-relaxed">Our professionals quickly adapt to your workflow, tools, and company culture for maximum productivity.</p>
-                </div>
-              </div>
-
-              <div className="bg-card p-8 rounded-xl border border-border shadow-card-glow">
-                <h3 className="text-2xl font-bold mb-6">Our Process</h3>
-                <div className="space-y-4">
-                  <div className="flex items-start">
-                    <div className="bg-primary text-primary-foreground rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1 font-bold">1</div>
-                    <div>
-                      <h4 className="font-semibold text-lg mb-2">Requirements Analysis</h4>
-                      <p className="text-muted-foreground">We understand your project needs, technical requirements, and team dynamics.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start">
-                    <div className="bg-primary text-primary-foreground rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1 font-bold">2</div>
-                    <div>
-                      <h4 className="font-semibold text-lg mb-2">Talent Matching</h4>
-                      <p className="text-muted-foreground">We select the best-fit professionals from our talent pool based on your specific requirements.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start">
-                    <div className="bg-primary text-primary-foreground rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1 font-bold">3</div>
-                    <div>
-                      <h4 className="font-semibold text-lg mb-2">Quick Integration</h4>
-                      <p className="text-muted-foreground">Our professionals join your team and start contributing to your projects immediately.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start">
-                    <div className="bg-primary text-primary-foreground rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1 font-bold">4</div>
-                    <div>
-                      <h4 className="font-semibold text-lg mb-2">Ongoing Support</h4>
-                      <p className="text-muted-foreground">We provide continuous support and ensure optimal performance throughout the engagement.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
-  );
+const StaffAugmentation: React.FC = () => {
+  return <ServiceGoalDetailLayout config={staffAugmentationConfig} />;
 };
 
 export default StaffAugmentation;

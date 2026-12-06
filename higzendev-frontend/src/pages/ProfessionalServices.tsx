@@ -1,145 +1,113 @@
 import React from 'react';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
 import { Heart, Lightbulb, Target, TrendingUp } from 'lucide-react';
+import ServiceGoalDetailLayout, { ServiceGoalDetailConfig } from '../components/ServiceGoalDetailLayout';
 
-const ProfessionalServices = () => {
-  return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Header />
-      <main className="flex-grow">
-        {/* Hero Section */}
-        <section className="py-20 bg-gradient-to-br from-primary/10 via-background to-accent/10 relative overflow-hidden">
-          <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
-          <div className="container mx-auto px-4 text-center relative">
-            <Heart className="mx-auto mb-6 text-primary" size={64} />
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Professional Services
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Strategic consulting and technical expertise to optimize your organization's performance, streamline processes, and achieve your business objectives.
-            </p>
-          </div>
-        </section>
+const professionalServicesConfig: ServiceGoalDetailConfig = {
+  seoTitle: 'Professional IT & Business Consulting Services | HigzenDev',
+  seoDescription:
+    'Strategic business consulting, technical architecture design, process optimization, and enterprise digital transformation by HigzenDev.',
+  canonical: 'https://higzendev.com/services/professional-services',
+  badge: 'Strategic & Technical Advisory',
+  titlePrefix: 'Professional',
+  titleHighlight: 'Services',
+  subtitle:
+    'Strategic consulting and principal-level technical expertise to optimize organizational performance, modernize legacy workflows, and accelerate business growth.',
+  heroIcon: Heart,
+  metrics: [
+    { value: '150+', label: 'Advisories Led' },
+    { value: '3.2x', label: 'Avg ROI Impact' },
+    { value: '15+', label: 'Industry Verticals' },
+  ],
+  featuresHeading: 'Comprehensive Consulting Solutions',
+  featuresSubheading:
+    'Aligning technology strategy, architecture decisions, and operational workflows directly with measurable business outcomes.',
+  features: [
+    {
+      icon: Lightbulb,
+      title: 'Business Consulting',
+      description:
+        'Strategic guidance to help leadership make confident technology investments, streamline operations, and unlock sustainable revenue growth.',
+      colorClass: 'text-amber-600 dark:text-amber-400',
+      bgClass: 'bg-amber-500/10 border-amber-500/25',
+      borderHoverClass: 'hover:border-amber-400/60',
+    },
+    {
+      icon: Target,
+      title: 'Technical Consulting',
+      description:
+        'Principal-level advice on distributed architecture, stack selection, AI adoption, and cloud migration strategies tailored to your scale.',
+      colorClass: 'text-sky-600 dark:text-sky-400',
+      bgClass: 'bg-sky-500/10 border-sky-500/25',
+      borderHoverClass: 'hover:border-sky-400/60',
+    },
+    {
+      icon: TrendingUp,
+      title: 'Process Optimization',
+      description:
+        'Audit and automate bottlenecks across engineering and business operations to boost throughput, cut waste, and elevate quality.',
+      colorClass: 'text-emerald-600 dark:text-emerald-400',
+      bgClass: 'bg-emerald-500/10 border-emerald-500/25',
+      borderHoverClass: 'hover:border-emerald-400/60',
+    },
+    {
+      icon: Heart,
+      title: 'Digital Transformation',
+      description:
+        'Guide your enterprise smoothly from legacy systems to modern cloud-native and AI-enabled platforms with zero operational disruption.',
+      colorClass: 'text-rose-600 dark:text-rose-400',
+      bgClass: 'bg-rose-500/10 border-rose-500/25',
+      borderHoverClass: 'hover:border-rose-400/60',
+    },
+  ],
+  checklistHeading: 'Our Consulting Services',
+  checklistGroups: [
+    {
+      title: 'Business Consulting',
+      items: [
+        'Strategic Planning & Roadmapping',
+        'Business Process Analysis',
+        'Market Research & Feasibility Analysis',
+        'Digital Strategy Development',
+        'Enterprise Change Management',
+      ],
+    },
+    {
+      title: 'Technical Consulting',
+      items: [
+        'Technology Architecture Design',
+        'System Integration Planning',
+        'Security Assessment & Compliance Planning',
+        'Performance Optimization Audits',
+        'Technology Roadmap Development',
+      ],
+    },
+  ],
+  processHeading: 'Our Consulting Approach',
+  processSubheading: 'A structured 3-phase methodology built to deliver actionable clarity and execution speed.',
+  processSteps: [
+    {
+      number: '1',
+      title: 'Assess',
+      description: 'Analyze your current systems, bottlenecks, and high-leverage growth opportunities.',
+    },
+    {
+      number: '2',
+      title: 'Design',
+      description: 'Craft tailored technical architectures, operational playbooks, and phased execution roadmaps.',
+    },
+    {
+      number: '3',
+      title: 'Implement',
+      description: 'Partner with your teams through execution, governance, and continuous performance optimization.',
+    },
+  ],
+  ctaTitle: 'Transform Your Business Strategy Today',
+  ctaDescription:
+    'Book a strategic advisory session with our principal consultants to map out your technical and operational roadmap.',
+};
 
-        {/* Content Section */}
-        <section className="py-16 bg-background">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Comprehensive Consulting Solutions</h2>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-                <div className="bg-card p-8 rounded-xl shadow-card-glow hover:shadow-glow transition-all duration-300 border border-border group hover:scale-105">
-                  <Lightbulb className="text-primary mb-4 group-hover:scale-110 transition-transform" size={48} />
-                  <h3 className="text-2xl font-semibold mb-4">Business Consulting</h3>
-                  <p className="text-muted-foreground leading-relaxed">Strategic guidance to help you make informed decisions, optimize operations, and achieve sustainable growth.</p>
-                </div>
-                
-                <div className="bg-card p-8 rounded-xl shadow-card-glow hover:shadow-glow transition-all duration-300 border border-border group hover:scale-105">
-                  <Target className="text-primary mb-4 group-hover:scale-110 transition-transform" size={48} />
-                  <h3 className="text-2xl font-semibold mb-4">Technical Consulting</h3>
-                  <p className="text-muted-foreground leading-relaxed">Expert technical advice on architecture, technology selection, and implementation strategies for your projects.</p>
-                </div>
-                
-                <div className="bg-card p-8 rounded-xl shadow-card-glow hover:shadow-glow transition-all duration-300 border border-border group hover:scale-105">
-                  <TrendingUp className="text-primary mb-4 group-hover:scale-110 transition-transform" size={48} />
-                  <h3 className="text-2xl font-semibold mb-4">Process Optimization</h3>
-                  <p className="text-muted-foreground leading-relaxed">Analyze and improve your business processes to increase efficiency, reduce costs, and enhance productivity.</p>
-                </div>
-                
-                <div className="bg-card p-8 rounded-xl shadow-card-glow hover:shadow-glow transition-all duration-300 border border-border group hover:scale-105">
-                  <Heart className="text-primary mb-4 group-hover:scale-110 transition-transform" size={48} />
-                  <h3 className="text-2xl font-semibold mb-4">Digital Transformation</h3>
-                  <p className="text-muted-foreground leading-relaxed">Guide your organization through digital transformation initiatives to stay competitive in the modern marketplace.</p>
-                </div>
-              </div>
-
-              <div className="bg-card p-8 rounded-xl mb-8 border border-border shadow-card-glow">
-                <h3 className="text-2xl font-bold mb-6">Our Consulting Services</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div>
-                    <h4 className="text-lg font-semibold mb-4 text-primary">Business Consulting</h4>
-                    <ul className="space-y-2">
-                      <li className="flex items-center">
-                        <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center mr-3 text-sm font-bold">✓</div>
-                        <span className="text-muted-foreground">Strategic Planning</span>
-                      </li>
-                      <li className="flex items-center">
-                        <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center mr-3 text-sm font-bold">✓</div>
-                        <span className="text-muted-foreground">Business Process Analysis</span>
-                      </li>
-                      <li className="flex items-center">
-                        <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center mr-3 text-sm font-bold">✓</div>
-                        <span className="text-muted-foreground">Market Research & Analysis</span>
-                      </li>
-                      <li className="flex items-center">
-                        <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center mr-3 text-sm font-bold">✓</div>
-                        <span className="text-muted-foreground">Digital Strategy Development</span>
-                      </li>
-                      <li className="flex items-center">
-                        <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center mr-3 text-sm font-bold">✓</div>
-                        <span className="text-muted-foreground">Change Management</span>
-                      </li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-semibold mb-4 text-primary">Technical Consulting</h4>
-                    <ul className="space-y-2">
-                      <li className="flex items-center">
-                        <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center mr-3 text-sm font-bold">✓</div>
-                        <span className="text-muted-foreground">Technology Architecture Design</span>
-                      </li>
-                      <li className="flex items-center">
-                        <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center mr-3 text-sm font-bold">✓</div>
-                        <span className="text-muted-foreground">System Integration Planning</span>
-                      </li>
-                      <li className="flex items-center">
-                        <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center mr-3 text-sm font-bold">✓</div>
-                        <span className="text-muted-foreground">Security Assessment & Planning</span>
-                      </li>
-                      <li className="flex items-center">
-                        <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center mr-3 text-sm font-bold">✓</div>
-                        <span className="text-muted-foreground">Performance Optimization</span>
-                      </li>
-                      <li className="flex items-center">
-                        <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center mr-3 text-sm font-bold">✓</div>
-                        <span className="text-muted-foreground">Technology Roadmap Development</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-gradient-to-r from-primary/10 to-accent/10 p-8 rounded-xl border border-border">
-                <h3 className="text-2xl font-bold mb-4">Our Approach</h3>
-                <p className="text-muted-foreground mb-4 leading-relaxed">
-                  We take a holistic approach to consulting, combining deep industry knowledge with technical expertise to deliver actionable insights and sustainable solutions. Our consultants work closely with your team to understand your unique challenges and opportunities.
-                </p>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-                  <div className="text-center">
-                    <div className="bg-primary text-primary-foreground rounded-full w-14 h-14 flex items-center justify-center mx-auto mb-3 font-bold text-lg">1</div>
-                    <h4 className="font-semibold mb-2 text-lg">Assess</h4>
-                    <p className="text-sm text-muted-foreground">Analyze current state and identify opportunities</p>
-                  </div>
-                  <div className="text-center">
-                    <div className="bg-primary text-primary-foreground rounded-full w-14 h-14 flex items-center justify-center mx-auto mb-3 font-bold text-lg">2</div>
-                    <h4 className="font-semibold mb-2 text-lg">Design</h4>
-                    <p className="text-sm text-muted-foreground">Develop tailored solutions and strategies</p>
-                  </div>
-                  <div className="text-center">
-                    <div className="bg-primary text-primary-foreground rounded-full w-14 h-14 flex items-center justify-center mx-auto mb-3 font-bold text-lg">3</div>
-                    <h4 className="font-semibold mb-2 text-lg">Implement</h4>
-                    <p className="text-sm text-muted-foreground">Execute solutions with ongoing support</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
-  );
+const ProfessionalServices: React.FC = () => {
+  return <ServiceGoalDetailLayout config={professionalServicesConfig} />;
 };
 
 export default ProfessionalServices;
