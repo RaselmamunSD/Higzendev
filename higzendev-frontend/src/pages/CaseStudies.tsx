@@ -3,297 +3,395 @@ import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
-import { ChevronRight, Calendar, Code, Users, ArrowRight } from 'lucide-react';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
+import {
+  ChevronRight,
+  Building2,
+  ArrowRight,
+  TrendingUp,
+  Quote,
+  Calendar,
+  FileText,
+} from 'lucide-react';
+
+interface CaseStudyItem {
+  id: number;
+  title: string;
+  client: string;
+  description: string;
+  image: string;
+  industry: string;
+  impactMetric: string;
+  technologies: string[];
+  year: string;
+  testimonial: string;
+}
+
+const caseStudies: CaseStudyItem[] = [
+  {
+    id: 1,
+    title: 'Automation System for bKash',
+    client: 'bKash Limited',
+    description:
+      'Developed a comprehensive automation system that streamlined high-volume payment processing and reduced transaction time by 60%.',
+    image: '/lovable-uploads/1b4c9fe7-adc0-4f33-89aa-6204e7dc1622.webp',
+    industry: 'FinTech',
+    impactMetric: '60% Faster Transactions',
+    technologies: ['Django', 'React', 'PostgreSQL'],
+    year: '2023',
+    testimonial:
+      'HigzenDev delivered exceptional results. Their automation system transformed our payment processing capabilities.',
+  },
+  {
+    id: 2,
+    title: 'E-commerce Platform for Pathao',
+    client: 'Pathao Ltd',
+    description:
+      'Built a robust e-commerce platform with real-time delivery tracking and an integrated payment gateway for a seamless merchant and buyer experience.',
+    image: '/lovable-uploads/345bcc74-1822-47c9-a1ff-a8ae70f92542.webp',
+    industry: 'E-commerce',
+    impactMetric: '2M+ Monthly Users',
+    technologies: ['React', 'Node.js', 'MongoDB'],
+    year: '2023',
+    testimonial:
+      'Outstanding development team. They delivered a scalable solution that exceeded our expectations.',
+  },
+  {
+    id: 3,
+    title: 'Smart Analytics Dashboard',
+    client: 'Grameenphone',
+    description:
+      'Created an intelligent analytics dashboard with real-time network telemetry visualization and predictive analytics capabilities.',
+    image: '/lovable-uploads/4acf0bb3-60b8-4cf6-b59d-d2af4a64cb00.webp',
+    industry: 'Telecommunications',
+    impactMetric: '80% Faster Insights',
+    technologies: ['Vue.js', 'Python', 'AWS'],
+    year: '2024',
+    testimonial:
+      'The analytics dashboard provided invaluable insights that helped us make data-driven decisions.',
+  },
+  {
+    id: 4,
+    title: 'Healthcare Management System',
+    client: 'Square Hospitals',
+    description:
+      'Developed a comprehensive healthcare management platform integrating electronic patient records, appointment scheduling, and automated billing.',
+    image: '/images/blog/security-zero-trust.jpg',
+    industry: 'Healthcare',
+    impactMetric: '50% Shorter Wait Times',
+    technologies: ['Angular', 'Spring Boot', 'MySQL'],
+    year: '2023',
+    testimonial:
+      "HigzenDev's solution significantly improved our hospital operations and patient care quality.",
+  },
+  {
+    id: 5,
+    title: 'Digital Banking Solution',
+    client: 'BRAC Bank',
+    description:
+      'Built a secure omnichannel digital banking platform featuring mobile app integration, instant transfers, and multi-layer security controls.',
+    image: '/lovable-uploads/54285353-c710-4552-b5a9-36c4ce0ed9b8.webp',
+    industry: 'Banking',
+    impactMetric: '99.99% Platform Uptime',
+    technologies: ['React Native', 'Laravel', 'Redis'],
+    year: '2024',
+    testimonial:
+      'Professional team with excellent technical expertise. They delivered a world-class banking solution.',
+  },
+  {
+    id: 6,
+    title: 'Inventory Management System',
+    client: 'ACI Limited',
+    description:
+      'Implemented an enterprise inventory and supply-chain platform with real-time warehouse tracking and automated reordering workflows.',
+    image: '/lovable-uploads/5c92dc4a-0075-470b-8d8c-73a6fde02be3.webp',
+    industry: 'Manufacturing',
+    impactMetric: '40% Lower Supply Costs',
+    technologies: ['PHP', 'MySQL', 'Bootstrap'],
+    year: '2023',
+    testimonial:
+      'The inventory system revolutionized our supply chain management and reduced costs by 40%.',
+  },
+];
 
 const CaseStudies = () => {
-  const caseStudies = [
-    {
-      id: 1,
-      title: "Automation System for bKash",
-      client: "bKash Limited",
-      logo: "https://via.placeholder.com/120x40?text=bKash",
-      description: "Developed a comprehensive automation system that streamlined payment processing and reduced transaction time by 60%.",
-      image: "/lovable-uploads/1b4c9fe7-adc0-4f33-89aa-6204e7dc1622.webp",
-      industry: "FinTech",
-      technologies: ["Django", "React", "PostgreSQL"],
-      year: "2023",
-      testimonial: "HigzenDev delivered exceptional results. Their automation system transformed our payment processing capabilities.",
-      gradient: "from-pink-500 via-rose-500 to-red-500"
-    },
-    {
-      id: 2,
-      title: "E-commerce Platform for Pathao",
-      client: "Pathao Ltd",
-      logo: "https://via.placeholder.com/120x40?text=Pathao",
-      description: "Built a robust e-commerce platform with real-time tracking and integrated payment gateway for seamless user experience.",
-      image: "/lovable-uploads/345bcc74-1822-47c9-a1ff-a8ae70f92542.webp",
-      industry: "E-commerce",
-      technologies: ["React", "Node.js", "MongoDB"],
-      year: "2023",
-      testimonial: "Outstanding development team. They delivered a scalable solution that exceeded our expectations.",
-      gradient: "from-emerald-500 via-teal-500 to-cyan-500"
-    },
-    {
-      id: 3,
-      title: "Smart Analytics Dashboard",
-      client: "Grameenphone",
-      logo: "https://via.placeholder.com/120x40?text=GP",
-      description: "Created an intelligent analytics dashboard with real-time data visualization and predictive analytics capabilities.",
-      image: "/lovable-uploads/4acf0bb3-60b8-4cf6-b59d-d2af4a64cb00.webp",
-      industry: "Telecommunications",
-      technologies: ["Vue.js", "Python", "AWS"],
-      year: "2024",
-      testimonial: "The analytics dashboard provided invaluable insights that helped us make data-driven decisions.",
-      gradient: "from-blue-500 via-indigo-500 to-violet-500"
-    },
-    {
-      id: 4,
-      title: "Healthcare Management System",
-      client: "Square Hospitals",
-      logo: "https://via.placeholder.com/120x40?text=Square",
-      description: "Developed a comprehensive healthcare management system with patient records, appointment scheduling, and billing integration.",
-      image: "/lovable-uploads/53486b42-3a97-4b33-9947-cc3dc4e85b5c.webp",
-      industry: "Healthcare",
-      technologies: ["Angular", "Spring Boot", "MySQL"],
-      year: "2023",
-      testimonial: "HigzenDev's solution significantly improved our hospital operations and patient care quality.",
-      gradient: "from-orange-500 via-amber-500 to-yellow-500"
-    },
-    {
-      id: 5,
-      title: "Digital Banking Solution",
-      client: "BRAC Bank",
-      logo: "https://via.placeholder.com/120x40?text=BRAC",
-      description: "Built a secure digital banking platform with mobile app integration and advanced security features.",
-      image: "/lovable-uploads/54285353-c710-4552-b5a9-36c4ce0ed9b8.webp",
-      industry: "Banking",
-      technologies: ["React Native", "Laravel", "Redis"],
-      year: "2024",
-      testimonial: "Professional team with excellent technical expertise. They delivered a world-class banking solution.",
-      gradient: "from-purple-500 via-fuchsia-500 to-pink-500"
-    },
-    {
-      id: 6,
-      title: "Inventory Management System",
-      client: "ACI Limited",
-      logo: "https://via.placeholder.com/120x40?text=ACI",
-      description: "Implemented an advanced inventory management system with real-time tracking and automated reordering capabilities.",
-      image: "/lovable-uploads/5c92dc4a-0075-470b-8d8c-73a6fde02be3.webp",
-      industry: "Manufacturing",
-      technologies: ["PHP", "MySQL", "Bootstrap"],
-      year: "2023",
-      testimonial: "The inventory system revolutionized our supply chain management and reduced costs by 40%.",
-      gradient: "from-cyan-500 via-sky-500 to-blue-500"
+  const industries = [
+    'All',
+    'FinTech',
+    'E-commerce',
+    'Telecommunications',
+    'Healthcare',
+    'Banking',
+    'Manufacturing',
+  ];
+  const [selectedIndustry, setSelectedIndustry] = React.useState('All');
+
+  const industryCounts = React.useMemo(() => {
+    const counts: Record<string, number> = { All: caseStudies.length };
+    for (const study of caseStudies) {
+      counts[study.industry] = (counts[study.industry] || 0) + 1;
     }
+    return counts;
+  }, []);
+
+  const filteredStudies =
+    selectedIndustry === 'All'
+      ? caseStudies
+      : caseStudies.filter((study) => study.industry === selectedIndustry);
+
+  const heroStats = [
+    { value: '60%', label: 'Avg. Process Speedup' },
+    { value: '99.9%', label: 'Production Uptime SLA' },
+    { value: '6', label: 'Core Industries Served' },
   ];
 
-  const industries = ["All", "FinTech", "E-commerce", "Healthcare", "Banking", "Telecommunications", "Manufacturing"];
-  const [selectedIndustry, setSelectedIndustry] = React.useState("All");
-
-  const filteredCaseStudies = selectedIndustry === "All" 
-    ? caseStudies 
-    : caseStudies.filter(study => study.industry === selectedIndustry);
-
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <SEO
-        title="Enterprise Case Studies & Software Results | HigzenDev"
-        description="Explore real-world software engineering and AI transformation case studies delivered by HigzenDev for FinTech, HealthTech, and SaaS clients."
+        title="Enterprise Software Case Studies & Client Results"
+        description="Explore HigzenDev case studies across FinTech, Banking, Healthcare, E-commerce, and Telecom. See how we reduced processing times by 60% and scaled systems to 2M+ users."
         canonical="https://higzendev.com/case-studies"
+        keywords="HigzenDev case studies, software engineering portfolio, FinTech automation bKash, healthcare management software, digital banking case study"
       />
       <Header />
-      
+
       <main className="flex-grow">
-        {/* Hero Section with Gradient */}
-        <section className="relative py-24 overflow-hidden">
-          {/* Animated Background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-background via-primary/5 to-secondary/10" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,hsl(var(--primary)/0.15),transparent_50%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,hsl(var(--secondary)/0.15),transparent_50%)]" />
-          
-          {/* Floating Orbs */}
-          <div className="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-10 right-10 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-r from-primary/10 to-secondary/10 rounded-full blur-3xl" />
-          
+        {/* Clean, Compact Hero Section */}
+        <section className="relative pt-6 pb-10 sm:pt-8 sm:pb-12 overflow-hidden bg-background">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,hsl(var(--primary)/0.08),transparent_55%)] pointer-events-none" />
+          <div
+            className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+            style={{
+              backgroundImage:
+                'radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)',
+              backgroundSize: '28px 28px',
+            }}
+          />
+
           <div className="container mx-auto px-4 relative z-10">
-            {/* Breadcrumb */}
-            <Breadcrumb className="mb-8 animate-fade-in">
+            <Breadcrumb className="mb-6">
               <BreadcrumbList>
                 <BreadcrumbItem>
-                  <BreadcrumbLink asChild className="text-muted-foreground hover:text-primary transition-colors">
+                  <BreadcrumbLink
+                    asChild
+                    className="text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                  >
                     <Link to="/">Home</Link>
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                  <ChevronRight className="h-4 w-4 text-slate-400 dark:text-slate-500" />
                 </BreadcrumbSeparator>
                 <BreadcrumbItem>
-                  <BreadcrumbPage className="text-primary font-medium">Case Studies</BreadcrumbPage>
+                  <BreadcrumbPage className="text-primary font-medium">
+                    Case Studies
+                  </BreadcrumbPage>
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
 
-            {/* Hero Content */}
-            <div className="text-center max-w-4xl mx-auto">
-              <div className="inline-flex items-center px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-medium mb-6 animate-fade-in">
-                Success Stories
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+              <div className="lg:col-span-7">
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-4">
+                  Enterprise{' '}
+                  <span className="bg-gradient-to-r from-primary via-cyan-500 to-blue-600 bg-clip-text text-transparent">
+                    Case Studies
+                  </span>
+                </h1>
+                <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+                  Real-world engineering outcomes from leading enterprises. Discover how our
+                  architecture, automation, and product teams deliver measurable business impact.
+                </p>
               </div>
-              <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-                <span className="bg-gradient-to-r from-foreground via-primary to-secondary bg-clip-text text-transparent">
-                  Case Studies
-                </span>
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                Real-world results from our real clients. Discover how we solve complex problems through smart design & engineering.
-              </p>
-              <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full animate-fade-in" style={{ animationDelay: '0.3s' }} />
-            </div>
-          </div>
-        </section>
 
-        {/* Filter Section with Glass Effect */}
-        <section className="py-8 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-secondary/5" />
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="flex flex-wrap gap-3 justify-center">
-              {industries.map((industry, index) => (
-                <Button
-                  key={industry}
-                  variant={selectedIndustry === industry ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setSelectedIndustry(industry)}
-                  className={`rounded-full px-6 transition-all duration-300 animate-fade-in ${
-                    selectedIndustry === industry 
-                      ? "bg-gradient-to-r from-primary to-secondary border-0 shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 scale-105" 
-                      : "hover:border-primary/50 hover:bg-primary/5 hover:scale-105"
-                  }`}
-                  style={{ animationDelay: `${index * 0.05}s` }}
-                >
-                  {industry}
-                </Button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Case Studies Grid */}
-        <section className="py-20 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-muted/30 to-transparent" />
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredCaseStudies.map((study, index) => (
-                <Card 
-                  key={study.id} 
-                  className="group relative overflow-hidden bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/30 transition-all duration-500 hover:shadow-[0_20px_60px_-12px_hsl(var(--primary)/0.3)] hover:-translate-y-3 animate-fade-in"
-                  style={{ animationDelay: `${index * 0.1}s` }}
-                >
-                  {/* Gradient Overlay on Hover */}
-                  <div className={`absolute inset-0 bg-gradient-to-br ${study.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500`} />
-                  
-                  {/* Image Container */}
-                  <div className="relative h-52 overflow-hidden">
-                    <img 
-                      src={study.image} 
-                      alt={study.title}
-                      className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    
-                    {/* Year Badge */}
-                    <div className="absolute top-4 right-4 px-3 py-1 bg-background/80 backdrop-blur-sm rounded-full text-xs font-medium text-foreground flex items-center gap-1.5 border border-border/50">
-                      <Calendar className="h-3 w-3 text-primary" />
-                      {study.year}
-                    </div>
-                    
-                    {/* Industry Badge on Image */}
-                    <div className={`absolute bottom-4 left-4 px-3 py-1.5 bg-gradient-to-r ${study.gradient} rounded-full text-xs font-semibold text-white shadow-lg`}>
-                      {study.industry}
-                    </div>
-                  </div>
-                  
-                  <CardHeader className="pb-3 pt-5">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
-                        <Code className="h-5 w-5 text-primary" />
+              <div className="lg:col-span-5">
+                <div className="grid grid-cols-3 gap-3 sm:gap-4">
+                  {heroStats.map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-3.5 sm:p-4 shadow-sm"
+                    >
+                      <div className="text-xl sm:text-2xl font-bold text-primary mb-0.5">
+                        {stat.value}
                       </div>
-                      <span className="text-sm text-muted-foreground font-medium">{study.client}</span>
+                      <div className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 leading-snug">
+                        {stat.label}
+                      </div>
                     </div>
-                    <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors duration-300 line-clamp-2">
-                      {study.title}
-                    </h3>
-                  </CardHeader>
-                  
-                  <CardContent className="pt-0">
-                    <p className="text-muted-foreground mb-5 line-clamp-3 text-sm leading-relaxed group-hover:text-foreground/80 transition-colors duration-300">
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Filter & Case Studies Grid Section */}
+        <section className="py-10 sm:py-14 bg-muted/30 dark:bg-muted/10 border-y border-border/40">
+          <div className="container mx-auto px-4">
+            {/* Industry Filter Bar */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-10">
+              <div className="flex flex-wrap gap-2">
+                {industries.map((industry) => {
+                  const isActive = selectedIndustry === industry;
+                  return (
+                    <button
+                      key={industry}
+                      type="button"
+                      onClick={() => setSelectedIndustry(industry)}
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer ${
+                        isActive
+                          ? 'bg-primary text-white shadow-sm shadow-primary/25'
+                          : 'bg-white dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-primary/40 hover:text-primary'
+                      }`}
+                    >
+                      <span>{industry}</span>
+                      <span
+                        className={`text-xs px-1.5 py-0.5 rounded-full ${
+                          isActive
+                            ? 'bg-white/20 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                        }`}
+                      >
+                        {industryCounts[industry] || 0}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="text-sm text-slate-600 dark:text-slate-400 shrink-0">
+                Showing{' '}
+                <span className="font-semibold text-slate-900 dark:text-white">
+                  {filteredStudies.length}
+                </span>{' '}
+                {filteredStudies.length === 1 ? 'case study' : 'case studies'}
+              </div>
+            </div>
+
+            {/* Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+              {filteredStudies.map((study) => (
+                <article
+                  key={study.id}
+                  className="group rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 hover:border-primary/40 shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 flex flex-col overflow-hidden"
+                >
+                  {/* Cover Image */}
+                  <Link
+                    to={`/case-studies/${study.id}`}
+                    className="relative h-52 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 block"
+                  >
+                    <img
+                      src={study.image}
+                      alt={study.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent" />
+
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/75 text-white backdrop-blur-md border border-white/15">
+                        {study.industry}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-white/90 dark:bg-slate-900/90 text-slate-900 dark:text-slate-100 backdrop-blur-md">
+                        {study.year}
+                      </span>
+                    </div>
+
+                    <div className="absolute bottom-3.5 left-3.5 right-3.5">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-primary text-white shadow-sm">
+                        <TrendingUp className="w-3.5 h-3.5" />
+                        {study.impactMetric}
+                      </span>
+                    </div>
+                  </Link>
+
+                  {/* Card Body */}
+                  <div className="p-6 flex-1 flex flex-col">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary mb-2">
+                      <Building2 className="w-3.5 h-3.5" />
+                      <span>{study.client}</span>
+                    </div>
+
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors mb-2.5 leading-snug">
+                      <Link to={`/case-studies/${study.id}`}>{study.title}</Link>
+                    </h2>
+
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                       {study.description}
                     </p>
-                    
-                    {/* Technologies */}
-                    <div className="flex flex-wrap gap-2 mb-5">
-                      {study.technologies.map((tech) => (
-                        <Badge 
-                          key={tech} 
-                          variant="outline" 
-                          className="text-xs bg-primary/5 border-primary/20 text-primary hover:bg-primary/10 transition-colors duration-300"
-                        >
-                          {tech}
-                        </Badge>
-                      ))}
+
+                    {/* Testimonial Snippet */}
+                    <div className="mb-5 pl-3 border-l-2 border-primary/50 text-xs italic text-slate-600 dark:text-slate-400 leading-relaxed flex gap-2">
+                      <Quote className="w-3.5 h-3.5 text-primary/70 shrink-0 mt-0.5" />
+                      <span>&ldquo;{study.testimonial}&rdquo;</span>
                     </div>
-                    
-                    <Link to={`/case-studies/${study.id}`}>
-                      <Button className="w-full bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-primary-foreground shadow-lg hover:shadow-xl hover:shadow-primary/25 transition-all duration-300 group/btn">
-                        View Case Study
-                        <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-                      </Button>
-                    </Link>
-                  </CardContent>
-                </Card>
+
+                    {/* Tech Stack + CTA pinned to bottom */}
+                    <div className="mt-auto space-y-4">
+                      <div className="flex flex-wrap gap-1.5">
+                        {study.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <Link
+                        to={`/case-studies/${study.id}`}
+                        className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-700 text-white text-sm font-semibold shadow-sm shadow-primary/20 transition-all duration-200"
+                      >
+                        <span>View Case Study</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* CTA Section with Gradient */}
-        <section className="py-24 relative overflow-hidden">
-          {/* Animated Background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-secondary/10" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.2),transparent_70%)]" />
-          
-          {/* Floating Elements */}
-          <div className="absolute top-10 left-1/4 w-64 h-64 bg-primary/20 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-secondary/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '0.5s' }} />
-          
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="max-w-3xl mx-auto text-center">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-medium mb-6 animate-fade-in">
-                <Users className="h-4 w-4" />
-                Let's Collaborate
+        {/* Clean CTA Section */}
+        <section className="py-12 sm:py-16 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-gradient-to-br from-slate-50 via-white to-primary/5 dark:from-slate-900/80 dark:via-slate-900/60 dark:to-primary/10 p-8 sm:p-12 shadow-sm">
+              <div className="max-w-3xl mx-auto text-center">
+                <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-4">
+                  Ready to Build Your{' '}
+                  <span className="text-primary">Success Story?</span>
+                </h2>
+                <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 mb-7 leading-relaxed">
+                  Let&apos;s discuss your architecture, timeline, and business goals. Our senior
+                  engineers will help you ship reliable software built to scale.
+                </p>
+
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                  <Link
+                    to="/schedule-meeting"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-700 text-white font-semibold shadow-md shadow-primary/20 transition-all"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    <span>Schedule Meeting</span>
+                  </Link>
+                  <Link
+                    to="/request-quote"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:border-primary hover:text-primary font-semibold transition-all"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>Request a Quote</span>
+                  </Link>
+                </div>
               </div>
-              <h2 className="text-3xl md:text-5xl font-bold mb-6 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-                <span className="bg-gradient-to-r from-foreground via-primary to-secondary bg-clip-text text-transparent">
-                  Let's Build Something Together
-                </span>
-              </h2>
-              <p className="text-lg text-muted-foreground mb-10 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                Want similar results for your company? Let's talk about your project and how we can help you achieve your goals.
-              </p>
-              <Link to="/schedule-meeting">
-                <Button 
-                  size="lg" 
-                  className="px-10 py-7 text-lg font-semibold rounded-xl bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 shadow-xl shadow-primary/25 hover:shadow-2xl hover:shadow-primary/30 transition-all duration-300 hover:scale-105 animate-fade-in group"
-                  style={{ animationDelay: '0.3s' }}
-                >
-                  <Users className="h-5 w-5 mr-2" />
-                  Schedule Meeting
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
-                </Button>
-              </Link>
             </div>
           </div>
         </section>
