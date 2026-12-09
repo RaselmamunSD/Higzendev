@@ -246,17 +246,17 @@ const HeroSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Navigation Arrows */}
+      {/* Navigation Arrows (Desktop & Tablet only, hidden on mobile) */}
       <button
         onClick={prevSlide}
-        className="absolute left-4 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 z-20 p-3 sm:p-3.5 rounded-full bg-slate-950/60 backdrop-blur-md border border-white/10 text-white hover:bg-primary hover:border-primary transition-all duration-300 group"
+        className="hidden md:flex items-center justify-center absolute left-4 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 z-20 p-3 sm:p-3.5 rounded-full bg-slate-950/60 backdrop-blur-md border border-white/10 text-white hover:bg-primary hover:border-primary transition-all duration-300 group"
         aria-label="Previous slide"
       >
         <ChevronLeft className="h-5 w-5 group-hover:-translate-x-0.5 transition-transform" />
       </button>
       <button
         onClick={nextSlide}
-        className="absolute right-4 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-20 p-3 sm:p-3.5 rounded-full bg-slate-950/60 backdrop-blur-md border border-white/10 text-white hover:bg-primary hover:border-primary transition-all duration-300 group"
+        className="hidden md:flex items-center justify-center absolute right-4 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-20 p-3 sm:p-3.5 rounded-full bg-slate-950/60 backdrop-blur-md border border-white/10 text-white hover:bg-primary hover:border-primary transition-all duration-300 group"
         aria-label="Next slide"
       >
         <ChevronRight className="h-5 w-5 group-hover:translate-x-0.5 transition-transform" />
