@@ -3,18 +3,76 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, Home, Info, Briefcase, Package, PenLine, Factory, FileText, CalendarDays, Users, BookOpen, Rocket, UserCircle, FolderGit2 } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ChevronDown,
+  Home,
+  Info,
+  Briefcase,
+  Package,
+  PenLine,
+  Factory,
+  FileText,
+  CalendarDays,
+  Users,
+  BookOpen,
+  Rocket,
+  UserCircle,
+  FolderGit2,
+  LayoutGrid,
+  Code2,
+  Smartphone,
+  Palette,
+  Cloud,
+  Database,
+  ShoppingCart,
+  ShieldCheck,
+  Lightbulb,
+  Cpu,
+  GitBranch,
+  Activity,
+  Compass,
+  UserPlus,
+  Layers,
+  Award,
+  Wrench,
+} from 'lucide-react';
 import {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
+  NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 
+const serviceMenuItems = [
+  { label: 'All Services', path: '/services', icon: LayoutGrid, color: 'text-primary', bg: 'bg-primary/10 group-hover:bg-primary/20' },
+  { label: 'Web Development', path: '/services/web-development', icon: Code2, color: 'text-blue-500 dark:text-blue-400', bg: 'bg-blue-500/10 group-hover:bg-blue-500/20' },
+  { label: 'Mobile App Dev', path: '/services/mobile-app-development', icon: Smartphone, color: 'text-emerald-500 dark:text-emerald-400', bg: 'bg-emerald-500/10 group-hover:bg-emerald-500/20' },
+  { label: 'AI Development', path: '/services/ai-development', icon: Lightbulb, color: 'text-amber-500 dark:text-amber-400', bg: 'bg-amber-500/10 group-hover:bg-amber-500/20' },
+  { label: 'UI/UX Design', path: '/services/ui-ux-design', icon: Palette, color: 'text-pink-500 dark:text-pink-400', bg: 'bg-pink-500/10 group-hover:bg-pink-500/20' },
+  { label: 'Cloud Solutions', path: '/services/cloud-solutions', icon: Cloud, color: 'text-cyan-500 dark:text-cyan-400', bg: 'bg-cyan-500/10 group-hover:bg-cyan-500/20' },
+  { label: 'DevOps', path: '/services/devops', icon: GitBranch, color: 'text-orange-500 dark:text-orange-400', bg: 'bg-orange-500/10 group-hover:bg-orange-500/20' },
+  { label: 'SRE', path: '/services/sre', icon: Activity, color: 'text-teal-500 dark:text-teal-400', bg: 'bg-teal-500/10 group-hover:bg-teal-500/20' },
+  { label: 'Database Management', path: '/services/database-management', icon: Database, color: 'text-indigo-500 dark:text-indigo-400', bg: 'bg-indigo-500/10 group-hover:bg-indigo-500/20' },
+  { label: 'E-commerce', path: '/services/ecommerce', icon: ShoppingCart, color: 'text-rose-500 dark:text-rose-400', bg: 'bg-rose-500/10 group-hover:bg-rose-500/20' },
+  { label: 'Custom CMS', path: '/services/custom-cms', icon: FileText, color: 'text-violet-500 dark:text-violet-400', bg: 'bg-violet-500/10 group-hover:bg-violet-500/20' },
+  { label: 'QA & Testing', path: '/services/qa-testing', icon: ShieldCheck, color: 'text-green-500 dark:text-green-400', bg: 'bg-green-500/10 group-hover:bg-green-500/20' },
+  { label: 'Embedded Systems', path: '/services/embedded-system-design', icon: Cpu, color: 'text-sky-500 dark:text-sky-400', bg: 'bg-sky-500/10 group-hover:bg-sky-500/20' },
+  { label: 'IT Consulting', path: '/services/it-consulting', icon: Compass, color: 'text-purple-500 dark:text-purple-400', bg: 'bg-purple-500/10 group-hover:bg-purple-500/20' },
+  { label: 'Staff Augmentation', path: '/services/staff-augmentation', icon: UserPlus, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-500/10 group-hover:bg-blue-500/20' },
+  { label: 'Managed Applications', path: '/services/managed-applications', icon: Layers, color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-500/10 group-hover:bg-emerald-500/20' },
+  { label: 'Professional Services', path: '/services/professional-services', icon: Wrench, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500/10 group-hover:bg-amber-500/20' },
+  { label: 'Brand Promotion', path: '/brand-promotion', icon: Award, color: 'text-fuchsia-500 dark:text-fuchsia-400', bg: 'bg-fuchsia-500/10 group-hover:bg-fuchsia-500/20' },
+];
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [servicesMenuValue, setServicesMenuValue] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -30,6 +88,8 @@ const Header = () => {
   };
 
   const isAboutActive = currentPath.startsWith('/about');
+  const isServicesActive =
+    currentPath.startsWith('/services') || currentPath === '/brand-promotion';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,14 +99,24 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    setIsMenuOpen(false);
+    setIsAboutOpen(false);
+    setIsServicesOpen(false);
+    setServicesMenuValue('');
+  }, [currentPath]);
+
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const toggleAbout = () => setIsAboutOpen(!isAboutOpen);
+  const toggleServices = () => setIsServicesOpen(!isServicesOpen);
 
   const navigateToTop = (path: string) => {
     navigate(path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setIsMenuOpen(false);
     setIsAboutOpen(false);
+    setIsServicesOpen(false);
+    setServicesMenuValue('');
   };
 
   return (
@@ -143,7 +213,66 @@ const Header = () => {
             </NavigationMenuList>
           </NavigationMenu>
           
-          <button onClick={() => navigateToTop('/services')} className={navItemClass('/services')}>Services</button>
+          {/* Services Dropdown (Hover opens all services, Click opens /services) */}
+          <NavigationMenu value={servicesMenuValue} onValueChange={setServicesMenuValue}>
+            <NavigationMenuList>
+              <NavigationMenuItem value="services">
+                <NavigationMenuTrigger
+                  onClick={() => navigateToTop('/services')}
+                  className={`relative bg-transparent hover:bg-primary/20 hover:text-primary focus:bg-primary/20 focus:text-primary data-[state=open]:bg-primary/20 data-[state=open]:text-primary font-semibold border-none px-2 py-1 rounded-md transition-all duration-300 ${isScrolled ? 'text-sm' : 'text-base'} ${isServicesActive ? 'text-primary after:content-[""] after:absolute after:-bottom-1.5 after:left-1/2 after:-translate-x-1/2 after:w-[calc(100%-16px)] after:h-[2px] after:bg-primary after:rounded-full' : ''}`}
+                >
+                  <span className="flex items-center">Services</span>
+                </NavigationMenuTrigger>
+                <NavigationMenuContent className="md:w-[560px] lg:w-[600px] xl:w-[680px] z-[100] bg-white dark:bg-transparent">
+                  <div className="p-3">
+                    <div className="flex items-center justify-between px-2 pb-2 mb-2 border-b border-border/60">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Our Engineering &amp; Consulting Services
+                      </span>
+                      <NavigationMenuLink asChild>
+                        <button
+                          type="button"
+                          onClick={() => navigateToTop('/services')}
+                          className="text-xs font-semibold text-primary hover:underline cursor-pointer"
+                        >
+                          View All Services &rarr;
+                        </button>
+                      </NavigationMenuLink>
+                    </div>
+                    <ul className="grid grid-cols-2 xl:grid-cols-3 gap-1">
+                      {serviceMenuItems.map((item) => {
+                        const Icon = item.icon;
+                        const active = currentPath === item.path;
+                        return (
+                          <li key={item.path}>
+                            <NavigationMenuLink asChild>
+                              <button
+                                type="button"
+                                onClick={() => navigateToTop(item.path)}
+                                className={`flex items-center gap-2.5 w-full text-left px-2.5 py-2 rounded-lg transition-all duration-200 font-medium text-[13px] group cursor-pointer ${
+                                  active
+                                    ? 'bg-primary/10 text-primary dark:text-primary'
+                                    : 'text-slate-700 dark:text-gray-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] hover:text-primary dark:hover:text-white'
+                                }`}
+                              >
+                                <div
+                                  className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors shrink-0 ${item.bg}`}
+                                >
+                                  <Icon className={`h-3.5 w-3.5 ${item.color}`} />
+                                </div>
+                                <span className="truncate">{item.label}</span>
+                              </button>
+                            </NavigationMenuLink>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+
           <button onClick={() => navigateToTop('/products')} className={navItemClass('/products')}>Products</button>
           <button onClick={() => navigateToTop('/portfolio')} className={navItemClass('/portfolio')}>Portfolio</button>
           
@@ -273,12 +402,44 @@ const Header = () => {
               )}
             </div>
             
-            <button onClick={() => navigateToTop('/services')} className="flex items-center gap-3.5 text-slate-800 dark:text-gray-200 hover:text-primary dark:hover:text-white transition-all duration-200 font-medium min-h-[50px] px-4 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] text-[15px] group">
-              <div className="w-9 h-9 rounded-lg bg-violet-500/10 flex items-center justify-center group-hover:bg-violet-500/20 transition-colors">
-                <Briefcase className="h-[18px] w-[18px] text-violet-400" />
-              </div>
-              Services
-            </button>
+            {/* Services Section with Dropdown */}
+            <div>
+              <button
+                onClick={toggleServices}
+                className="flex items-center gap-3.5 text-slate-800 dark:text-gray-200 hover:text-primary dark:hover:text-white transition-all duration-200 font-medium min-h-[50px] px-4 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] w-full text-[15px] group"
+              >
+                <div className="w-9 h-9 rounded-lg bg-violet-500/10 flex items-center justify-center group-hover:bg-violet-500/20 transition-colors">
+                  <Briefcase className="h-[18px] w-[18px] text-violet-400" />
+                </div>
+                <span className="flex-1 text-left">Services</span>
+                <ChevronDown
+                  className={`h-5 w-5 text-slate-700 dark:text-gray-300 transition-transform duration-300 ${
+                    isServicesOpen ? 'rotate-180' : ''
+                  }`}
+                  strokeWidth={3}
+                />
+              </button>
+
+              {isServicesOpen && (
+                <div className="ml-[52px] mt-1.5 mb-1.5 space-y-1 border-l-2 border-primary/20 pl-3 animate-in slide-in-from-top-2">
+                  {serviceMenuItems.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <button
+                        key={item.path}
+                        onClick={() => navigateToTop(item.path)}
+                        className="flex items-center gap-3 text-slate-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-all duration-200 font-medium min-h-[42px] px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] w-full text-[14px] group text-left"
+                      >
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors shrink-0 ${item.bg}`}>
+                          <Icon className={`h-4 w-4 ${item.color}`} />
+                        </div>
+                        <span>{item.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
             
             <button onClick={() => navigateToTop('/products')} className="flex items-center gap-3.5 text-slate-800 dark:text-gray-200 hover:text-primary dark:hover:text-white transition-all duration-200 font-medium min-h-[50px] px-4 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] text-[15px] group">
               <div className="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
