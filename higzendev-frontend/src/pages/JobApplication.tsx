@@ -9,9 +9,14 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ArrowLeft, Upload } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useToast } from '@/hooks/use-toast';
+import { submitFormToEmail } from '@/lib/formSubmission';
 
 const JobApplication = () => {
   const { jobId } = useParams();
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -46,9 +51,68 @@ const JobApplication = () => {
 
   const job = jobs[jobId as keyof typeof jobs];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Application submitted:', formData);
+    if (resumeFile && resumeFile.size > 5 * 1024 * 1024) {
+      toast({
+        title: 'File Too Large',
+        description: 'Please upload a Resume/CV smaller than 5MB.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+      await submitFormToEmail({
+        subject: `Job Application: ${job?.title || jobId || 'Role'} — ${fullName}`,
+        formSource: 'Career Job Application Form',
+        replyTo: formData.email,
+        attachment: resumeFile,
+        fields: {
+          position: job?.title || jobId,
+          department: job?.department,
+          fullName,
+          email: formData.email,
+          phone: formData.phone,
+          experience: formData.experience,
+          expectedSalary: formData.expectedSalary,
+          availableFrom: formData.availableFrom,
+          portfolio: formData.portfolio,
+          linkedin: formData.linkedin,
+          github: formData.github,
+          coverLetter: formData.coverLetter,
+        },
+      });
+
+      toast({
+        title: 'Application Submitted!',
+        description: "We've received your application and will review it soon.",
+      });
+      setFormData({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        experience: '',
+        expectedSalary: '',
+        availableFrom: '',
+        coverLetter: '',
+        portfolio: '',
+        linkedin: '',
+        github: ''
+      });
+      setResumeFile(null);
+    } catch (error) {
+      toast({
+        title: 'Submission Failed',
+        description: error instanceof Error ? error.message : 'Unable to submit application. Please email contact@higzendev.com.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleInputChange = (field: string, value: string) => {
@@ -240,11 +304,19 @@ const JobApplication = () => {
                       <label className="block text-sm font-medium mb-2">Resume/CV *</label>
                       <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
                         <Upload className="h-8 w-8 text-gray-400 mx-auto mb-2" />
-                        <p className="text-sm text-gray-600 mb-2">Click to upload or drag and drop</p>
+                        <p className="text-sm text-gray-600 mb-2">
+                          {resumeFile ? `Selected: ${resumeFile.name}` : 'Click to upload your Resume/CV'}
+                        </p>
                         <p className="text-xs text-gray-500">PDF, DOC, DOCX (Max 5MB)</p>
-                        <Button type="button" variant="outline" className="mt-4">
-                          Choose File
-                        </Button>
+                        <label className="inline-block mt-4">
+                          <Input
+                            type="file"
+                            required
+                            accept=".pdf,.doc,.docx"
+                            onChange={(e) => setResumeFile(e.target.files?.[0] || null)}
+                            className="cursor-pointer"
+                          />
+                        </label>
                       </div>
                     </div>
                   </div>
@@ -252,8 +324,8 @@ const JobApplication = () => {
 
                 {/* Submit */}
                 <div className="pt-6">
-                  <Button type="submit" className="w-full bg-softgreen hover:bg-softgreen/80" size="lg">
-                    Submit Application
+                  <Button type="submit" disabled={isSubmitting} className="w-full bg-softgreen hover:bg-softgreen/80" size="lg">
+                    {isSubmitting ? 'Submitting Application...' : 'Submit Application'}
                   </Button>
                   <p className="text-sm text-gray-600 text-center mt-4">
                     By submitting this application, you agree to our privacy policy and terms of service.

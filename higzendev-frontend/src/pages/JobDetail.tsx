@@ -8,12 +8,14 @@ import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { ArrowLeft, Briefcase, Clock, DollarSign, MapPin } from 'lucide-react';
 import { useToast } from '../hooks/use-toast';
+import { submitFormToEmail } from '../lib/formSubmission';
 
 const JobDetail = () => {
   const { jobId } = useParams();
   const navigate = useNavigate();
   const { toast } = useToast();
   const [showForm, setShowForm] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -165,13 +167,50 @@ const JobDetail = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Application Submitted!",
-      description: "We'll review your application and get back to you soon.",
-    });
-    navigate('/careers');
+    if (formData.resume && formData.resume.size > 5 * 1024 * 1024) {
+      toast({
+        title: "File Too Large",
+        description: "Please upload a Resume/CV smaller than 5MB.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await submitFormToEmail({
+        subject: `Job Application: ${job?.title || jobId || 'Role'} — ${formData.fullName}`,
+        formSource: 'Career Job Detail Application Form',
+        replyTo: formData.email,
+        attachment: formData.resume,
+        fields: {
+          position: job?.title || jobId,
+          department: job?.department,
+          fullName: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          linkedIn: formData.linkedIn,
+          portfolio: formData.portfolio,
+          coverLetter: formData.coverLetter,
+        },
+      });
+
+      toast({
+        title: "Application Submitted!",
+        description: "We'll review your application and get back to you soon.",
+      });
+      navigate('/careers');
+    } catch (error) {
+      toast({
+        title: "Submission Failed",
+        description: error instanceof Error ? error.message : "Could not submit application. Please try again or email contact@higzendev.com.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (!job) {
@@ -355,8 +394,8 @@ const JobDetail = () => {
                 </div>
 
                 <div className="flex gap-4">
-                  <Button type="submit" className="glow-effect" size="lg">
-                    Submit Application
+                  <Button type="submit" disabled={isSubmitting} className="glow-effect" size="lg">
+                    {isSubmitting ? 'Submitting Application...' : 'Submit Application'}
                   </Button>
                   <Button 
                     type="button" 

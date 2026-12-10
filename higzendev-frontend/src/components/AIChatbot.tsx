@@ -7,6 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { MessageCircle, Send, X, User, ArrowLeft, Phone, Mail, UserCircle, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { submitFormToEmail } from '@/lib/formSubmission';
 
 // Chat option icons as components
 const WhatsAppIcon = () => (
@@ -85,6 +86,18 @@ const AIChatbot = () => {
       });
       return;
     }
+
+    // Notify contact@higzendev.com with live-chat lead details without blocking chat start
+    submitFormToEmail({
+      subject: `New Live Chat Lead: ${userInfo.name} — HigzenDev`,
+      formSource: 'AI Chatbot Lead Intake Form',
+      replyTo: userInfo.email,
+      fields: {
+        name: userInfo.name,
+        phone: userInfo.phone,
+        email: userInfo.email,
+      },
+    }).catch(() => {});
 
     // Start chat with welcome message
     setMessages([

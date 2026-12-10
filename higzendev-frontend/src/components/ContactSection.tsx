@@ -13,6 +13,7 @@ import {
   Code2
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { submitFormToEmail } from '@/lib/formSubmission';
 
 const ContactSection: React.FC = () => {
   const { toast } = useToast();
@@ -27,12 +28,26 @@ const ContactSection: React.FC = () => {
     message: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      await submitFormToEmail({
+        subject: `New Project Inquiry from ${formData.name} — HigzenDev`,
+        formSource: 'Contact & Project Inquiry Form',
+        replyTo: formData.email,
+        fields: {
+          fullName: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          service: formData.service,
+          budget: formData.budget,
+          message: formData.message,
+        },
+      });
+
       toast({
         title: "Message Received! 🚀",
         description: "Thank you for reaching out. Our engineering team will review your inquiry and respond within 2 hours.",
@@ -46,7 +61,15 @@ const ContactSection: React.FC = () => {
         budget: '$10k - $25k',
         message: '',
       });
-    }, 1000);
+    } catch (error) {
+      toast({
+        title: "Submission Failed",
+        description: error instanceof Error ? error.message : "Could not send your message. Please try again or email contact@higzendev.com.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

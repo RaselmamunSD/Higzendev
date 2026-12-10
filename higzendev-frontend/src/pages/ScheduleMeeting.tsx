@@ -8,8 +8,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Calendar, Clock, Video, MapPin, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useToast } from '@/hooks/use-toast';
+import { submitFormToEmail } from '@/lib/formSubmission';
 
 const ScheduleMeeting = () => {
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -22,9 +26,60 @@ const ScheduleMeeting = () => {
     additionalInfo: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Meeting scheduled:', formData);
+    if (!formData.meetingType) {
+      toast({
+        title: 'Select Meeting Type',
+        description: 'Please select a preferred meeting type before submitting.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await submitFormToEmail({
+        subject: `Meeting Request from ${formData.name} (${formData.date} at ${formData.time})`,
+        formSource: 'Schedule Meeting Form',
+        replyTo: formData.email,
+        fields: {
+          fullName: formData.name,
+          email: formData.email,
+          company: formData.company,
+          phone: formData.phone,
+          meetingType: formData.meetingType,
+          preferredDate: formData.date,
+          preferredTime: formData.time,
+          agenda: formData.agenda,
+          additionalInfo: formData.additionalInfo,
+        },
+      });
+
+      toast({
+        title: 'Meeting Request Sent!',
+        description: 'We received your schedule request and will confirm via email shortly.',
+      });
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        phone: '',
+        meetingType: '',
+        date: '',
+        time: '',
+        agenda: '',
+        additionalInfo: ''
+      });
+    } catch (error) {
+      toast({
+        title: 'Submission Failed',
+        description: error instanceof Error ? error.message : 'Unable to send meeting request. Please email contact@higzendev.com.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleInputChange = (field: string, value: string) => {
@@ -219,8 +274,8 @@ const ScheduleMeeting = () => {
                     />
                   </div>
 
-                  <Button type="submit" className="w-full bg-gradient-to-r from-primary via-cyan-500 to-blue-600 hover:opacity-95 text-white font-semibold py-6 text-base rounded-xl shadow-lg shadow-primary/20 transition-all duration-300" size="lg">
-                    Schedule Meeting
+                  <Button type="submit" disabled={isSubmitting} className="w-full bg-gradient-to-r from-primary via-cyan-500 to-blue-600 hover:opacity-95 text-white font-semibold py-6 text-base rounded-xl shadow-lg shadow-primary/20 transition-all duration-300" size="lg">
+                    {isSubmitting ? 'Sending Request...' : 'Schedule Meeting'}
                   </Button>
                 </form>
               </div>

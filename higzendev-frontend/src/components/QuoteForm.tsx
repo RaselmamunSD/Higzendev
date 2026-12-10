@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from '@/hooks/use-toast';
+import { submitFormToEmail } from '@/lib/formSubmission';
 import {
   Check, SendIcon, User, Building2, Mail, Phone, FileText,
   Clock, DollarSign, Shield, ChevronRight, ChevronLeft,
@@ -146,20 +147,45 @@ const QuoteForm = () => {
 
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    console.log(data);
-    toast({
-      title: "Quote Request Sent!",
-      description: "We've received your request and will contact you within 24 hours.",
-      action: (
-        <div className="h-8 w-8 bg-emerald-500 rounded-full flex items-center justify-center">
-          <Check className="h-4 w-4 text-white" />
-        </div>
-      ),
-    });
-    form.reset();
-    setStep(1);
-    setIsSubmitting(false);
+    try {
+      await submitFormToEmail({
+        subject: `New Quote Request from ${data.fullName} (${data.companyName})`,
+        formSource: 'Request a Quote Form',
+        replyTo: data.email,
+        fields: {
+          fullName: data.fullName,
+          email: data.email,
+          phone: data.phone,
+          companyName: data.companyName,
+          projectType: data.projectType,
+          timeline: data.timeline,
+          budget: data.budget,
+          platforms: data.platforms,
+          projectDescription: data.projectDescription,
+          privacyConsent: data.privacyConsent ? 'Agreed' : 'No',
+        },
+      });
+
+      toast({
+        title: "Quote Request Sent!",
+        description: "We've received your request and will contact you within 24 hours.",
+        action: (
+          <div className="h-8 w-8 bg-emerald-500 rounded-full flex items-center justify-center">
+            <Check className="h-4 w-4 text-white" />
+          </div>
+        ),
+      });
+      form.reset();
+      setStep(1);
+    } catch (error) {
+      toast({
+        title: "Submission Failed",
+        description: error instanceof Error ? error.message : "Could not send quote request. Please try again or email contact@higzendev.com.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const validateStep = async (targetStep: number): Promise<boolean> => {
