@@ -221,8 +221,12 @@ const JobDetail = () => {
         <main className="flex-grow py-20">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-3xl font-bold mb-4 text-foreground">Job Not Found</h1>
-            <Link to="/careers">
-              <Button>Back to Careers</Button>
+            <Link
+              to="/careers#open-positions"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-cyan-400 hover:border-primary/50 text-sm font-semibold shadow-sm transition-all duration-200 group"
+            >
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              <span>Back to Careers</span>
             </Link>
           </div>
         </main>
@@ -239,14 +243,17 @@ const JobDetail = () => {
         canonical={`https://higzendev.com/careers/${jobId || ''}`}
       />
       <Header />
-      <main className="flex-grow py-20">
+      <main className="flex-grow pt-6 pb-16 sm:pt-8">
         <div className="container mx-auto px-4 max-w-5xl">
-          <Link to="/careers">
-            <Button variant="ghost" className="mb-8">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Careers
-            </Button>
-          </Link>
+          <div className="mb-6">
+            <Link
+              to="/careers#open-positions"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-cyan-400 hover:border-primary/50 text-sm font-semibold shadow-sm transition-all duration-200 group"
+            >
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              <span>Back to Careers</span>
+            </Link>
+          </div>
 
           <div className="bg-card p-8 md:p-12 rounded-lg border border-border mb-8">
             <div className="flex flex-wrap gap-3 mb-6">
