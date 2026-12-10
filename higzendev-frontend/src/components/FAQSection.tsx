@@ -50,11 +50,11 @@ const FAQSection: React.FC<FAQSectionProps> = ({
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className={`py-20 ${bgClass} border-y border-border/40 relative overflow-hidden transition-colors duration-200`}
+      className={`pt-6 pb-14 sm:pt-8 sm:pb-16 ${bgClass} border-y border-border/40 relative overflow-hidden transition-colors duration-200`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl relative z-10">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-wider mb-4">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-wider mb-3">
             <HelpCircle className="w-3.5 h-3.5" />
             <span>Quick Answers</span>
           </div>
