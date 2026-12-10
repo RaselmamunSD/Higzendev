@@ -73,7 +73,7 @@ const ContactSection: React.FC = () => {
   };
 
   return (
-    <section className="py-20 bg-muted/30 dark:bg-muted/10 relative overflow-hidden border-t border-border/50 transition-colors duration-200">
+    <section className="pt-14 pb-6 sm:pt-16 sm:pb-8 bg-muted/30 dark:bg-muted/10 relative overflow-hidden border-t border-border/50 transition-colors duration-200">
       {/* Background ambient glows */}
       <div className="absolute top-1/4 left-10 w-[600px] h-[400px] bg-primary/10 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[550px] h-[450px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none" />

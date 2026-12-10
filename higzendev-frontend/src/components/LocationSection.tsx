@@ -33,7 +33,7 @@ const LocationSection = () => {
   ];
 
   return (
-    <section className="py-20 bg-background dark:bg-gradient-to-br dark:from-[#0b0f17] dark:via-[#0f1420] dark:to-[#0b0f17] relative overflow-hidden border-t border-border/50 transition-colors duration-200">
+    <section className="pt-5 pb-14 sm:pt-6 sm:pb-16 bg-background dark:bg-gradient-to-br dark:from-[#0b0f17] dark:via-[#0f1420] dark:to-[#0b0f17] relative overflow-hidden border-t border-border/50 transition-colors duration-200">
       {/* Decorative orbs */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -41,8 +41,8 @@ const LocationSection = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-card dark:bg-white/5 border border-border/80 dark:border-white/10 shadow-sm backdrop-blur-sm">
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-3 rounded-full bg-card dark:bg-white/5 border border-border/80 dark:border-white/10 shadow-sm backdrop-blur-sm">
             <Globe2 className="h-4 w-4 text-primary dark:text-cyan-400" />
             <span className="text-xs font-semibold uppercase tracking-widest text-slate-700 dark:text-gray-300">Our Location</span>
           </div>
