@@ -9,25 +9,21 @@ interface Slide {
   id: number;
   heading: string;
   subtext: string;
-  badge: string;
 }
 
 const slides: Slide[] = [
   {
     id: 1,
-    badge: "ENTERPRISE SOFTWARE & AI POWERHOUSE",
     heading: "Engineering the Future of Digital Innovation",
     subtext: "Silicon Valley craftsmanship, mission-critical distributed architectures, and top 1% global engineering teams."
   },
   {
     id: 2,
-    badge: "TAILORED TECH ECOSYSTEMS",
     heading: "Where Vision Meets Technical Mastery",
     subtext: "Custom software, high-concurrency cloud systems, and AI workflows built to scale without limits."
   },
   {
     id: 3,
-    badge: "HIGZENDEV INNOVATION HUB",
     heading: "Accelerating High-Growth Global Brands",
     subtext: "Transforming complex business challenges into resilient, high-velocity digital products."
   }
@@ -162,17 +158,6 @@ const HeroSection: React.FC = () => {
                 })}
                 className="space-y-6 text-left"
               >
-                {/* Top Badge */}
-                <motion.div
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1, duration: 0.4 }}
-                >
-                  <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-primary/20 text-cyan-300 border border-primary/40 backdrop-blur-md shadow-lg shadow-primary/10">
-                    <span>{slides[currentSlide].badge}</span>
-                  </span>
-                </motion.div>
-
                 {/* Heading with Typewriter Effect */}
                 <motion.h1
                   initial={{ opacity: 0, y: 30 }}
