@@ -531,6 +531,17 @@ const TeamSection = () => {
       bio: "Architecting resilient server-side services, REST/GraphQL APIs, and scalable databases"
     },
     {
+      name: 'Shuvo Chakma',
+      position: 'AI Engineer',
+      color: 'bg-background',
+      linkedIn: 'https://www.linkedin.com/company/higzendev/',
+      imagePath: '/images/shuvo-chakma.jpg',
+      facebook: '',
+      twitter: '',
+      funFact: "LLMs & Deep Learning 🤖",
+      bio: "Designing intelligent machine learning models, LLM pipelines, and AI-powered automation"
+    },
+    {
       name: 'Robert Taylor',
       position: 'QA Engineer',
       color: 'bg-background',
