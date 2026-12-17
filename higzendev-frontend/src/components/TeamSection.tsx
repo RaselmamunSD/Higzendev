@@ -498,6 +498,17 @@ const TeamSection = () => {
       bio: "Producing compelling visual narratives, motion graphics, and high-impact video content"
     },
     {
+      name: 'Mst. Adiba Sultana',
+      position: 'Motion Designer',
+      color: 'bg-background',
+      linkedIn: 'https://www.linkedin.com/company/higzendev/',
+      imagePath: '/images/mst-adiba-sultana.jpg',
+      facebook: '',
+      twitter: '',
+      funFact: "Motion & Animation Artist ✨",
+      bio: "Crafting fluid motion graphics, kinetic typography, and engaging visual animations"
+    },
+    {
       name: 'Robert Taylor',
       position: 'QA Engineer',
       color: 'bg-background',
