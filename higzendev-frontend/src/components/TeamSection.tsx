@@ -509,6 +509,17 @@ const TeamSection = () => {
       bio: "Crafting fluid motion graphics, kinetic typography, and engaging visual animations"
     },
     {
+      name: 'Mst. Amena Khatun',
+      position: 'SQA Engineer',
+      color: 'bg-background',
+      linkedIn: 'https://www.linkedin.com/company/higzendev/',
+      imagePath: '',
+      facebook: '',
+      twitter: '',
+      funFact: "Quality & Precision Champion 🔍",
+      bio: "Ensuring rock-solid software quality through rigorous manual and automated testing"
+    },
+    {
       name: 'Robert Taylor',
       position: 'QA Engineer',
       color: 'bg-background',
