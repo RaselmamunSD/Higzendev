@@ -520,6 +520,17 @@ const TeamSection = () => {
       bio: "Ensuring rock-solid software quality through rigorous manual and automated testing"
     },
     {
+      name: 'MD Abdulla Al Bin Arafat',
+      position: 'Backend Engineer',
+      color: 'bg-background',
+      linkedIn: 'https://www.linkedin.com/company/higzendev/',
+      imagePath: '/images/md-abdulla-al-bin-arafat.jpg',
+      facebook: '',
+      twitter: '',
+      funFact: "Distributed Systems & APIs ⚙️",
+      bio: "Architecting resilient server-side services, REST/GraphQL APIs, and scalable databases"
+    },
+    {
       name: 'Robert Taylor',
       position: 'QA Engineer',
       color: 'bg-background',
