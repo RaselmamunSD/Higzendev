@@ -542,6 +542,17 @@ const TeamSection = () => {
       bio: "Designing intelligent machine learning models, LLM pipelines, and AI-powered automation"
     },
     {
+      name: 'MD Yasin Arafat',
+      position: 'UI/UX Designer',
+      color: 'bg-background',
+      linkedIn: 'https://www.linkedin.com/company/higzendev/',
+      imagePath: '/images/md-yasin-arafat.jpg',
+      facebook: '',
+      twitter: '',
+      funFact: "Design Systems & UX 🎨",
+      bio: "Designing intuitive user journeys, modern product interfaces, and scalable design systems"
+    },
+    {
       name: 'Robert Taylor',
       position: 'QA Engineer',
       color: 'bg-background',
