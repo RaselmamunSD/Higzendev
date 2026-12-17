@@ -462,7 +462,7 @@ const TeamSection = () => {
     },
   ];
 
-  // Our Team Members (12 members for marquee)
+  // Our Team Members (marquee)
   const teamMembers = [
     {
       name: 'Abubakr Kazi',
@@ -485,6 +485,17 @@ const TeamSection = () => {
       twitter: '',
       funFact: "Campaign Strategist 🎯",
       bio: "Executing dynamic brand campaigns, social growth, and multi-channel outreach initiatives"
+    },
+    {
+      name: 'MD Tausif Hossain Ripon',
+      position: 'Creative Media & Video Editor',
+      color: 'bg-background',
+      linkedIn: 'https://www.linkedin.com/company/higzendev/',
+      imagePath: '/images/md-tausif-hossain-ripon.jpg',
+      facebook: '',
+      twitter: '',
+      funFact: "Visual Storyteller 🎬",
+      bio: "Producing compelling visual narratives, motion graphics, and high-impact video content"
     },
     {
       name: 'Robert Taylor',
